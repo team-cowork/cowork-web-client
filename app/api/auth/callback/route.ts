@@ -1,7 +1,8 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
+import { type LoginFailureReason } from '@/shared/model/login-failure';
 import { LOGIN_SESSION_COOKIE } from '@/shared/model/token';
-import { appUrl } from '@/shared/lib/app-url';
+import { appUrl, authErrorUrl } from '@/shared/lib/app-url';
 import { completeLogin } from '@/shared/lib/token';
 import {
   clearLoginSessionCookie,
@@ -16,8 +17,8 @@ export async function GET(request: NextRequest) {
   const error = searchParams.get('error');
   const session = request.cookies.get(LOGIN_SESSION_COOKIE)?.value;
 
-  const failure = () => {
-    const response = NextResponse.redirect(appUrl('/auth/error', request));
+  const failure = (reason: LoginFailureReason | null = null) => {
+    const response = NextResponse.redirect(authErrorUrl(request, reason));
     clearLoginSessionCookie(response);
     return response;
   };
@@ -32,7 +33,7 @@ export async function GET(request: NextRequest) {
   if (!code) return failure();
 
   const completion = await completeLogin({ state, code, session });
-  if (!completion) return failure();
+  if (completion.type === 'failure') return failure(completion.reason);
 
   if (completion.type === 'continue') {
     const response = NextResponse.redirect(completion.authorizationUrl);
