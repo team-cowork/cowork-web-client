@@ -26,8 +26,8 @@ export async function GET(request: NextRequest) {
   if (!state || !session) return failure();
 
   if (error !== null) {
-    await completeLogin({ state, error, session });
-    return failure();
+    const completion = await completeLogin({ state, error, session });
+    return failure(completion.type === 'failure' ? completion.reason : null);
   }
 
   if (!code) return failure();
