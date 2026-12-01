@@ -5,6 +5,7 @@ import { appUrl } from '@/shared/lib/app-url';
 import { completeLogin } from '@/shared/lib/token';
 import {
   clearLoginSessionCookie,
+  setLoginSessionCookie,
   setRefreshTokenCookie,
 } from '@/shared/lib/cookies';
 
@@ -30,11 +31,17 @@ export async function GET(request: NextRequest) {
 
   if (!code) return failure();
 
-  const tokens = await completeLogin({ state, code, session });
-  if (!tokens) return failure();
+  const completion = await completeLogin({ state, code, session });
+  if (!completion) return failure();
+
+  if (completion.type === 'continue') {
+    const response = NextResponse.redirect(completion.authorizationUrl);
+    setLoginSessionCookie(response, completion.session);
+    return response;
+  }
 
   const response = NextResponse.redirect(appUrl('/', request));
-  setRefreshTokenCookie(response, tokens);
+  setRefreshTokenCookie(response, completion.tokens);
   clearLoginSessionCookie(response);
   return response;
 }
