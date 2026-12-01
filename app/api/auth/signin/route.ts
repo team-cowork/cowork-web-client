@@ -2,22 +2,11 @@ import { type NextRequest, NextResponse } from 'next/server';
 
 import { appUrl } from '@/shared/lib/app-url';
 import { setLoginSessionCookie } from '@/shared/lib/cookies';
-import { type LoginProvider, startLogin } from '@/shared/lib/token';
-
-const PROVIDERS: Record<string, LoginProvider> = {
-  github: 'GITHUB',
-  datagsm: 'DATAGSM',
-};
+import { startLogin } from '@/shared/lib/token';
 
 export async function GET(request: NextRequest) {
-  const provider =
-    PROVIDERS[request.nextUrl.searchParams.get('provider') ?? ''];
-  if (!provider) {
-    return NextResponse.redirect(appUrl('/auth/error', request));
-  }
-
   const redirectUri = appUrl('/api/auth/callback', request).toString();
-  const login = await startLogin(redirectUri, provider);
+  const login = await startLogin(redirectUri);
   if (!login) {
     return NextResponse.redirect(appUrl('/auth/error', request));
   }

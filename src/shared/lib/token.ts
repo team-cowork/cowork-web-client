@@ -6,8 +6,6 @@ import { type TokenPairResponse } from '@/shared/model/token';
 // 콜백 때 같은 이름으로 돌려보내야 하므로 이름과 값을 `name=value` 그대로 보관한다.
 const SERVER_LOGIN_SESSION_COOKIE_PREFIX = '__Host-cowork_oauth_';
 
-export type LoginProvider = 'GITHUB' | 'DATAGSM';
-
 export type LoginCompletion =
   | { type: 'tokens'; tokens: TokenPairResponse }
   | { type: 'continue'; authorizationUrl: string; session: string };
@@ -31,12 +29,14 @@ function getLoginSession(setCookies: string[] | undefined): string | null {
 
 export async function startLogin(
   redirectUri: string,
-  provider: LoginProvider,
 ): Promise<{ authorizationUrl: string; session: string } | null> {
   try {
     const response = await serverInstance.post<
       ApiResponse<{ authorization_url: string }>
-    >('/authorization/auth/authorize', { redirect_uri: redirectUri, provider });
+    >('/authorization/auth/authorize', {
+      redirect_uri: redirectUri,
+      provider: 'GITHUB',
+    });
     const authorizationUrl = response.data.data?.authorization_url;
     const session = getLoginSession(response.headers['set-cookie']);
     if (!authorizationUrl || !session) return null;
