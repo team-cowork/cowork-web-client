@@ -10,6 +10,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
 import { githubQueries } from '@/entities/github/api/github-queries';
+import { pullErrorDescription } from '@/entities/github/lib/pull-error-description';
 import { type GithubPullSummary } from '@/entities/github/model/github';
 import { GithubPrDetailModal } from '@/widgets/project-detail/ui/github-pr-detail-modal';
 import { formatDate } from '@/shared/lib/format-date';
@@ -30,11 +31,11 @@ interface PullBoardProps {
   canWrite: boolean;
 }
 
-function BoardError({ resetErrorBoundary }: FallbackProps) {
+function BoardError({ error, resetErrorBoundary }: FallbackProps) {
   return (
     <ErrorState
       title="PR 을 불러오지 못했어요"
-      description="잠시 후 다시 시도해 주세요."
+      description={pullErrorDescription(error)}
       action={<Button onClick={resetErrorBoundary}>다시 시도</Button>}
     />
   );

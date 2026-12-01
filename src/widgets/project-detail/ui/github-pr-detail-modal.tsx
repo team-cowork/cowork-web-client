@@ -6,6 +6,7 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
 import { githubQueries } from '@/entities/github/api/github-queries';
+import { pullErrorDescription } from '@/entities/github/lib/pull-error-description';
 import { GithubPrActions } from '@/features/github-pr-actions/ui/github-pr-actions';
 import { isGithubUrl } from '@/shared/lib/is-github-url';
 import { Badge } from '@/shared/ui/badge';
@@ -34,13 +35,14 @@ type PullTarget = Pick<
 >;
 
 function PullDetailError({
+  error,
   resetErrorBoundary,
   htmlUrl,
 }: FallbackProps & { htmlUrl?: string }) {
   return (
     <ErrorState
       title="PR 상세를 불러오지 못했어요"
-      description="잠시 후 다시 시도해 주세요."
+      description={pullErrorDescription(error)}
       action={
         <div className="flex items-center gap-3">
           <Button onClick={resetErrorBoundary}>다시 시도</Button>

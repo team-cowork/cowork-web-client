@@ -5,8 +5,8 @@ import { useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
-import { isHttpStatus } from '@/shared/api/http-error';
 import { githubQueries } from '@/entities/github/api/github-queries';
+import { pullErrorDescription } from '@/entities/github/lib/pull-error-description';
 import { type GithubPullSummary } from '@/entities/github/model/github';
 import { formatDate } from '@/shared/lib/format-date';
 import { Badge } from '@/shared/ui/badge';
@@ -34,16 +34,10 @@ function GithubPrReposError({ resetErrorBoundary }: FallbackProps) {
 }
 
 function PullBoardError({ error, resetErrorBoundary }: FallbackProps) {
-  const upstreamError = isHttpStatus(error, 502);
-
   return (
     <ErrorState
       title="PR 보드를 불러오지 못했어요"
-      description={
-        upstreamError
-          ? 'GitHub 응답에 문제가 있어요. 잠시 후 다시 시도해 주세요.'
-          : '잠시 후 다시 시도해 주세요.'
-      }
+      description={pullErrorDescription(error)}
       action={<Button onClick={resetErrorBoundary}>다시 시도</Button>}
     />
   );
