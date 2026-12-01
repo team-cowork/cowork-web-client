@@ -19,13 +19,16 @@ function getLoginSession(setCookies: string[] | undefined): string | null {
   return cookie;
 }
 
+export type LoginProvider = 'GITHUB' | 'DATAGSM';
+
 export async function startLogin(
   redirectUri: string,
+  provider: LoginProvider,
 ): Promise<{ authorizationUrl: string; session: string } | null> {
   try {
     const response = await serverInstance.post<
       ApiResponse<{ authorization_url: string }>
-    >('/authorization/auth/authorize', { redirect_uri: redirectUri });
+    >('/authorization/auth/authorize', { redirect_uri: redirectUri, provider });
     const authorizationUrl = response.data.data?.authorization_url;
     const session = getLoginSession(response.headers['set-cookie']);
     if (!authorizationUrl || !session) return null;
