@@ -1,10 +1,12 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
 import { type LoginFailureReason } from '@/shared/model/login-failure';
-import { LOGIN_SESSION_COOKIE } from '@/shared/model/token';
+import { LOGIN_NEXT_COOKIE, LOGIN_SESSION_COOKIE } from '@/shared/model/token';
 import { appUrl, authErrorUrl } from '@/shared/lib/app-url';
+import { safeNextPath } from '@/shared/lib/next-path';
 import { completeLogin } from '@/shared/lib/token';
 import {
+  clearLoginNextCookie,
   clearLoginSessionCookie,
   setLoginSessionCookie,
   setRefreshTokenCookie,
@@ -20,6 +22,7 @@ export async function GET(request: NextRequest) {
   const failure = (reason: LoginFailureReason | null = null) => {
     const response = NextResponse.redirect(authErrorUrl(request, reason));
     clearLoginSessionCookie(response);
+    clearLoginNextCookie(response);
     return response;
   };
 
@@ -41,8 +44,10 @@ export async function GET(request: NextRequest) {
     return response;
   }
 
-  const response = NextResponse.redirect(appUrl('/', request));
+  const next = safeNextPath(request.cookies.get(LOGIN_NEXT_COOKIE)?.value);
+  const response = NextResponse.redirect(appUrl(next ?? '/', request));
   setRefreshTokenCookie(response, completion.tokens);
   clearLoginSessionCookie(response);
+  clearLoginNextCookie(response);
   return response;
 }
