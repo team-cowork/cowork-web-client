@@ -10,12 +10,13 @@ export type LoginCompletion =
   | { type: 'tokens'; tokens: TokenPairResponse }
   | { type: 'continue'; authorizationUrl: string; session: string };
 
-// 서버는 콜백에서 쓴 시도의 쿠키를 지우는 값(빈 값)을 먼저 내리고, 이어갈 시도의 쿠키를 그 뒤에 내린다.
-// 그래서 빈 값은 건너뛰고 값이 있는 첫 쿠키를 고른다.
+// 서버는 콜백에서 쓴 시도의 쿠키를 지우는 값(`Max-Age=0`, 빈 값)을 먼저 내리고, 이어갈 시도의 쿠키를 그 뒤에 내린다.
+// 그래서 지우는 쿠키는 건너뛰고 값이 있는 첫 쿠키를 고른다.
 function getLoginSession(setCookies: string[] | undefined): string | null {
   for (const entry of setCookies ?? []) {
     const cookie = entry.split(';')[0].trim();
     if (!cookie.startsWith(SERVER_LOGIN_SESSION_COOKIE_PREFIX)) continue;
+    if (/;\s*max-age=0\s*(;|$)/i.test(entry)) continue;
 
     const separator = cookie.indexOf('=');
     if (separator <= SERVER_LOGIN_SESSION_COOKIE_PREFIX.length) continue;
