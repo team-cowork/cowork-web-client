@@ -6,6 +6,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 
 import { useRevokeTeamInvite } from '@/features/team-invite/model/use-revoke-team-invite';
 import { teamQueries } from '@/entities/team/api/team-queries';
+import { inviteUrl } from '@/entities/team/lib/invite-url';
 import {
   INVITE_DURATION_LABEL,
   type Invite,
@@ -103,7 +104,7 @@ function TeamInviteList({ teamId }: { teamId: number }) {
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <div className="flex items-center gap-2">
                   <span className="truncate typography-label-small text-on-surface">
-                    {invite.inviteCode}
+                    {inviteUrl(invite.inviteCode, window.location.origin)}
                   </span>
                   {invite.expired && <Badge color="red">만료됨</Badge>}
                 </div>

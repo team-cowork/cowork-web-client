@@ -128,3 +128,7 @@ export function meetingNoteTemplateEditPath(
 ): string {
   return `${meetingNoteTemplatesPath(teamId, channelId)}/${templateId}`;
 }
+
+export function invitePath(inviteCode: string): string {
+  return `/invite/${encodeURIComponent(inviteCode)}`;
+}

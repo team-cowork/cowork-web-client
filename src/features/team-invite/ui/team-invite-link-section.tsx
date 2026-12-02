@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { useCreateTeamInvite } from '@/features/team-invite/model/use-create-team-invite';
+import { inviteUrl } from '@/entities/team/lib/invite-url';
 import {
   INVITE_DURATIONS,
   INVITE_DURATION_LABEL,
@@ -20,7 +21,9 @@ export function TeamInviteLinkSection({ teamId }: { teamId: number }) {
   const handleCopy = async () => {
     if (!createInvite.data) return;
 
-    await navigator.clipboard.writeText(createInvite.data.inviteCode);
+    await navigator.clipboard.writeText(
+      inviteUrl(createInvite.data.inviteCode, window.location.origin),
+    );
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -35,11 +38,11 @@ export function TeamInviteLinkSection({ teamId }: { teamId: number }) {
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2 rounded-xl bg-surface-container px-3 py-2.5">
             <span className="min-w-0 flex-1 truncate typography-label-small text-on-surface">
-              {createInvite.data.inviteCode}
+              {inviteUrl(createInvite.data.inviteCode, window.location.origin)}
             </span>
             <button
               type="button"
-              aria-label="초대 코드 복사"
+              aria-label="초대 링크 복사"
               onClick={handleCopy}
               className="flex shrink-0 cursor-pointer items-center gap-1 text-on-surface-variant hover:text-on-surface"
             >

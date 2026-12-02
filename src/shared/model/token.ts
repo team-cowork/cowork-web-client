@@ -9,3 +9,4 @@ export const REFRESH_TOKEN_COOKIE = 'refresh_token';
 export const ACCESS_TOKEN_STORAGE_KEY = 'access_token';
 
 export const LOGIN_SESSION_COOKIE = 'oauth_login_session';
+export const LOGIN_NEXT_COOKIE = 'login_next';
