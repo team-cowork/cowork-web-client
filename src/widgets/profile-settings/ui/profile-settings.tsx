@@ -2,6 +2,8 @@
 
 import { type SyntheticEvent, useEffect, useState } from 'react';
 
+import Link from 'next/link';
+
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
@@ -33,6 +35,7 @@ import {
   useSaveProfile,
 } from '@/widgets/profile-settings/model/use-save-profile';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
+import { APPS_PATH } from '@/shared/model/paths';
 import { SettingsCard } from '@/shared/ui/settings-card';
 import { SettingsLayout } from '@/shared/ui/settings-layout';
 import { SettingsNavItem } from '@/shared/ui/settings-nav-item';
@@ -40,6 +43,14 @@ import { SettingsNavItem } from '@/shared/ui/settings-nav-item';
 function ProfileSettingsFooter() {
   return (
     <ul className="flex flex-col gap-0.5 border-t border-outline-variant pt-3">
+      <li>
+        <Link
+          href={APPS_PATH}
+          className="flex h-9 w-full items-center px-2.5 typography-label-small text-on-surface-variant transition-colors pixel-notch hover:bg-surface-container/60 hover:text-on-surface"
+        >
+          내 앱 개발
+        </Link>
+      </li>
       <li>
         <AdminConsoleLink />
       </li>
