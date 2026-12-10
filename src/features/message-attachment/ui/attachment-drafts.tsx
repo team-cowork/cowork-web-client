@@ -87,88 +87,92 @@ function AttachmentDraft({
   const progress = Math.max(0, Math.min(100, Math.round(upload.progress)));
 
   return (
-    <div
-      title={file.name}
-      className={cn(
-        'group pixel-frame flex w-36 flex-col gap-2 p-2 pixel-face-surface-container-low',
-        status === 'failed' ? 'pixel-line-error' : 'pixel-line-outline-variant',
-      )}
-    >
-      <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-surface-container text-on-surface-variant pixel-notch">
-        {imageType ? (
-          <LocalImage
-            file={file}
-            alt=""
-            className={cn(
-              'size-full object-cover',
-              spoiler && 'scale-110 blur-lg',
-            )}
-            onError={() => setBroken(true)}
-          />
-        ) : (
-          <FileTypeIcon kind={getFileKind(file.name)} size={40} />
+    // pixel-frame은 clip-path라 카드 밖으로 떠 있는 툴바를 자른다. 툴바는 자르지 않는 바깥 래퍼에 둔다.
+    <div title={file.name} className="group relative w-36">
+      <div
+        className={cn(
+          'pixel-frame flex flex-col gap-2 p-2 pixel-face-surface-container-low',
+          status === 'failed'
+            ? 'pixel-line-error'
+            : 'pixel-line-outline-variant',
         )}
+      >
+        <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-surface-container text-on-surface-variant pixel-notch">
+          {imageType ? (
+            <LocalImage
+              file={file}
+              alt=""
+              className={cn(
+                'size-full object-cover',
+                spoiler && 'scale-110 blur-lg',
+              )}
+              onError={() => setBroken(true)}
+            />
+          ) : (
+            <FileTypeIcon kind={getFileKind(file.name)} size={40} />
+          )}
 
-        {imageType && spoiler && status !== 'failed' && (
-          <span className="absolute bg-black/60 px-2 py-0.5 typography-label-x-small text-white pixel-notch">
-            스포일러
-          </span>
-        )}
+          {imageType && spoiler && status !== 'failed' && (
+            <span className="absolute bg-black/60 px-2 py-0.5 typography-label-x-small text-white pixel-notch">
+              스포일러
+            </span>
+          )}
 
-        {status === 'uploading' && (
-          <div className="absolute inset-0 flex items-center justify-center bg-surface/70 px-4">
-            <div
-              role="progressbar"
-              aria-label={`${file.name} 업로드 진행률`}
-              aria-valuenow={progress}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              className="h-1.5 w-full overflow-hidden bg-surface-variant"
-            >
+          {status === 'uploading' && (
+            <div className="absolute inset-0 flex items-center justify-center bg-surface/70 px-4">
               <div
-                className="h-full bg-primary transition-[width] pixel-notch"
-                style={{ width: `${progress}%` }}
-              />
+                role="progressbar"
+                aria-label={`${file.name} 업로드 진행률`}
+                aria-valuenow={progress}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="h-1.5 w-full overflow-hidden bg-surface-variant"
+              >
+                <div
+                  className="h-full bg-primary transition-[width] pixel-notch"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {status === 'sending' && (
-          <div className="absolute inset-0 flex items-center justify-center bg-surface/70">
-            <p
-              role="status"
-              className="typography-label-x-small text-on-surface-variant"
-            >
-              보내는 중…
-            </p>
-          </div>
-        )}
+          {status === 'sending' && (
+            <div className="absolute inset-0 flex items-center justify-center bg-surface/70">
+              <p
+                role="status"
+                className="typography-label-x-small text-on-surface-variant"
+              >
+                보내는 중…
+              </p>
+            </div>
+          )}
 
-        {status === 'failed' && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-error/15">
-            <AlertIcon size={28} className="text-error" />
-            <button
-              type="button"
-              onClick={onRetry}
-              className="flex h-7 cursor-pointer items-center gap-1 bg-surface-container-low px-2 typography-label-x-small text-on-surface pixel-notch hover:bg-surface-container"
-            >
-              <RefreshIcon size={14} />
-              다시 시도
-            </button>
-          </div>
+          {status === 'failed' && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-error/15">
+              <AlertIcon size={28} className="text-error" />
+              <button
+                type="button"
+                onClick={onRetry}
+                className="flex h-7 cursor-pointer items-center gap-1 bg-surface-container-low px-2 typography-label-x-small text-on-surface pixel-notch hover:bg-surface-container"
+              >
+                <RefreshIcon size={14} />
+                다시 시도
+              </button>
+            </div>
+          )}
+        </div>
+
+        <p className="truncate typography-label-x-small text-on-surface">
+          {file.name}
+        </p>
+        {status === 'failed' && upload.error && (
+          <p role="alert" className="typography-label-x-small text-error">
+            {upload.error}
+          </p>
         )}
       </div>
 
-      <p className="truncate typography-label-x-small text-on-surface">
-        {file.name}
-      </p>
-      {status === 'failed' && upload.error && (
-        <p role="alert" className="typography-label-x-small text-error">
-          {upload.error}
-        </p>
-      )}
-
-      <div className="pointer-events-none pixel-frame absolute -top-2 -right-2 flex items-center gap-0.5 p-0.5 opacity-0 transition-opacity pixel-face-surface-container-low group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100">
+      <div className="pointer-events-none pixel-frame absolute! -top-2 -right-2 flex items-center gap-0.5 p-0.5 opacity-0 transition-opacity pixel-face-surface-container-low group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100">
         {/* 보내는 중인 첨부는 이미 전송에 담겼으므로 바꾸거나 지울 수 없다 */}
         {imageType && onToggleSpoiler && status !== 'sending' && (
           <button

@@ -318,10 +318,12 @@ export function MessageList({
                     onClick: handleClick(message),
                     onKeyDown: handleKeyDown(message),
                   })}
+                  // pixel-notch는 clip-path라 행에 걸면 줄 위로 떠 있는 메시지 툴바까지 잘린다.
+                  // 노치 모양은 호버 배경(::before)에만 주고 행은 자르지 않는다.
                   className={cn(
-                    'pixel-notch',
+                    'relative isolate before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:pixel-notch',
                     selectable &&
-                      'cursor-pointer hover:bg-surface focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none',
+                      'cursor-pointer hover:before:bg-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary/50',
                   )}
                 >
                   <MessageRow
