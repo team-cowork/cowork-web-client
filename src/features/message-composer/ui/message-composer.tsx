@@ -18,6 +18,8 @@ export interface MessageComposerProps {
   onSend: () => void;
   placeholder?: string;
   leading?: ReactNode;
+  /** 전송 버튼 앞에 둘 버튼(예: 예약 전송) */
+  actions?: ReactNode;
   /** 입력란 위, 박스 안에 보여줄 전송 전 첨부 */
   attachments?: ReactNode;
   onPasteFiles?: (files: File[]) => void;
@@ -37,6 +39,7 @@ export function MessageComposer({
   onSend,
   placeholder = '메시지를 입력하세요. Markdown 지원',
   leading,
+  actions,
   attachments,
   onPasteFiles,
   canSendEmpty = false,
@@ -92,6 +95,7 @@ export function MessageComposer({
           placeholder={placeholder}
           className="max-h-32 min-w-0 flex-1 resize-none bg-transparent py-2.5 typography-subtext-large text-on-surface placeholder:text-on-surface-variant focus:outline-none"
         />
+        {actions}
         <IconButton
           size="M"
           variant="fill"
