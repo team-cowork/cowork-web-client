@@ -9,6 +9,7 @@ import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
 
 import { BlockedUserList } from '@/features/dm-manage/ui/blocked-user-list';
 import { LogoutButton } from '@/features/logout/ui/logout-button';
+import { ScheduledMessageList } from '@/features/message-schedule/ui/scheduled-message-list';
 import {
   ProfileBasicFields,
   type ProfileBasicValues,
@@ -43,10 +44,11 @@ function ProfileSettingsFooter() {
   );
 }
 
-type ProfileSettingsTab = 'account' | 'blocked';
+type ProfileSettingsTab = 'account' | 'scheduled' | 'blocked';
 
 const TABS: { value: ProfileSettingsTab; label: string }[] = [
   { value: 'account', label: '계정' },
+  { value: 'scheduled', label: '예약 메시지' },
   { value: 'blocked', label: '차단한 사용자' },
 ];
 
@@ -73,6 +75,12 @@ function TabContent({ tab }: { tab: ProfileSettingsTab }) {
   switch (tab) {
     case 'account':
       return <AccountSettings />;
+    case 'scheduled':
+      return (
+        <SettingsCard title="예약 메시지">
+          <ScheduledMessageList />
+        </SettingsCard>
+      );
     case 'blocked':
       return (
         <SettingsCard title="차단한 사용자">
