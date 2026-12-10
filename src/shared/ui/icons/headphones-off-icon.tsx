@@ -4,6 +4,7 @@ import { Icon, type IconProps } from '@team-cowork/design-system';
  * 스피커를 끈 헤드셋. 디자인 시스템에 없어 여기서 그린다.
  * HeadphonesIcon에 MicOffIcon · CameraOffIcon과 같은 방식으로 (1,1)–(14,14) 사선을 긋고,
  * 사선 오른쪽 한 칸을 비워 틈을 낸다.
+ * 디자인 시스템에 추가되면(team-cowork/cowork-design-system#8) 이 파일을 지우고 패키지에서 가져온다.
  */
 export const HeadphonesOffIcon = (props: IconProps) => (
   <Icon {...props}>
