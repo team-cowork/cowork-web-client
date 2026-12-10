@@ -13,6 +13,7 @@ import {
   resolveUserStatus,
 } from '@/entities/user/model/user';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
+import { UserStatusLabel } from '@/entities/user/ui/user-status-label';
 import { cn } from '@/shared/lib/cn';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
 
@@ -61,11 +62,12 @@ export function UserFooter({
           </div>
         </>
       )}
-      <div className="flex h-14 w-full items-center gap-2 bg-surface-container px-2">
+      <div className="flex h-16 w-full items-center gap-2 bg-surface-container px-2">
         <button
           type="button"
           aria-expanded={open}
           aria-haspopup="dialog"
+          aria-label={`${user?.name ?? ''} ${statusLabel}`.trim()}
           onClick={() => setOpen((prev) => !prev)}
           className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 px-1 py-1 text-left pixel-notch hover:bg-surface-container-high"
         >
@@ -73,15 +75,19 @@ export function UserFooter({
             user={user}
             size={32}
             ringClassName="ring-surface-container"
+            showStatus={false}
             loading="eager"
           />
-          <span className="flex min-w-0 flex-1 flex-col gap-px">
-            <span className="truncate text-[0.875rem] font-semibold text-on-surface">
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate text-[0.875rem] leading-tight font-semibold text-on-surface">
               {user?.name ?? ''}
             </span>
-            <span className="truncate typography-subtext-small leading-normal text-on-surface-variant">
-              {statusLabel}
-            </span>
+            {status && (
+              <UserStatusLabel
+                status={status}
+                className="-ml-1 typography-subtext-small leading-normal text-on-surface-variant"
+              />
+            )}
           </span>
         </button>
         <button

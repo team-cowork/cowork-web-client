@@ -10,6 +10,7 @@ import {
   type User,
 } from '@/entities/user/model/user';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
+import { UserStatusLabel } from '@/entities/user/ui/user-status-label';
 import { cn } from '@/shared/lib/cn';
 import { MobileNavButton } from '@/shared/ui/mobile-nav-button';
 
@@ -28,28 +29,43 @@ export function DmHeader({
   className,
 }: DmHeaderProps) {
   const status = user ? resolveUserStatus(user) : null;
-  const subtitle =
-    user?.status_message ?? (status ? USER_STATUS_LABEL[status] : null);
 
   return (
     <header
       className={cn('flex h-12 shrink-0 items-center gap-2 px-4', className)}
     >
       <MobileNavButton />
-      <UserAvatar user={user} size={24} ringClassName="ring-background" />
+      {/* 좁은 화면에서는 상태 곰돌이를 숨기므로 그때만 아바타 점으로 상태를 보인다. */}
+      <UserAvatar
+        user={user}
+        size={24}
+        ringClassName="ring-background"
+        className="md:hidden"
+      />
+      <UserAvatar
+        user={user}
+        size={24}
+        showStatus={false}
+        className="max-md:hidden"
+      />
       <h1 className="min-w-0 truncate typography-label-small text-on-surface">
         {user ? (user.nickname ?? user.name) : ''}
       </h1>
 
-      {subtitle && (
+      {status && (
         <>
           <span
             aria-hidden
             className="h-5 w-px shrink-0 bg-outline-variant max-md:hidden"
           />
-          <p className="min-w-0 flex-1 truncate typography-subtext-medium text-on-surface-variant max-md:hidden">
-            {subtitle}
-          </p>
+          <UserStatusLabel
+            status={status}
+            className="flex-1 typography-subtext-medium text-on-surface-variant max-md:hidden"
+          >
+            {user?.status_message
+              ? `${USER_STATUS_LABEL[status]} · ${user.status_message}`
+              : USER_STATUS_LABEL[status]}
+          </UserStatusLabel>
         </>
       )}
 

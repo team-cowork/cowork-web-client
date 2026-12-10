@@ -1,5 +1,3 @@
-import { StatusBear } from '@team-cowork/design-system';
-
 import {
   USER_STATUS_DOT_CLASS,
   USER_STATUS_LABEL,
@@ -13,30 +11,25 @@ export interface UserAvatarProps {
   user?: User;
   size?: number;
   ringClassName?: string;
+  /** 모서리 상태 점. 상태별로 묶인 목록처럼 상태가 이미 드러나는 곳에서는 끈다. */
+  showStatus?: boolean;
   loading?: 'eager' | 'lazy';
   className?: string;
 }
 
 /**
- * 상태 곰돌이 배지 크기. 스프라이트가 32 그리드라 픽셀이 뭉개지지 않는 크기만 쓴다.
- * 아바타가 32보다 작으면 곰돌이를 알아볼 수 없어 null을 돌려주고 색 점으로 대신한다.
+ * 아바타 모서리에는 언제나 색 점으로 상태를 보인다.
+ * 상태 곰돌이는 상태 이름과 함께 UserStatusLabel로만 쓴다.
  */
-function statusBadgeSize(size: number): number | null {
-  if (size >= 64) return 32;
-  if (size >= 48) return 24;
-  if (size >= 32) return 16;
-  return null;
-}
-
 export function UserAvatar({
   user,
   size = 40,
   ringClassName = 'ring-surface',
+  showStatus = true,
   loading,
   className,
 }: UserAvatarProps) {
-  const status = user ? resolveUserStatus(user) : null;
-  const badgeSize = statusBadgeSize(size);
+  const status = showStatus && user ? resolveUserStatus(user) : null;
   const dotSize = Math.max(8, Math.round(size * 0.3));
 
   return (
@@ -47,38 +40,18 @@ export function UserAvatar({
         size={size}
         loading={loading}
       />
-      {status &&
-        (badgeSize ? (
-          <span
-            role="img"
-            aria-label={USER_STATUS_LABEL[status]}
-            style={{ width: badgeSize, height: badgeSize }}
-            className={cn(
-              'pointer-events-none absolute -right-0.5 -bottom-0.5 inline-flex ring-2',
-              ringClassName,
-            )}
-          >
-            {/* SVG라 배지 크기에 맞춰 줄어든다. 작은 배지에서 숨쉬기 루프는 시선을 흩뜨려 끈다. */}
-            <StatusBear
-              status={status}
-              size={32}
-              animated={false}
-              decorative
-              className="size-full"
-            />
-          </span>
-        ) : (
-          <span
-            role="img"
-            aria-label={USER_STATUS_LABEL[status]}
-            style={{ width: dotSize, height: dotSize }}
-            className={cn(
-              'pointer-events-none absolute right-0 bottom-0 ring-2',
-              USER_STATUS_DOT_CLASS[status],
-              ringClassName,
-            )}
-          />
-        ))}
+      {status && (
+        <span
+          role="img"
+          aria-label={USER_STATUS_LABEL[status]}
+          style={{ width: dotSize, height: dotSize }}
+          className={cn(
+            'pointer-events-none absolute right-0 bottom-0 ring-2',
+            USER_STATUS_DOT_CLASS[status],
+            ringClassName,
+          )}
+        />
+      )}
     </span>
   );
 }
