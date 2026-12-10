@@ -2,12 +2,15 @@
 
 import { type ReactNode } from 'react';
 
+import Link from 'next/link';
+
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
 import {
   Badge,
   Button,
+  CalendarIcon,
   ErrorState,
   FolderIcon,
   LoadingPane,
@@ -26,7 +29,7 @@ import { UserAvatar } from '@/entities/user/ui/user-avatar';
 import { useMoveProject } from '@/features/project-reorder/model/use-move-project';
 import { ProjectSettingsMenu } from '@/features/project-settings/ui/project-settings-menu';
 import { formatDate } from '@/shared/lib/format-date';
-import { channelPath } from '@/shared/model/paths';
+import { channelPath, projectCalendarPath } from '@/shared/model/paths';
 import { MobileNavButton } from '@/shared/ui/mobile-nav-button';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 import { GithubPrBoard } from '@/widgets/project-detail/ui/github-pr-board';
@@ -108,6 +111,13 @@ export function ProjectDetail({ teamId, projectId }: ProjectDetailProps) {
           )}
         </header>
 
+        <nav aria-label="프로젝트 바로 가기" className="flex flex-wrap gap-2">
+          <ShortcutLink href={projectCalendarPath(teamId, projectId)}>
+            <CalendarIcon size={16} />
+            일정
+          </ShortcutLink>
+        </nav>
+
         <Section title="채널">
           <QueryBoundary
             loadingFallback={<LoadingPane label="채널을 불러오는 중…" />}
@@ -135,6 +145,23 @@ export function ProjectDetail({ teamId, projectId }: ProjectDetailProps) {
         </Section>
       </div>
     </div>
+  );
+}
+
+function ShortcutLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className="flex h-9 items-center gap-1.5 bg-surface px-3 typography-label-small text-on-surface transition-colors pixel-notch hover:bg-surface-container"
+    >
+      {children}
+    </Link>
   );
 }
 
