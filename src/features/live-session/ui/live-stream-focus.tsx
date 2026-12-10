@@ -8,6 +8,7 @@ import { HeadphonesIcon } from '@team-cowork/design-system';
 
 import { cn } from '@/shared/lib/cn';
 import { useElapsedTime } from '@/shared/lib/use-elapsed-time';
+import { HeadphonesOffIcon } from '@/shared/ui/icons/headphones-off-icon';
 import { TrackVideo } from '@/shared/ui/track-video';
 
 export interface LiveStreamFocusProps {
@@ -80,7 +81,11 @@ export function LiveStreamFocus({
                     : 'bg-error text-on-error',
                 )}
               >
-                <HeadphonesIcon size={18} />
+                {audioEnabled ? (
+                  <HeadphonesIcon size={18} />
+                ) : (
+                  <HeadphonesOffIcon size={18} />
+                )}
               </button>
             )}
             <button

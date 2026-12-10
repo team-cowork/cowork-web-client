@@ -12,6 +12,7 @@ import {
 
 import { cn } from '@/shared/lib/cn';
 import { type CameraControl } from '@/shared/model/camera-control';
+import { HeadphonesOffIcon } from '@/shared/ui/icons/headphones-off-icon';
 
 export interface VoiceControlsProps {
   micEnabled: boolean;
@@ -41,6 +42,7 @@ export function VoiceControls({
   className,
 }: VoiceControlsProps) {
   const MicStateIcon = micEnabled ? MicIcon : MicOffIcon;
+  const AudioStateIcon = audioEnabled ? HeadphonesIcon : HeadphonesOffIcon;
 
   return (
     <div
@@ -76,7 +78,7 @@ export function VoiceControls({
             : 'bg-error text-on-error',
         )}
       >
-        <HeadphonesIcon size={22} />
+        <AudioStateIcon size={22} />
       </button>
 
       {camera && (
