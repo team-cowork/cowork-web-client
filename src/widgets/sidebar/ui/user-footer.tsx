@@ -2,6 +2,8 @@
 
 import { type ReactNode, useState } from 'react';
 
+import { usePathname } from 'next/navigation';
+
 import { useQuery } from '@tanstack/react-query';
 
 import { MenuBackdrop, Modal, SettingsIcon } from '@team-cowork/design-system';
@@ -32,7 +34,12 @@ export function UserFooter({
   const { data: user } = useQuery(userQueries.me());
   const [open, setOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  // 설정 안의 링크(예: 운영 도구)로 다른 화면에 가면 모달을 닫는다.
+  const pathname = usePathname();
+  const [settingsOpenedAt, setSettingsOpenedAt] = useState<string | null>(null);
+  const settingsOpen = settingsOpenedAt === pathname;
+  const setSettingsOpen = (next: boolean) =>
+    setSettingsOpenedAt(next ? pathname : null);
 
   useEscapeToClose(open, () => setOpen(false));
 
