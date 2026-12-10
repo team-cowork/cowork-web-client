@@ -33,6 +33,14 @@ export function projectCalendarPath(teamId: number, projectId: number): string {
   return `${projectPath(teamId, projectId)}/calendar`;
 }
 
+export function teamRoadmapsPath(teamId: number): string {
+  return `/teams/${teamId}/roadmaps`;
+}
+
+export function teamRoadmapPath(teamId: number, roadmapId: number): string {
+  return `${teamRoadmapsPath(teamId)}/${roadmapId}`;
+}
+
 export function dmPath(channelId: number): string {
   return `/dms/${channelId}`;
 }
