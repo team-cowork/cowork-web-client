@@ -1,5 +1,6 @@
 import {
   LICENSE_PATH,
+  OPEN_SOURCE_PATH,
   PRIVACY_PATH,
   SIGNIN_PATH,
   TERMS_PATH,
@@ -11,6 +12,7 @@ export const PUBLIC_PATHS = [
   PRIVACY_PATH,
   TERMS_PATH,
   LICENSE_PATH,
+  OPEN_SOURCE_PATH,
 ];
 
 export function isPublicPath(pathname: string): boolean {

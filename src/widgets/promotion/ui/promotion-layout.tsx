@@ -8,6 +8,7 @@ import { GITHUB_ORGANIZATION_URL } from '@/widgets/promotion/model/promotion-con
 import {
   HOME_PATH,
   LICENSE_PATH,
+  OPEN_SOURCE_PATH,
   PRIVACY_PATH,
   TERMS_PATH,
 } from '@/shared/model/paths';
@@ -54,6 +55,9 @@ export function PromotionLayout({ children }: { children: ReactNode }) {
             </Link>
             <Link href={TERMS_PATH} className={footerLink}>
               서비스 이용약관
+            </Link>
+            <Link href={OPEN_SOURCE_PATH} className={footerLink}>
+              오픈소스
             </Link>
             <a
               href={GITHUB_ORGANIZATION_URL}
