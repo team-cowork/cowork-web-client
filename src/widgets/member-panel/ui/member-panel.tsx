@@ -9,15 +9,8 @@ import { Button } from '@team-cowork/design-system';
 
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { userQueries } from '@/entities/user/api/user-queries';
-import {
-  USER_STATUSES,
-  USER_STATUS_LABEL,
-  type User,
-  type UserStatus,
-  resolveUserStatus,
-} from '@/entities/user/model/user';
+import { type User, resolveUserStatus } from '@/entities/user/model/user';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
-import { UserStatusLabel } from '@/entities/user/ui/user-status-label';
 import { UserProfilePopover } from '@/features/user-profile-view/ui/user-profile-popover';
 import { cn } from '@/shared/lib/cn';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
@@ -27,9 +20,10 @@ export interface MemberPanelProps {
   className?: string;
 }
 
-/** 상태를 알 수 없으면 접속하지 않은 것으로 본다. */
-function statusOf(user: User): UserStatus {
-  return resolveUserStatus(user) ?? 'offline';
+function isOnline(user: User): boolean {
+  const status = resolveUserStatus(user);
+
+  return status !== null && status !== 'offline';
 }
 
 const MEMBER_SKELETON = (
@@ -83,6 +77,8 @@ function MemberList({ channelId }: { channelId: number }) {
   });
 
   const users = results.flatMap((result) => (result.data ? [result.data] : []));
+  const online = users.filter(isOnline);
+  const offline = users.filter((user) => !isOnline(user));
   const loading = results.some((result) => result.isPending);
   // 프로필을 띄울 멤버와 누른 항목. 닫혀 있으면 null이다.
   const [profile, setProfile] = useState<{
@@ -102,15 +98,13 @@ function MemberList({ channelId }: { channelId: number }) {
         </p>
       )}
 
-      {/* 상태별로 묶고 묶음 머리에 상태 곰돌이를 둔다. 묶음이 곧 상태라 아바타에는 점을 그리지 않는다. */}
-      {USER_STATUSES.map((status) => (
-        <MemberSection
-          key={status}
-          status={status}
-          users={users.filter((user) => statusOf(user) === status)}
-          onSelect={openProfile}
-        />
-      ))}
+      <MemberSection label="온라인" users={online} onSelect={openProfile} />
+      <MemberSection
+        label="오프라인"
+        users={offline}
+        onSelect={openProfile}
+        dimmed
+      />
 
       {profile && (
         <UserProfilePopover
@@ -124,23 +118,20 @@ function MemberList({ channelId }: { channelId: number }) {
 }
 
 interface MemberSectionProps {
-  status: UserStatus;
+  label: string;
   users: User[];
   /** 멤버를 누르면 그 항목 옆에 프로필을 연다 */
   onSelect: (userId: number, anchor: HTMLElement) => void;
+  dimmed?: boolean;
 }
 
-function MemberSection({ status, users, onSelect }: MemberSectionProps) {
+function MemberSection({ label, users, onSelect, dimmed }: MemberSectionProps) {
   if (users.length === 0) return null;
 
-  const dimmed = status === 'offline';
-
   return (
-    <section className="mt-2 first:mt-0">
-      <h3 className="flex h-10 items-center px-1 typography-subtext-small text-on-surface-variant">
-        <UserStatusLabel status={status}>
-          {USER_STATUS_LABEL[status]} — {users.length}
-        </UserStatusLabel>
+    <section>
+      <h3 className="flex h-8 items-center px-2 typography-subtext-small text-on-surface-variant">
+        {label} — {users.length}
       </h3>
       <ul className="flex flex-col">
         {users.map((user) => (
@@ -154,7 +145,7 @@ function MemberSection({ status, users, onSelect }: MemberSectionProps) {
                 dimmed && 'opacity-50',
               )}
             >
-              <UserAvatar user={user} size={32} showStatus={false} />
+              <UserAvatar user={user} size={32} />
               <span className="min-w-0 flex-1 truncate typography-label-x-small text-on-surface">
                 {user.nickname ?? user.name}
               </span>

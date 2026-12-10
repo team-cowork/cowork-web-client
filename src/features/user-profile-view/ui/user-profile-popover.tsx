@@ -8,14 +8,9 @@ import { useQuery } from '@tanstack/react-query';
 import { Badge } from '@team-cowork/design-system';
 
 import { userQueries } from '@/entities/user/api/user-queries';
-import {
-  USER_STATUS_LABEL,
-  resolveUserStatus,
-  type User,
-} from '@/entities/user/model/user';
+import { type User } from '@/entities/user/model/user';
 import { ProfileBanner } from '@/entities/user/ui/profile-banner';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
-import { UserStatusLabel } from '@/entities/user/ui/user-status-label';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
 import { ImageViewer } from '@/shared/ui/image-viewer';
 
@@ -168,13 +163,11 @@ function ProfileContent({
 }) {
   const chips = buildChips(user);
   const handle = user.nickname ?? user.github_id;
-  const status = resolveUserStatus(user);
   const avatar = (
     <UserAvatar
       user={user}
       size={80}
       ringClassName="ring-surface-container-low"
-      showStatus={false}
       loading="eager"
     />
   );
@@ -212,23 +205,10 @@ function ProfileContent({
           </div>
         </div>
 
-        {status && (
-          <UserStatusLabel
-            status={status}
-            wrap
-            className="bg-surface-container px-2 py-2 pixel-notch"
-          >
-            <span className="flex flex-col">
-              <span className="typography-label-x-small text-on-surface">
-                {USER_STATUS_LABEL[status]}
-              </span>
-              {user.status_message && (
-                <span className="typography-subtext-medium text-on-surface-variant">
-                  {user.status_message}
-                </span>
-              )}
-            </span>
-          </UserStatusLabel>
+        {user.status_message && (
+          <p className="bg-surface-container px-3 py-2 typography-subtext-medium text-on-surface pixel-notch">
+            {user.status_message}
+          </p>
         )}
 
         {user.description && (
