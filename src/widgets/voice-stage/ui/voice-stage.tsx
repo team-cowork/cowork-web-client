@@ -135,6 +135,7 @@ export function VoiceStage({ channelId, className }: VoiceStageProps) {
         }
         speaking={participant.speaking}
         muted={participant.muted}
+        deafened={participant.deafened}
         live={showLiveTile && participant.userId === liveHostUserId}
         videoTrack={camera?.track}
         mirrored={camera?.isLocal}

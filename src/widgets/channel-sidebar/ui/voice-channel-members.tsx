@@ -10,6 +10,7 @@ import { userDisplayName } from '@/entities/user/lib/user-display';
 import { useVoiceChannelParticipants } from '@/features/voice-session/model/use-voice-channel-participants';
 import { cn } from '@/shared/lib/cn';
 import { Avatar } from '@/shared/ui/avatar';
+import { HeadphonesOffIcon } from '@/shared/ui/icons/headphones-off-icon';
 
 export interface VoiceChannelMembersProps {
   channelId: number;
@@ -95,6 +96,13 @@ export function VoiceChannelMembers({
               <MicOffIcon
                 size={14}
                 aria-label="마이크 꺼짐"
+                className="shrink-0"
+              />
+            )}
+            {member.deafened && (
+              <HeadphonesOffIcon
+                size={14}
+                aria-label="스피커 꺼짐"
                 className="shrink-0"
               />
             )}

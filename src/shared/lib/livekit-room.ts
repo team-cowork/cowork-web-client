@@ -5,6 +5,8 @@ export interface RoomParticipantSnapshot {
   userId: number | null;
   speaking: boolean;
   muted: boolean;
+  /** 스피커(다른 참가자 소리)를 끈 상태. 참가자가 데이터 메시지로 알려 준다 */
+  deafened: boolean;
   isLocal: boolean;
 }
 
@@ -20,14 +22,59 @@ export function listParticipants(room: Room) {
   return [room.localParticipant, ...room.remoteParticipants.values()];
 }
 
-export function toRoomParticipants(room: Room): RoomParticipantSnapshot[] {
+const NO_DEAFENED: ReadonlySet<string> = new Set();
+
+/** deafened에는 스피커를 끈 참가자의 identity를 담는다 */
+export function toRoomParticipants(
+  room: Room,
+  deafened: ReadonlySet<string> = NO_DEAFENED,
+): RoomParticipantSnapshot[] {
   return listParticipants(room).map((participant) => ({
     identity: participant.identity,
     userId: toUserId(participant.identity),
     speaking: participant.isSpeaking,
     muted: !participant.isMicrophoneEnabled,
+    deafened: deafened.has(participant.identity),
     isLocal: participant.isLocal,
   }));
+}
+
+// 스피커 끄기는 내 쪽 음량만 바꾸므로 LiveKit이 다른 참가자에게 알려 주지 않는다.
+// 서버 토큰에 참가자 속성을 바꿀 권한이 없어 데이터 메시지로 알린다.
+export const VOICE_STATE_TOPIC = 'voice-state';
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
+/** to를 주면 그 참가자에게만 보낸다. 데이터 전송 권한이 없는 방에서는 조용히 넘어간다 */
+export async function publishDeafened(
+  room: Room,
+  deafened: boolean,
+  to?: string[],
+) {
+  await room.localParticipant
+    .publishData(encoder.encode(JSON.stringify({ deafened })), {
+      reliable: true,
+      topic: VOICE_STATE_TOPIC,
+      destinationIdentities: to,
+    })
+    .catch(() => undefined);
+}
+
+/** 형식이 맞지 않으면 null */
+export function readDeafened(payload: Uint8Array): boolean | null {
+  try {
+    const value: unknown = JSON.parse(decoder.decode(payload));
+
+    return typeof value === 'object' &&
+      value !== null &&
+      'deafened' in value &&
+      typeof value.deafened === 'boolean'
+      ? value.deafened
+      : null;
+  } catch {
+    return null;
+  }
 }
 
 export interface RoomCamera {

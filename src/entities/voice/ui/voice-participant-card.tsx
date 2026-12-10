@@ -6,6 +6,7 @@ import { userDisplayName } from '@/entities/user/lib/user-display';
 import { type User } from '@/entities/user/model/user';
 import { cn } from '@/shared/lib/cn';
 import { Avatar } from '@/shared/ui/avatar';
+import { HeadphonesOffIcon } from '@/shared/ui/icons/headphones-off-icon';
 import { TrackVideo } from '@/shared/ui/track-video';
 
 export interface VoiceParticipantCardProps {
@@ -13,6 +14,8 @@ export interface VoiceParticipantCardProps {
   fallbackName?: string;
   speaking?: boolean;
   muted?: boolean;
+  /** 스피커를 끈 상태. 마이크 아이콘 옆에 사선 그은 헤드셋을 보인다 */
+  deafened?: boolean;
   live?: boolean;
   /** 카메라를 켰으면 아바타 대신 영상을 보여 준다 */
   videoTrack?: Track;
@@ -25,6 +28,7 @@ export function VoiceParticipantCard({
   fallbackName,
   speaking = false,
   muted = false,
+  deafened = false,
   live = false,
   videoTrack,
   mirrored = false,
@@ -54,6 +58,13 @@ export function VoiceParticipantCard({
             aria-label={muted ? '마이크 꺼짐' : '마이크 켜짐'}
             className="shrink-0 text-white"
           />
+          {deafened && (
+            <HeadphonesOffIcon
+              size={14}
+              aria-label="스피커 꺼짐"
+              className="shrink-0 text-white"
+            />
+          )}
           <span className="truncate typography-subtext-medium text-white">
             {displayName}
           </span>
@@ -91,6 +102,13 @@ export function VoiceParticipantCard({
             muted ? 'text-primary' : 'text-on-surface-variant',
           )}
         />
+        {deafened && (
+          <HeadphonesOffIcon
+            size={16}
+            aria-label="스피커 꺼짐"
+            className="shrink-0 text-primary"
+          />
+        )}
         <span className="truncate typography-label-small text-on-surface">
           {displayName}
         </span>
