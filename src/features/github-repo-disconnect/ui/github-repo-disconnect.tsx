@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 
+import { Button, Dialog } from '@team-cowork/design-system';
+
 import { useDisconnectGithubRepo } from '@/features/github-repo-disconnect/model/use-disconnect-github-repo';
 import { type ProjectGithubRepo } from '@/entities/github/model/github';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
 
 export function GithubRepoDisconnect({
   projectId,

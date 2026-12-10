@@ -1,7 +1,6 @@
 import { type ReactNode } from 'react';
 
-import { IconButton } from '@/shared/ui/icon-button';
-import { ArrowLeftIcon } from '@/shared/ui/icons/arrow-left-icon';
+import { ArrowLeftIcon, IconButton } from '@team-cowork/design-system';
 
 export interface MeetingNotePageHeaderProps {
   title: string;

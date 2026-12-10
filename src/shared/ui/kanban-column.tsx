@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 
-import { Badge } from '@/shared/ui/badge';
+import { Badge } from '@team-cowork/design-system';
 
 export interface KanbanColumnProps {
   title: string;
@@ -18,9 +18,9 @@ export function KanbanColumn({
   emptyText,
 }: KanbanColumnProps) {
   return (
-    <section className="flex min-w-0 flex-col gap-3 rounded-xl bg-surface-container p-3">
+    <section className="flex min-w-0 flex-col gap-3 bg-surface-container p-3 pixel-notch">
       <h2 className="flex items-center gap-2 typography-label-medium text-on-surface">
-        <span aria-hidden className="size-1.5 rounded-full bg-on-surface" />
+        <span aria-hidden className="size-1.5 bg-on-surface" />
         {title}
         <Badge>{count}</Badge>
       </h2>

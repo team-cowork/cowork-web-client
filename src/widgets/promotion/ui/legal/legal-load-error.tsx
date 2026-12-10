@@ -4,7 +4,7 @@ import { useTransition } from 'react';
 
 import { useRouter } from 'next/navigation';
 
-import { Button } from '@/shared/ui/button';
+import { Button } from '@team-cowork/design-system';
 
 /** Gateway에서 문서를 받지 못했을 때. 다시 시도하면 서버에서 새로 받아 온다. */
 export function LegalLoadError({ title }: { title: string }) {

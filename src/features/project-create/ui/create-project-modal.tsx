@@ -4,11 +4,10 @@ import { type SyntheticEvent, useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
+import { Button, Modal, TextField } from '@team-cowork/design-system';
+
 import { useCreateProject } from '@/features/project-create/model/use-create-project';
 import { projectPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { Modal } from '@/shared/ui/modal';
-import { TextField } from '@/shared/ui/text-field';
 
 export interface CreateProjectModalProps {
   open: boolean;

@@ -2,10 +2,12 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useToast } from '@team-cowork/design-system';
+
 import { getHttpStatus } from '@/shared/api/http-error';
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { postProjectGithubRepo } from '@/entities/github/api/post-project-github-repo';
-import { useToast } from '@/shared/ui/toast-provider';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 export function useConnectGithubRepo(projectId: number, onClose: () => void) {
   const queryClient = useQueryClient();
@@ -18,7 +20,7 @@ export function useConnectGithubRepo(projectId: number, onClose: () => void) {
       await queryClient.invalidateQueries({
         queryKey: githubQueries.projectRepos(projectId).queryKey,
       });
-      toast('저장소를 연결했어요.');
+      toast('저장소를 연결했어요.', SUCCESS_TOAST);
       onClose();
     },
     onError: (error) => {

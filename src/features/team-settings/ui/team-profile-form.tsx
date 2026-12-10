@@ -2,10 +2,10 @@
 
 import { type SyntheticEvent, useState } from 'react';
 
+import { Button, TextField } from '@team-cowork/design-system';
+
 import { useUpdateTeam } from '@/features/team-settings/model/use-update-team';
 import { type Team } from '@/entities/team/model/team';
-import { Button } from '@/shared/ui/button';
-import { TextField } from '@/shared/ui/text-field';
 
 export interface TeamProfileFormProps {
   team: Team;

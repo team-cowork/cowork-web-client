@@ -1,6 +1,8 @@
 allowBuilds:
   sharp: true
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@team-cowork/design-system@0.2.0'
 onlyBuiltDependencies:
   - sharp
   - unrs-resolver

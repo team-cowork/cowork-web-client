@@ -8,10 +8,10 @@ import {
   useState,
 } from 'react';
 
+import { Button, Modal } from '@team-cowork/design-system';
+
 import { cropToSquare } from '@/features/profile-image/lib/crop-image';
 import { type ImageCrop } from '@/features/profile-image/model/profile-image-draft';
-import { Button } from '@/shared/ui/button';
-import { Modal } from '@/shared/ui/modal';
 
 const VIEWPORT = 280;
 const MAX_ZOOM = 4;
@@ -201,7 +201,7 @@ export function ProfileImageCropper({
             onPointerCancel={() => (drag.current = null)}
             onKeyDown={handleKeyDown}
             style={{ width: VIEWPORT, height: VIEWPORT }}
-            className="relative cursor-grab touch-none overflow-hidden rounded-xl bg-surface-container select-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none active:cursor-grabbing"
+            className="relative cursor-grab touch-none overflow-hidden bg-surface-container pixel-notch select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary active:cursor-grabbing"
           >
             {image && (
               // blob URL은 이미지 최적화 서버가 읽을 수 없어 next/image 대신 img를 쓴다.
@@ -221,7 +221,7 @@ export function ProfileImageCropper({
             {/* 원 바깥을 어둡게 덮어 프로필 사진이 될 부분만 드러낸다. */}
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-full shadow-[0_0_0_9999px_rgba(0,0,0,0.55)] ring-2 ring-white/80"
+              className="pointer-events-none absolute inset-0 shadow-[0_0_0_9999px_rgba(0,0,0,0.55)] ring-2 ring-white/80"
             />
           </div>
         )}

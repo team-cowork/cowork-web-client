@@ -7,11 +7,10 @@ import { notFound } from 'next/navigation';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { isHttpStatus } from '@/shared/api/http-error';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface MeetingNoteRouteProps {

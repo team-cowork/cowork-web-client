@@ -2,10 +2,10 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import { ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { userQueries } from '@/entities/user/api/user-queries';
 import { ProfileCard } from '@/entities/user/ui/profile-card';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface MyProfileProps {

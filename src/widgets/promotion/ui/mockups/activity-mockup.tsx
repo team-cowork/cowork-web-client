@@ -177,13 +177,12 @@ export function ActivityMockup() {
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold">활동</span>
             <span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#10b981]">
-              <span className="mock-live-dot size-1.5 rounded-full bg-current" />{' '}
-              실시간
+              <span className="mock-live-dot size-1.5 bg-current" /> 실시간
             </span>
           </div>
           <div className="flex items-center gap-2">
             {unread > 0 && (
-              <span className="rounded-full bg-(--accent) px-1.5 py-0.5 text-[9px] font-bold text-white">
+              <span className="bg-(--accent) px-1.5 py-0.5 text-[9px] font-bold text-white pixel-notch">
                 새 활동 {unread}
               </span>
             )}
@@ -224,13 +223,13 @@ export function ActivityMockup() {
                 initial={item.isNew ? POP_IN.initial : false}
                 animate={{ ...POP_IN.animate, opacity: item.read ? 0.5 : 1 }}
                 onClick={() => markRead(item.id)}
-                className="flex shrink-0 cursor-pointer items-center gap-2.5 rounded-xl border border-gray-100 bg-gray-50 p-2.5"
+                className="pixel-frame flex shrink-0 cursor-pointer items-center gap-2.5 p-2.5 pixel-face-gray-50 pixel-line-gray-100"
               >
                 <span className="relative shrink-0">
                   <MockAvatar img={item.avatar} size={32} />
                   <span
                     className={cn(
-                      'absolute -right-0.5 -bottom-0.5 flex size-4 items-center justify-center rounded-full shadow-[0_0_0_2px_white]',
+                      'absolute -right-0.5 -bottom-0.5 flex size-4 items-center justify-center shadow-[0_0_0_2px_white]',
                       TYPE_STYLES[item.type].color,
                     )}
                   >
@@ -250,7 +249,7 @@ export function ActivityMockup() {
                 </div>
                 <span
                   className={cn(
-                    'size-1.5 shrink-0 rounded-full bg-(--accent)',
+                    'size-1.5 shrink-0 bg-(--accent)',
                     item.read && 'invisible',
                   )}
                 />

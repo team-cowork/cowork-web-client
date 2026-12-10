@@ -4,14 +4,17 @@ import { useState } from 'react';
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import {
+  EmptyState,
+  ErrorState,
+  SettingsIcon,
+} from '@team-cowork/design-system';
+
 import { useSetChannelRolePolicy } from '@/features/channel-role-policies/model/use-set-channel-role-policy';
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { teamQueries } from '@/entities/team/api/team-queries';
 import { RolePermissionList } from '@/entities/team/ui/role-permission-list';
 import { cn } from '@/shared/lib/cn';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { SettingsIcon } from '@/shared/ui/icons/settings-icon';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 const EDITOR_SKELETON = (
@@ -20,11 +23,11 @@ const EDITOR_SKELETON = (
       {Array.from({ length: 3 }, (_, index) => (
         <span
           key={index}
-          className="block h-10 animate-pulse rounded-lg bg-surface-container"
+          className="block h-10 animate-pulse bg-surface-container pixel-notch"
         />
       ))}
     </div>
-    <span className="block h-64 flex-1 animate-pulse rounded-xl bg-surface-container" />
+    <span className="block h-64 flex-1 animate-pulse bg-surface-container pixel-notch" />
   </div>
 );
 
@@ -112,7 +115,7 @@ function ChannelRolePolicyEditor({
                   aria-current={active ? 'true' : undefined}
                   onClick={() => setSelectedRoleId(role.id)}
                   className={cn(
-                    'flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 typography-label-small transition-colors focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none',
+                    'flex h-10 w-full cursor-pointer items-center gap-2.5 px-2.5 typography-label-small transition-colors pixel-notch focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
                     active
                       ? 'bg-surface-container text-on-surface'
                       : 'text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface',
@@ -120,7 +123,7 @@ function ChannelRolePolicyEditor({
                 >
                   <span
                     aria-hidden
-                    className="size-3 shrink-0 rounded-full bg-outline"
+                    className="size-3 shrink-0 bg-outline"
                     style={
                       role.colorHex ? { backgroundColor: role.colorHex } : {}
                     }

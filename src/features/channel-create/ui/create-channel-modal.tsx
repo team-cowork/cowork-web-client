@@ -6,6 +6,15 @@ import { useRouter } from 'next/navigation';
 
 import { useQuery } from '@tanstack/react-query';
 
+import {
+  Button,
+  GlobeIcon,
+  LockIcon,
+  Modal,
+  OptionCard,
+  TextField,
+} from '@team-cowork/design-system';
+
 import { useCreateChannel } from '@/features/channel-create/model/use-create-channel';
 import {
   CHANNEL_VIEW_TYPES,
@@ -17,12 +26,6 @@ import {
 import { ChannelIcon } from '@/entities/channel/ui/channel-icon';
 import { projectQueries } from '@/entities/project/api/project-queries';
 import { channelPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { GlobeIcon } from '@/shared/ui/icons/globe-icon';
-import { LockIcon } from '@/shared/ui/icons/lock-icon';
-import { Modal } from '@/shared/ui/modal';
-import { OptionCard } from '@/shared/ui/option-card';
-import { TextField } from '@/shared/ui/text-field';
 
 export interface CreateChannelModalProps {
   open: boolean;

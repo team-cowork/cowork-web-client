@@ -118,7 +118,7 @@ export function WorkspaceMockup() {
     <MockupFrame>
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-(--accent)" />
+          <span className="size-2 bg-(--accent)" />
           <span className="text-xs font-bold">백엔드 워크스페이스</span>
         </div>
         <div className="flex items-center gap-2">
@@ -130,7 +130,7 @@ export function WorkspaceMockup() {
                 style={{ zIndex: PRESENCE.length - index }}
               >
                 <MockAvatar img={img} size={24} className="ring-2 ring-white" />
-                <span className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full bg-emerald-500 ring-2 ring-white" />
+                <span className="absolute -right-0.5 -bottom-0.5 size-2 bg-emerald-500 ring-2 ring-white" />
               </span>
             ))}
           </div>
@@ -166,7 +166,7 @@ export function WorkspaceMockup() {
                     <motion.span
                       {...POP_IN}
                       exit={{ opacity: 0, scale: 0.8 }}
-                      className="ml-1.5 inline-block rounded-full bg-(--accent)/8 px-1.5 text-[9px] font-semibold text-(--accent)"
+                      className="ml-1.5 inline-block bg-(--accent)/8 px-1.5 text-[9px] font-semibold text-(--accent) pixel-notch"
                     >
                       👍 1
                     </motion.span>
@@ -193,7 +193,7 @@ export function WorkspaceMockup() {
       </div>
 
       <div className="flex items-center gap-2 border-t border-gray-100 px-3 py-2">
-        <span className="min-w-0 flex-1 truncate rounded-full bg-gray-100 px-3 py-1 text-[10px] text-gray-700">
+        <span className="min-w-0 flex-1 truncate bg-gray-100 px-3 py-1 text-[10px] text-gray-700 pixel-notch">
           {draft}
           <span className="mock-caret">|</span>
         </span>
@@ -202,7 +202,7 @@ export function WorkspaceMockup() {
           tabIndex={-1}
           onClick={send}
           aria-label="메시지 보내기"
-          className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-(--accent)"
+          className="flex size-6 shrink-0 cursor-pointer items-center justify-center bg-(--accent) pixel-notch"
         >
           <svg fill="white" width="11" height="11" viewBox="0 0 24 24">
             <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" />

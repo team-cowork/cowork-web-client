@@ -119,7 +119,7 @@ function CardContent({ card }: { card: Card }) {
     <>
       {!isDone && (
         <div className="mb-1.5 flex items-center gap-1">
-          <span className="rounded bg-(--accent)/10 px-1 py-0.5 text-[7px] font-bold text-(--accent)">
+          <span className="bg-(--accent)/10 px-1 py-0.5 text-[7px] font-bold text-(--accent) pixel-notch-xs">
             {card.tag}
           </span>
         </div>
@@ -252,9 +252,9 @@ export function BoardMockup() {
               {doneCount} / {cards.length} 완료
             </span>
           </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-gray-100">
+          <div className="h-1.5 overflow-hidden bg-gray-100">
             <div
-              className="h-full rounded-full bg-(--accent) transition-[width] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+              className="h-full bg-(--accent) transition-[width] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] pixel-notch"
               style={{
                 width: `${Math.round((doneCount / cards.length) * 100)}%`,
               }}
@@ -308,7 +308,7 @@ export function BoardMockup() {
                         )}
                       >
                         <div
-                          className="mock-kanban-card rounded-lg border border-gray-100 bg-gray-50 p-2"
+                          className="mock-kanban-card pixel-frame p-2 pixel-face-gray-50 pixel-line-gray-100"
                           style={{ animationDelay: `${card.delay}s` }}
                         >
                           <CardContent card={card} />
@@ -324,7 +324,7 @@ export function BoardMockup() {
 
         {ghost && (
           <div
-            className="pointer-events-none absolute z-10 rounded-lg border border-gray-100 bg-gray-50 p-2 shadow-[0_10px_24px_rgba(15,23,42,0.18)]"
+            className="pointer-events-none pixel-frame absolute! z-10 p-2 pixel-face-gray-50 pixel-line-cowork-bear-400 pixel-line-width-2"
             style={{
               left: ghost.left,
               top: ghost.top,

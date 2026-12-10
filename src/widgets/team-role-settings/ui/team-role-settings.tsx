@@ -4,17 +4,20 @@ import { useRouter } from 'next/navigation';
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import {
+  EditIcon,
+  EmptyState,
+  ErrorState,
+  IconButton,
+  PlusIcon,
+  UsersIcon,
+} from '@team-cowork/design-system';
+
 import { useCreateTeamRole } from '@/features/team-roles/model/use-create-team-role';
 import { DeleteTeamRoleMenu } from '@/features/team-roles/ui/delete-team-role-menu';
 import { teamQueries } from '@/entities/team/api/team-queries';
 import { DEFAULT_ROLE_COLOR_HEX } from '@/entities/team/model/team';
 import { teamSettingsRoleDetailPath } from '@/shared/model/paths';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { IconButton } from '@/shared/ui/icon-button';
-import { EditIcon } from '@/shared/ui/icons/edit-icon';
-import { PlusIcon } from '@/shared/ui/icons/plus-icon';
-import { UsersIcon } from '@/shared/ui/icons/users-icon';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 import { SettingsCard } from '@/shared/ui/settings-card';
 
@@ -22,7 +25,7 @@ const ROLE_LIST_SKELETON = (
   <ul className="flex flex-col gap-1">
     {Array.from({ length: 3 }, (_, index) => (
       <li key={index}>
-        <span className="block h-14 animate-pulse rounded-xl bg-surface-container" />
+        <span className="block h-14 animate-pulse bg-surface-container pixel-notch" />
       </li>
     ))}
   </ul>
@@ -139,10 +142,10 @@ function TeamRoleList({
       <ul className="flex flex-col gap-1">
         {roles.map((role) => (
           <li key={role.id}>
-            <div className="flex h-14 items-center gap-3 rounded-xl px-3 transition-colors hover:bg-surface-container">
+            <div className="flex h-14 items-center gap-3 px-3 transition-colors pixel-notch hover:bg-surface-container">
               <span
                 aria-hidden
-                className="flex size-8 shrink-0 items-center justify-center rounded-full"
+                className="flex size-8 shrink-0 items-center justify-center pixel-notch"
                 style={{ backgroundColor: role.colorHex }}
               >
                 <UsersIcon size={16} className="text-white" />

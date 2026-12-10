@@ -4,17 +4,20 @@ import { type ReactNode } from 'react';
 
 import Link from 'next/link';
 
+import {
+  HistoryIcon,
+  LockIcon,
+  PinIcon,
+  SearchIcon,
+  SettingsIcon,
+  UsersIcon,
+} from '@team-cowork/design-system';
+
 import { type Channel } from '@/entities/channel/model/channel';
 import { ChannelIcon } from '@/entities/channel/ui/channel-icon';
 import { cn } from '@/shared/lib/cn';
 import { channelSettingsOverviewPath } from '@/shared/model/paths';
-import { HistoryIcon } from '@/shared/ui/icons/history-icon';
 import { MobileNavButton } from '@/shared/ui/mobile-nav-button';
-import { LockIcon } from '@/shared/ui/icons/lock-icon';
-import { PinIcon } from '@/shared/ui/icons/pin-icon';
-import { SearchIcon } from '@/shared/ui/icons/search-icon';
-import { SettingsIcon } from '@/shared/ui/icons/settings-icon';
-import { UsersIcon } from '@/shared/ui/icons/users-icon';
 
 export interface ChannelHeaderProps {
   teamId: number;

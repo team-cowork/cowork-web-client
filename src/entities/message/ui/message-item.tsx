@@ -59,7 +59,6 @@ export function MessageItem({
       src={avatarSrc}
       name={author}
       size={44}
-      shape="circle"
       tone={tone}
       className="shrink-0"
     />
@@ -86,7 +85,7 @@ export function MessageItem({
               type="button"
               aria-label={`${author} 프로필 보기`}
               onClick={authorClickHandler(onAuthorClick)}
-              className="flex cursor-pointer rounded-full focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
+              className="flex cursor-pointer pixel-notch focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
             >
               {avatar}
             </button>
@@ -137,7 +136,7 @@ export function MessageItem({
       {actions && (
         <div
           className={cn(
-            'absolute right-4 z-10 flex items-center gap-0.5 rounded-[10px] border border-outline-variant bg-surface-container-low p-0.5 shadow-sm transition-opacity',
+            'pixel-frame absolute! right-4 z-10 flex items-center gap-0.5 p-0.5 transition-opacity pixel-face-surface-container-low',
             compact ? '-top-1' : '-top-3',
             actionsVisible
               ? 'opacity-100'

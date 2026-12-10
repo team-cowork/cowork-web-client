@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 
 import { useQuery } from '@tanstack/react-query';
 
+import { MonitorIcon } from '@team-cowork/design-system';
+
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { liveQueries } from '@/entities/live/api/live-queries';
 import { userQueries } from '@/entities/user/api/user-queries';
@@ -16,7 +18,6 @@ import { cn } from '@/shared/lib/cn';
 import { useElapsedTime } from '@/shared/lib/use-elapsed-time';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
 import { channelPath } from '@/shared/model/paths';
-import { MonitorIcon } from '@/shared/ui/icons/monitor-icon';
 import { TrackVideo } from '@/shared/ui/track-video';
 
 const EDGE_GAP = 8;
@@ -118,7 +119,7 @@ export function LiveMiniPlayer() {
       <div
         role="status"
         style={positionStyle}
-        className="fixed top-16 right-4 z-40 flex w-80 items-center gap-3 rounded-xl bg-cowork-neutral-900 p-3 shadow-2xl"
+        className="fixed top-16 right-4 z-40 flex w-80 items-center gap-3 bg-cowork-neutral-900 p-3 pixel-notch"
       >
         <MonitorIcon size={20} className="shrink-0 text-cowork-neutral-300" />
         <p className="min-w-0 flex-1 truncate typography-subtext-medium text-white">
@@ -202,7 +203,7 @@ export function LiveMiniPlayer() {
       onPointerCancel={handlePointerUp}
       style={positionStyle}
       className={cn(
-        'group fixed top-16 right-4 z-40 w-80 touch-none overflow-hidden rounded-xl bg-black shadow-2xl select-none',
+        'group fixed top-16 right-4 z-40 w-80 touch-none overflow-hidden bg-black pixel-notch select-none',
         // 끄는 동안에는 버튼 위를 지나가도 움켜쥔 손을 유지한다
         dragging && 'cursor-grabbing [&_*]:cursor-grabbing',
       )}
@@ -220,7 +221,7 @@ export function LiveMiniPlayer() {
         {live.screenShareTrack ? (
           <TrackVideo
             track={live.screenShareTrack}
-            className="pointer-events-none rounded-none"
+            className="pointer-events-none"
           />
         ) : (
           <span className="flex h-full items-center justify-center text-cowork-neutral-300">
@@ -230,7 +231,7 @@ export function LiveMiniPlayer() {
       </button>
 
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-2 bg-gradient-to-b from-black/70 to-transparent p-2">
-        <span className="shrink-0 rounded bg-error px-1.5 py-0.5 text-[0.625rem] font-bold text-on-error">
+        <span className="shrink-0 bg-error px-1.5 py-0.5 text-[0.625rem] font-bold text-on-error pixel-notch-xs">
           LIVE
         </span>
         {elapsed && (
@@ -250,7 +251,7 @@ export function LiveMiniPlayer() {
         <button
           type="button"
           onClick={() => void live.leave().catch(() => undefined)}
-          className="h-7 shrink-0 cursor-pointer rounded-full bg-error px-3 typography-subtext-small text-on-error hover:bg-cowork-red-800"
+          className="h-7 shrink-0 cursor-pointer bg-error px-3 typography-subtext-small text-on-error pixel-notch hover:bg-cowork-red-800"
         >
           {isHost ? '방송 종료' : '나가기'}
         </button>

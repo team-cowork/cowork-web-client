@@ -1,14 +1,17 @@
 'use client';
 
+import {
+  CameraIcon,
+  CameraOffIcon,
+  HeadphonesIcon,
+  MicIcon,
+  MicOffIcon,
+  MonitorIcon,
+  PhoneIcon,
+} from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
 import { type CameraControl } from '@/shared/model/camera-control';
-import { CameraIcon } from '@/shared/ui/icons/camera-icon';
-import { CameraOffIcon } from '@/shared/ui/icons/camera-off-icon';
-import { HeadphonesIcon } from '@/shared/ui/icons/headphones-icon';
-import { MicIcon } from '@/shared/ui/icons/mic-icon';
-import { MicOffIcon } from '@/shared/ui/icons/mic-off-icon';
-import { MonitorIcon } from '@/shared/ui/icons/monitor-icon';
-import { PhoneIcon } from '@/shared/ui/icons/phone-icon';
 
 export interface VoiceControlsProps {
   micEnabled: boolean;
@@ -24,7 +27,7 @@ export interface VoiceControlsProps {
 }
 
 const buttonClass =
-  'flex size-13 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50';
+  'flex size-13 shrink-0 cursor-pointer items-center justify-center pixel-notch transition-colors disabled:cursor-not-allowed disabled:opacity-50';
 
 export function VoiceControls({
   micEnabled,
@@ -42,7 +45,7 @@ export function VoiceControls({
   return (
     <div
       className={cn(
-        'flex items-center justify-center gap-3 rounded-full bg-surface px-4 py-3',
+        'flex items-center justify-center gap-3 bg-surface px-4 py-3 pixel-notch',
         className,
       )}
     >

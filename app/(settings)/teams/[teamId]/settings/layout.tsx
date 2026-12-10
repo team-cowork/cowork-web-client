@@ -6,11 +6,12 @@ import { notFound, usePathname, useRouter } from 'next/navigation';
 
 import { useQuery } from '@tanstack/react-query';
 
+import { CloseIcon } from '@team-cowork/design-system';
+
 import { teamQueries } from '@/entities/team/api/team-queries';
 import { TeamSettingsNav } from '@/widgets/team-settings-nav/ui/team-settings-nav';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
 import { teamPath } from '@/shared/model/paths';
-import { CloseIcon } from '@/shared/ui/icons/close-icon';
 
 const ROLE_DETAIL_PATH = /\/settings\/roles\/\d+$/;
 
@@ -50,7 +51,7 @@ export default function TeamSettingsLayout({
           type="button"
           aria-label="설정 닫기"
           onClick={() => router.push(teamPath(teamId))}
-          className="fixed top-6 right-6 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:border-outline hover:text-on-surface max-md:top-3 max-md:right-4"
+          className="pixel-frame fixed! top-6 right-6 z-10 flex size-9 cursor-pointer items-center justify-center text-on-surface-variant pixel-face-background hover:text-on-surface hover:pixel-line-outline max-md:top-3 max-md:right-4"
         >
           <CloseIcon size={18} />
         </button>

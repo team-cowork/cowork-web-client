@@ -1,9 +1,9 @@
 'use client';
 
+import { Button, Dialog } from '@team-cowork/design-system';
+
 import { type Message } from '@/entities/message/model/message';
 import { useDeleteMessage } from '@/features/message-delete/model/use-delete-message';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
 
 export interface DeleteMessageDialogProps {
   message: Message;

@@ -2,6 +2,8 @@
 
 import { type ReactNode } from 'react';
 
+import { MoreIcon, PinIcon, SearchIcon } from '@team-cowork/design-system';
+
 import {
   USER_STATUS_LABEL,
   resolveUserStatus,
@@ -10,9 +12,6 @@ import {
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
 import { cn } from '@/shared/lib/cn';
 import { MobileNavButton } from '@/shared/ui/mobile-nav-button';
-import { MoreIcon } from '@/shared/ui/icons/more-icon';
-import { PinIcon } from '@/shared/ui/icons/pin-icon';
-import { SearchIcon } from '@/shared/ui/icons/search-icon';
 
 export interface DmHeaderProps {
   user?: User;

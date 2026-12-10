@@ -2,20 +2,25 @@
 
 import { type ReactNode, useState } from 'react';
 
+import {
+  ArchiveIcon,
+  Button,
+  Dialog,
+  EditIcon,
+  IconButton,
+  Menu,
+  MenuBackdrop,
+  MenuItem,
+  MenuSeparator,
+  MoreIcon,
+  TrashIcon,
+} from '@team-cowork/design-system';
+
 import { type Project } from '@/entities/project/model/project';
 import { useDeleteProject } from '@/features/project-settings/model/use-delete-project';
 import { useUpdateProject } from '@/features/project-settings/model/use-update-project';
 import { EditProjectModal } from '@/features/project-settings/ui/edit-project-modal';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
-import { IconButton } from '@/shared/ui/icon-button';
-import { ArchiveIcon } from '@/shared/ui/icons/archive-icon';
-import { EditIcon } from '@/shared/ui/icons/edit-icon';
-import { MoreIcon } from '@/shared/ui/icons/more-icon';
-import { TrashIcon } from '@/shared/ui/icons/trash-icon';
-import { Menu, MenuBackdrop, MenuSeparator } from '@/shared/ui/menu';
-import { MenuItem } from '@/shared/ui/menu-item';
 
 export interface ProjectSettingsMenuProps {
   project: Project;

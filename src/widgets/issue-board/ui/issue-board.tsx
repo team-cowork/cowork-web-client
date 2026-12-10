@@ -15,6 +15,15 @@ import {
 import { useQueries, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Badge,
+  Button,
+  EmptyState,
+  ErrorState,
+  LoadingPane,
+  SegmentedControl,
+} from '@team-cowork/design-system';
+
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { type GithubIssueSummary } from '@/entities/github/model/github';
 import {
@@ -30,16 +39,10 @@ import { cn } from '@/shared/lib/cn';
 import { useVanishedItems } from '@/shared/lib/use-vanished-items';
 import { formatDate } from '@/shared/lib/format-date';
 import { isGithubUrl } from '@/shared/lib/is-github-url';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
 import { KanbanCard } from '@/shared/ui/kanban-card';
 import { KanbanColumn } from '@/shared/ui/kanban-column';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { MobileNavButton } from '@/shared/ui/mobile-nav-button';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
 
 function BoardError({ resetErrorBoundary }: FallbackProps) {
   return (
@@ -160,7 +163,7 @@ function RepoIssues({ projectId }: { projectId: number }) {
             href={newIssueUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto inline-flex h-9 shrink-0 items-center rounded-[10px] bg-primary px-3.5 typography-label-small text-on-primary hover:opacity-90"
+            className="ml-auto inline-flex h-9 shrink-0 items-center bg-primary px-3.5 typography-label-small text-on-primary pixel-notch hover:opacity-90"
           >
             + 새 이슈
           </a>
@@ -273,7 +276,7 @@ function Column({
             ref={droppable.innerRef}
             {...droppable.droppableProps}
             className={cn(
-              'flex min-h-8 flex-col gap-2 rounded-lg',
+              'flex min-h-8 flex-col gap-2 pixel-notch',
               snapshot.isDraggingOver && 'bg-surface-container-high',
             )}
           >

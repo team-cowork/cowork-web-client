@@ -41,10 +41,7 @@ export function MockAvatar({
       decoding="async"
       draggable={false}
       style={{ width: size, height: size }}
-      className={cn(
-        'shrink-0 rounded-full bg-gray-100 object-cover',
-        className,
-      )}
+      className={cn('shrink-0 bg-gray-100 object-cover pixel-notch', className)}
     />
   );
 }
@@ -58,10 +55,10 @@ export function MockupFrame({
   children: ReactNode;
 }) {
   return (
-    <div className="relative aspect-[4/3] rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.02] p-4 select-none sm:p-5">
+    <div className="relative aspect-[4/3] bg-gradient-to-br from-white/[0.07] to-white/[0.02] p-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)] pixel-notch-lg select-none sm:p-5">
       <div
         className={cn(
-          'absolute inset-4 flex flex-col overflow-hidden rounded-2xl shadow-2xl sm:inset-5',
+          'absolute inset-4 flex flex-col overflow-hidden pixel-notch-md sm:inset-5',
           className ?? 'bg-white text-gray-900',
         )}
       >
@@ -86,7 +83,7 @@ export function MockChip({
       tabIndex={-1}
       onClick={onClick}
       className={cn(
-        'rounded-full px-2 py-0.5 text-[9px] font-semibold',
+        'px-2 py-0.5 text-[9px] font-semibold pixel-notch',
         active ? 'bg-(--accent) text-white' : 'bg-gray-100 text-gray-500',
       )}
     >

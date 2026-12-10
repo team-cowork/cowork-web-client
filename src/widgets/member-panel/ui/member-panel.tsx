@@ -5,13 +5,14 @@ import { useState } from 'react';
 import { useQueries, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import { Button } from '@team-cowork/design-system';
+
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { userQueries } from '@/entities/user/api/user-queries';
 import { type User, resolveUserStatus } from '@/entities/user/model/user';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
 import { UserProfilePopover } from '@/features/user-profile-view/ui/user-profile-popover';
 import { cn } from '@/shared/lib/cn';
-import { Button } from '@/shared/ui/button';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface MemberPanelProps {
@@ -29,7 +30,7 @@ const MEMBER_SKELETON = (
   <ul className="flex flex-col gap-1">
     {Array.from({ length: 4 }, (_, index) => (
       <li key={index}>
-        <span className="block h-11 animate-pulse rounded-lg bg-surface-container" />
+        <span className="block h-11 animate-pulse bg-surface-container pixel-notch" />
       </li>
     ))}
   </ul>
@@ -140,7 +141,7 @@ function MemberSection({ label, users, onSelect, dimmed }: MemberSectionProps) {
               aria-label={`${user.nickname ?? user.name} 프로필 보기`}
               onClick={(event) => onSelect(user.id, event.currentTarget)}
               className={cn(
-                'flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-left hover:bg-surface-container focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none',
+                'flex h-11 w-full cursor-pointer items-center gap-2.5 px-2 text-left pixel-notch hover:bg-surface-container focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none',
                 dimmed && 'opacity-50',
               )}
             >

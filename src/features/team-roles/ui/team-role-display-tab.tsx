@@ -2,14 +2,17 @@
 
 import { type SyntheticEvent, useState } from 'react';
 
+import {
+  Button,
+  SettingRow,
+  Switch,
+  TextField,
+} from '@team-cowork/design-system';
+
 import { roleErrorMessage } from '@/features/team-roles/lib/role-error-message';
 import { useUpdateTeamRole } from '@/features/team-roles/model/use-update-team-role';
 import { isOwnerPolicyRole } from '@/entities/team/lib/team-permission';
 import { type TeamRole } from '@/entities/team/model/team';
-import { Button } from '@/shared/ui/button';
-import { SettingRow } from '@/shared/ui/setting-row';
-import { Switch } from '@/shared/ui/switch';
-import { TextField } from '@/shared/ui/text-field';
 
 export interface TeamRoleDisplayTabProps {
   teamId: number;
@@ -73,7 +76,7 @@ export function TeamRoleDisplayTab({ teamId, role }: TeamRoleDisplayTabProps) {
           <div className="flex h-12 items-center gap-2">
             <span
               aria-hidden
-              className="size-6 shrink-0 rounded-full border border-outline-variant"
+              className="size-6 shrink-0 border border-outline-variant pixel-notch-xs"
               style={{ backgroundColor: colorHex }}
             />
             <TextField

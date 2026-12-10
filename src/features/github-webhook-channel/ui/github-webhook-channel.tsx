@@ -5,15 +5,18 @@ import { useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  LoadingPane,
+  Modal,
+} from '@team-cowork/design-system';
+
 import { useClearGithubWebhookChannel } from '@/features/github-webhook-channel/model/use-clear-github-webhook-channel';
 import { useSetGithubWebhookChannel } from '@/features/github-webhook-channel/model/use-set-github-webhook-channel';
 import { type ProjectGithubRepo } from '@/entities/github/model/github';
 import { projectQueries } from '@/entities/project/api/project-queries';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
-import { Modal } from '@/shared/ui/modal';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export function GithubWebhookChannel({

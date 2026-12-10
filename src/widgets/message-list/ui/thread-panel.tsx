@@ -2,6 +2,8 @@
 
 import { type ReactNode, useLayoutEffect, useRef } from 'react';
 
+import { CloseIcon } from '@team-cowork/design-system';
+
 import { continuesPrevious } from '@/entities/message/lib/message-group';
 import { type Message } from '@/entities/message/model/message';
 import { useFileDrop } from '@/features/message-composer/model/use-file-drop';
@@ -11,7 +13,6 @@ import { FileDropOverlay } from '@/features/message-composer/ui/file-drop-overla
 import { MessageComposer } from '@/features/message-composer/ui/message-composer';
 import { MessageRow } from '@/widgets/message-list/ui/message-row';
 import { cn } from '@/shared/lib/cn';
-import { CloseIcon } from '@/shared/ui/icons/close-icon';
 
 export interface ThreadPanelProps {
   subtitle: string;

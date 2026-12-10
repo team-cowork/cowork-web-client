@@ -7,6 +7,19 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  BearIllustration,
+  Button,
+  EmptyState,
+  ErrorState,
+  IconButton,
+  LoadingPane,
+  PaperclipIcon,
+  PlusIcon,
+  SearchIcon,
+  SettingsIcon,
+} from '@team-cowork/design-system';
+
 import { meetingNoteQueries } from '@/entities/meeting-note/api/meeting-note-queries';
 import { type MeetingNote } from '@/entities/meeting-note/model/meeting-note';
 import { userQueries } from '@/entities/user/api/user-queries';
@@ -22,16 +35,6 @@ import {
   meetingNoteTemplatesPath,
   meetingNoteViewPath,
 } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { IconButton } from '@/shared/ui/icon-button';
-import { EditIcon } from '@/shared/ui/icons/edit-icon';
-import { PaperclipIcon } from '@/shared/ui/icons/paperclip-icon';
-import { PlusIcon } from '@/shared/ui/icons/plus-icon';
-import { SearchIcon } from '@/shared/ui/icons/search-icon';
-import { SettingsIcon } from '@/shared/ui/icons/settings-icon';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface MeetingNotePanelProps {
@@ -134,7 +137,7 @@ function MeetingNoteContent({
               <PlusIcon size={16} className="mr-1" />새 회의록
             </Button>
           </div>
-          <label className="flex h-9 items-center gap-2 rounded-[10px] border border-outline-variant bg-surface px-3 focus-within:border-primary">
+          <label className="pixel-frame flex h-9 items-center gap-2 px-3 pixel-face-surface focus-within:pixel-line-primary">
             <SearchIcon
               size={16}
               className="shrink-0 text-on-surface-variant"
@@ -186,7 +189,7 @@ function MeetingNoteContent({
         ) : (
           <div className="flex flex-1 items-center justify-center p-6">
             <EmptyState
-              icon={<EditIcon />}
+              illustration={<BearIllustration pose="idea" size={128} />}
               title="첫 회의록을 남겨 보세요"
               description="마크다운으로 바로 회의 내용을 정리할 수 있어요"
               action={
@@ -220,7 +223,7 @@ function NoteListItem({
       aria-current={selected ? 'true' : undefined}
       onClick={onSelect}
       className={cn(
-        'flex w-full cursor-pointer flex-col gap-1 rounded-xl px-3 py-2.5 text-left transition-colors',
+        'flex w-full cursor-pointer flex-col gap-1 px-3 py-2.5 text-left transition-colors pixel-notch',
         selected
           ? 'bg-secondary-container text-on-secondary-container'
           : 'text-on-surface hover:bg-surface-variant',

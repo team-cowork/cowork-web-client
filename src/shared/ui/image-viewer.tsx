@@ -2,12 +2,15 @@
 
 import { type MouseEvent, useEffect, useRef, useState } from 'react';
 
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  DownloadIcon,
+} from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
 import { useScrollLock } from '@/shared/lib/use-scroll-lock';
-import { ChevronLeftIcon } from '@/shared/ui/icons/chevron-left-icon';
-import { ChevronRightIcon } from '@/shared/ui/icons/chevron-right-icon';
-import { CloseIcon } from '@/shared/ui/icons/close-icon';
-import { DownloadIcon } from '@/shared/ui/icons/download-icon';
 
 export interface ImageViewerProps {
   open: boolean;
@@ -33,7 +36,7 @@ export interface ImageViewerProps {
 }
 
 const TOOL_BUTTON_CLASS =
-  'flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none disabled:cursor-default disabled:opacity-30';
+  'flex size-10 shrink-0 cursor-pointer items-center justify-center pixel-notch bg-white/10 text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white/70 disabled:cursor-default disabled:opacity-30';
 
 /**
  * 화면 전체를 덮는 이미지 뷰어.
@@ -145,7 +148,7 @@ export function ImageViewer({
             onReveal={onReveal}
           />
         ) : (
-          <span className="size-48 animate-pulse rounded-xl bg-white/10" />
+          <span className="size-48 animate-pulse bg-white/10 pixel-notch" />
         )}
 
         {position && position.count > 1 && (
@@ -205,7 +208,7 @@ function ViewerImage({
           type="button"
           aria-label={`스포일러 이미지 ${alt} 보기`}
           onClick={onReveal}
-          className="relative flex max-h-full max-w-full cursor-pointer overflow-hidden rounded-xl focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
+          className="relative flex max-h-full max-w-full cursor-pointer overflow-hidden pixel-notch focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white/70"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- 서명된 일회성 주소라 이미지 최적화 서버를 거치지 않는다. */}
           <img
@@ -215,7 +218,7 @@ function ViewerImage({
             className="max-h-[70dvh] max-w-full scale-105 object-contain blur-3xl brightness-75"
           />
           <span className="absolute inset-0 flex items-center justify-center">
-            <span className="rounded-full bg-black/70 px-4 py-1.5 typography-label-small text-white">
+            <span className="bg-black/70 px-4 py-1.5 typography-label-small text-white pixel-notch">
               스포일러 · 눌러서 보기
             </span>
           </span>

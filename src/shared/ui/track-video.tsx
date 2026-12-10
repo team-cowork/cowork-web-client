@@ -42,7 +42,7 @@ export function TrackVideo({
       playsInline
       muted
       className={cn(
-        'h-full w-full rounded-2xl bg-black',
+        'h-full w-full bg-black',
         fit === 'cover' ? 'object-cover' : 'object-contain',
         mirrored && '-scale-x-100',
         className,

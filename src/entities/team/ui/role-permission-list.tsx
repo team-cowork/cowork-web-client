@@ -8,14 +8,18 @@ import {
   useSuspenseQuery,
 } from '@tanstack/react-query';
 
+import {
+  EmptyState,
+  ErrorState,
+  PixelLoader,
+  SearchIcon,
+  Switch,
+  TextField,
+} from '@team-cowork/design-system';
+
 import { teamQueries } from '@/entities/team/api/team-queries';
 import { cn } from '@/shared/lib/cn';
 import { useDebouncedValue } from '@/shared/lib/use-debounced-value';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { SearchIcon } from '@/shared/ui/icons/search-icon';
-import { Switch } from '@/shared/ui/switch';
-import { TextField } from '@/shared/ui/text-field';
 
 export interface RolePermissionListProps {
   channelType?: string;
@@ -62,7 +66,7 @@ export function RolePermissionList({
         >
           {searching && (
             <>
-              <span className="size-3 animate-spin rounded-full border-2 border-outline border-t-primary" />
+              <PixelLoader size="sm" />
               검색 중…
             </>
           )}

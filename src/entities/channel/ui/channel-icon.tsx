@@ -1,16 +1,19 @@
 import { type ReactElement } from 'react';
 
 import {
+  BellIcon,
+  EditIcon,
+  FolderIcon,
+  HashIcon,
+  HeadphonesIcon,
+  type IconProps,
+  LockIcon,
+} from '@team-cowork/design-system';
+
+import {
   type ChannelViewType,
   toChannelViewType,
 } from '@/entities/channel/model/channel';
-import { BellIcon } from '@/shared/ui/icons/bell-icon';
-import { EditIcon } from '@/shared/ui/icons/edit-icon';
-import { FolderIcon } from '@/shared/ui/icons/folder-icon';
-import { HashIcon } from '@/shared/ui/icons/hash-icon';
-import { HeadphonesIcon } from '@/shared/ui/icons/headphones-icon';
-import { LockIcon } from '@/shared/ui/icons/lock-icon';
-import { type IconProps } from '@/shared/ui/icons/icon';
 
 const CHANNEL_VIEW_TYPE_ICON: Record<
   ChannelViewType,

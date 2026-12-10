@@ -9,6 +9,18 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
 import {
+  AlertIcon,
+  Button,
+  ChatIcon,
+  EmptyState,
+  ErrorState,
+  GitPullRequestIcon,
+  PlusIcon,
+  SearchIcon,
+  UserPlusIcon,
+} from '@team-cowork/design-system';
+
+import {
   buildChannelMove,
   buildReorderedChannelIds,
 } from '@/features/channel-reorder/lib/reorder-channels';
@@ -30,15 +42,6 @@ import { TeamMenu } from '@/widgets/channel-sidebar/ui/team-menu';
 import { cn } from '@/shared/lib/cn';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
 import { issuesPath, pullsPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { AlertIcon } from '@/shared/ui/icons/alert-icon';
-import { ChatIcon } from '@/shared/ui/icons/chat-icon';
-import { GitPullRequestIcon } from '@/shared/ui/icons/git-pull-request-icon';
-import { PlusIcon } from '@/shared/ui/icons/plus-icon';
-import { SearchIcon } from '@/shared/ui/icons/search-icon';
-import { UserPlusIcon } from '@/shared/ui/icons/user-plus-icon';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface ChannelSidebarProps {
@@ -63,7 +66,7 @@ const CHANNEL_LIST_SKELETON = (
   <ul className="flex flex-col gap-1">
     {Array.from({ length: 5 }, (_, index) => (
       <li key={index}>
-        <span className="block h-13 animate-pulse rounded-xl bg-surface-container" />
+        <span className="block h-13 animate-pulse bg-surface-container pixel-notch" />
       </li>
     ))}
   </ul>
@@ -142,7 +145,7 @@ export function ChannelSidebar({ teamId, className }: ChannelSidebarProps) {
         <button
           type="button"
           onClick={() => setCreateProjectOpen(true)}
-          className="mt-3 flex h-8 w-full cursor-pointer items-center gap-2 rounded-lg px-2 typography-subtext-medium text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface"
+          className="mt-3 flex h-8 w-full cursor-pointer items-center gap-2 px-2 typography-subtext-medium text-on-surface-variant pixel-notch hover:bg-surface-container/60 hover:text-on-surface"
         >
           <PlusIcon size={14} />
           프로젝트 만들기

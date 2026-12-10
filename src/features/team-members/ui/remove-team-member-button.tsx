@@ -2,10 +2,9 @@
 
 import { useState } from 'react';
 
+import { Button, CloseIcon, Dialog } from '@team-cowork/design-system';
+
 import { useRemoveTeamMember } from '@/features/team-members/model/use-remove-team-member';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
-import { CloseIcon } from '@/shared/ui/icons/close-icon';
 
 export interface RemoveTeamMemberButtonProps {
   teamId: number;
@@ -27,7 +26,7 @@ export function RemoveTeamMemberButton({
         type="button"
         aria-label={`${memberName} 추방`}
         onClick={() => setConfirmOpen(true)}
-        className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-error"
+        className="flex size-8 shrink-0 cursor-pointer items-center justify-center text-on-surface-variant pixel-notch hover:bg-surface-container-high hover:text-error"
       >
         <CloseIcon size={16} />
       </button>

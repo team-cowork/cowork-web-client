@@ -5,17 +5,20 @@ import { useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Badge,
+  Button,
+  EmptyState,
+  ErrorState,
+  LoadingPane,
+  SegmentedControl,
+} from '@team-cowork/design-system';
+
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { pullErrorDescription } from '@/entities/github/lib/pull-error-description';
 import { type GithubPullSummary } from '@/entities/github/model/github';
 import { formatDate } from '@/shared/lib/format-date';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
 import { GithubPrDetailModal } from '@/widgets/project-detail/ui/github-pr-detail-modal';
 
 interface GithubPrBoardProps {
@@ -130,7 +133,7 @@ function PullBoard({
         {columns.map(({ title, pulls }) => (
           <section
             key={title}
-            className="flex min-w-0 flex-col gap-3 rounded-xl bg-surface-container p-3"
+            className="flex min-w-0 flex-col gap-3 bg-surface-container p-3 pixel-notch"
           >
             <h3 className="flex items-center gap-2 typography-label-medium text-on-surface">
               {title}
@@ -148,7 +151,7 @@ function PullBoard({
                       variant="weak"
                       color="neutral"
                       onClick={() => setSelectedPull(pull)}
-                      className="h-auto w-full flex-col items-start gap-2 rounded-lg border border-outline-variant bg-surface p-3 text-left whitespace-normal text-on-surface hover:bg-surface-variant"
+                      className="pixel-frame h-auto w-full flex-col items-start gap-2 p-3 text-left whitespace-normal text-on-surface pixel-face-surface hover:pixel-face-surface-variant"
                     >
                       <span className="flex w-full flex-wrap gap-1">
                         {pull.labels.map((label) => (

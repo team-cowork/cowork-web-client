@@ -1,10 +1,13 @@
 'use client';
 
+import {
+  IconButton,
+  MenuBackdrop,
+  SmilePlusIcon,
+} from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
-import { IconButton } from '@/shared/ui/icon-button';
-import { SmilePlusIcon } from '@/shared/ui/icons/smile-plus-icon';
-import { MenuBackdrop } from '@/shared/ui/menu';
 
 const QUICK_EMOJIS = ['👍', '❤️', '😂', '🎉', '😮', '😢', '👀', '✅'];
 
@@ -42,7 +45,7 @@ export function ReactionPicker({
           <MenuBackdrop onClick={() => onOpenChange(false)} />
           <div
             role="menu"
-            className="absolute top-full right-0 z-50 mt-1 grid w-max grid-cols-4 gap-0.5 rounded-[10px] border border-outline-variant bg-surface-container-low p-1.5 shadow-lg"
+            className="pixel-frame absolute! top-full right-0 z-50 mt-1 grid w-max grid-cols-4 gap-0.5 p-1.5 pixel-face-surface-container-low"
           >
             {QUICK_EMOJIS.map((emoji) => (
               <button
@@ -54,7 +57,7 @@ export function ReactionPicker({
                   onSelect(emoji);
                   onOpenChange(false);
                 }}
-                className="flex size-9 cursor-pointer items-center justify-center rounded-[8px] text-xl hover:bg-surface-variant"
+                className="flex size-9 cursor-pointer items-center justify-center text-xl pixel-notch hover:bg-surface-variant"
               >
                 {emoji}
               </button>

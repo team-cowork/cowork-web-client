@@ -1,7 +1,8 @@
 'use client';
 
+import { PaperclipIcon } from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
-import { PaperclipIcon } from '@/shared/ui/icons/paperclip-icon';
 
 export interface AttachButtonProps {
   onClick?: () => void;

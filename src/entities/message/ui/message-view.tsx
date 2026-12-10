@@ -2,6 +2,8 @@
 
 import { type ReactNode } from 'react';
 
+import { PixelLoader } from '@team-cowork/design-system';
+
 import { isAttachmentOnlyContent } from '@/entities/message/lib/attachment-content';
 import { toAuthorTone } from '@/entities/message/lib/author-tone';
 import {
@@ -158,10 +160,7 @@ function UserMessageView({
             role="status"
             className="flex items-center gap-1.5 typography-subtext-medium text-on-surface-variant transition-opacity delay-300 duration-200 starting:opacity-0"
           >
-            <span
-              aria-hidden
-              className="size-3 shrink-0 animate-spin rounded-full border-2 border-outline border-t-primary"
-            />
+            <PixelLoader size="sm" />
             {message.attachments.length > 0
               ? '파일을 보내는 중…'
               : '보내는 중…'}

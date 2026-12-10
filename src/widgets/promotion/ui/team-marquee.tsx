@@ -25,13 +25,12 @@ function MemberCard({
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={isDuplicate ? -1 : undefined}
-      className="flex min-w-[200px] shrink-0 items-center gap-3 rounded-2xl border border-outline-variant bg-surface px-4 py-3 select-none"
+      className="pixel-frame flex min-w-[200px] shrink-0 items-center gap-3 px-4 py-3 select-none pixel-face-surface"
     >
       <Avatar
         src={`https://avatars.githubusercontent.com/${member.github}?s=96`}
         name={member.name}
         size={44}
-        shape="circle"
         className="ring-2 ring-outline-variant"
       />
       <div className="min-w-0">
@@ -41,13 +40,13 @@ function MemberCard({
         <div className="mt-1 flex items-center gap-1.5">
           <span
             aria-hidden
-            className="size-1.5 shrink-0 rounded-full"
+            className="size-1.5 shrink-0"
             style={{ backgroundColor: positionColor(member) }}
           />
           <span className="truncate text-xs text-on-surface-variant">
             {member.roles.join(' | ')}
           </span>
-          <span className="shrink-0 rounded-full bg-surface-container px-1.5 py-0.5 text-xs leading-4 font-medium text-on-surface-variant">
+          <span className="shrink-0 bg-surface-container px-1.5 py-0.5 text-xs leading-4 font-medium text-on-surface-variant pixel-notch">
             {member.generation}기
           </span>
         </div>

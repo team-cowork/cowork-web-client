@@ -13,6 +13,8 @@ import {
 
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/react-virtual';
 
+import { BearIllustration, EmptyState } from '@team-cowork/design-system';
+
 import { continuesPrevious } from '@/entities/message/lib/message-group';
 import { type Message } from '@/entities/message/model/message';
 import {
@@ -21,8 +23,6 @@ import {
 } from '@/features/message-edit/model/editing-message-store';
 import { MessageRow } from '@/widgets/message-list/ui/message-row';
 import { cn } from '@/shared/lib/cn';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ChatIcon } from '@/shared/ui/icons/chat-icon';
 
 export interface MessageListProps {
   /** 오래된 메시지부터 순서대로 */
@@ -39,7 +39,7 @@ export interface MessageListProps {
 
 const DEFAULT_EMPTY_STATE = (
   <EmptyState
-    icon={<ChatIcon />}
+    illustration={<BearIllustration pose="idea" size={128} />}
     title="아직 대화가 없습니다"
     description="첫 메시지를 남겨 대화를 시작해 보세요"
     className="max-w-md"
@@ -279,7 +279,7 @@ export function MessageList({
         {/* 높이가 0인 sticky 칸에 띄워, 나타나고 사라져도 목록 위치가 밀리지 않게 한다. */}
         <div className="sticky top-0 z-10 h-0">
           {isLoadingOlder && (
-            <p className="absolute inset-x-0 top-0 mx-auto w-fit rounded-full bg-surface px-3 py-1 typography-subtext-medium text-on-surface-variant">
+            <p className="absolute inset-x-0 top-0 mx-auto w-fit bg-surface px-3 py-1 typography-subtext-medium text-on-surface-variant pixel-notch">
               이전 메시지를 불러오는 중…
             </p>
           )}
@@ -319,7 +319,7 @@ export function MessageList({
                     onKeyDown: handleKeyDown(message),
                   })}
                   className={cn(
-                    'rounded-[12px]',
+                    'pixel-notch',
                     selectable &&
                       'cursor-pointer hover:bg-surface focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none',
                   )}

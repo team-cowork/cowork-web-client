@@ -6,6 +6,8 @@ import { notFound, useRouter } from 'next/navigation';
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import { ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { DeleteTeamRoleMenu } from '@/features/team-roles/ui/delete-team-role-menu';
 import { TeamRoleDisplayTab } from '@/features/team-roles/ui/team-role-display-tab';
 import { TeamRoleMembersTab } from '@/features/team-roles/ui/team-role-members-tab';
@@ -14,8 +16,6 @@ import { teamQueries } from '@/entities/team/api/team-queries';
 import { TeamRoleDetailNav } from '@/widgets/team-role-detail/ui/team-role-detail-nav';
 import { cn } from '@/shared/lib/cn';
 import { teamSettingsRolesPath } from '@/shared/model/paths';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 const TABS = ['display', 'permissions', 'members'] as const;

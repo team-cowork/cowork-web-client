@@ -4,19 +4,22 @@ import { type ReactNode, useState } from 'react';
 
 import { keepPreviousData, useQueries, useQuery } from '@tanstack/react-query';
 
+import {
+  Button,
+  CloseIcon,
+  EmptyState,
+  ErrorState,
+  Modal,
+  TextField,
+  UsersIcon,
+} from '@team-cowork/design-system';
+
 import { useInviteTeamMembers } from '@/features/team-members/model/use-invite-team-members';
 import { teamQueries } from '@/entities/team/api/team-queries';
 import { type SearchUsersParams, type User } from '@/entities/user/model/user';
 import { userQueries } from '@/entities/user/api/user-queries';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
 import { useDebouncedValue } from '@/shared/lib/use-debounced-value';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { CloseIcon } from '@/shared/ui/icons/close-icon';
-import { UsersIcon } from '@/shared/ui/icons/users-icon';
-import { Modal } from '@/shared/ui/modal';
-import { TextField } from '@/shared/ui/text-field';
 
 const SEARCH_PAGE_SIZE = 20;
 
@@ -24,7 +27,7 @@ const USER_LIST_SKELETON = (
   <ul className="flex flex-col gap-1">
     {Array.from({ length: 6 }, (_, index) => (
       <li key={index}>
-        <span className="block h-13 animate-pulse rounded-xl bg-surface-container" />
+        <span className="block h-13 animate-pulse bg-surface-container pixel-notch" />
       </li>
     ))}
   </ul>
@@ -148,7 +151,7 @@ function InviteTeamMembersForm({
               <button
                 type="button"
                 onClick={() => removeSelected(user.id)}
-                className="flex cursor-pointer items-center gap-1.5 rounded-full bg-surface-container py-1 pr-2 pl-1 text-on-surface hover:bg-surface-container-high"
+                className="flex cursor-pointer items-center gap-1.5 bg-surface-container py-1 pr-2 pl-1 text-on-surface pixel-notch hover:bg-surface-container-high"
               >
                 <UserAvatar user={user} size={20} />
                 <span className="typography-subtext-medium">
@@ -203,7 +206,7 @@ function InviteTeamMembersForm({
                 <button
                   type="button"
                   onClick={() => toggleSelect(user)}
-                  className="flex h-13 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left transition-colors hover:bg-surface-container"
+                  className="flex h-13 w-full cursor-pointer items-center gap-3 px-3 text-left transition-colors pixel-notch hover:bg-surface-container"
                 >
                   <UserAvatar
                     user={user}

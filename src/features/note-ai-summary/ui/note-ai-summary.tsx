@@ -4,6 +4,8 @@ import { useState } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
 
+import { Button, useToast } from '@team-cowork/design-system';
+
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { type ProjectGithubRepo } from '@/entities/github/model/github';
@@ -15,8 +17,7 @@ import {
 } from '@/features/note-ai-summary/model/note-summary';
 import { useSummarizeNote } from '@/features/note-ai-summary/model/use-summarize-note';
 import { getHttpErrorMessage, isHttpStatus } from '@/shared/api/http-error';
-import { Button } from '@/shared/ui/button';
-import { useToast } from '@/shared/ui/toast-provider';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 export interface NoteAiSummaryProps {
   channelId: number;
@@ -109,7 +110,10 @@ export function NoteAiSummary({
       {
         onSuccess: () => {
           setCreated((prev) => new Set(prev).add(index));
-          toast('이슈를 만들고 있어요. GitHub에 보이기까지 잠시 걸려요.');
+          toast(
+            '이슈를 만들고 있어요. GitHub에 보이기까지 잠시 걸려요.',
+            SUCCESS_TOAST,
+          );
         },
         onError: (error) =>
           toast(getHttpErrorMessage(error, '이슈를 만들지 못했어요.')),
@@ -139,7 +143,7 @@ export function NoteAiSummary({
     channel !== undefined && (projectId === null || repos !== undefined);
 
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-outline-variant bg-surface-variant/40 p-5">
+    <section className="pixel-frame flex flex-col gap-4 p-5 pixel-face-surface-container">
       <div className="flex items-center justify-between gap-2">
         <h2 className="typography-title-small text-on-surface">AI 요약</h2>
         <Button
@@ -196,7 +200,7 @@ export function NoteAiSummary({
             {summary.actionItems.map((item, index) => (
               <li
                 key={`${index}-${item.title}`}
-                className="flex items-start justify-between gap-3 rounded-xl bg-surface p-3"
+                className="flex items-start justify-between gap-3 bg-surface p-3 pixel-notch"
               >
                 <div className="min-w-0">
                   <p className="typography-label-medium text-on-surface">

@@ -2,13 +2,16 @@
 
 import { type SyntheticEvent, useState } from 'react';
 
+import {
+  Button,
+  GlobeIcon,
+  LockIcon,
+  OptionCard,
+  TextField,
+} from '@team-cowork/design-system';
+
 import { useUpdateChannel } from '@/features/channel-settings/model/use-update-channel';
 import { type Channel } from '@/entities/channel/model/channel';
-import { Button } from '@/shared/ui/button';
-import { GlobeIcon } from '@/shared/ui/icons/globe-icon';
-import { LockIcon } from '@/shared/ui/icons/lock-icon';
-import { OptionCard } from '@/shared/ui/option-card';
-import { TextField } from '@/shared/ui/text-field';
 
 export interface ChannelOverviewFormProps {
   teamId: number;

@@ -4,6 +4,14 @@ import { type MouseEvent, type ReactNode, useId, useState } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
 
+import {
+  EditIcon,
+  IconButton,
+  PinIcon,
+  ReplyIcon,
+  TrashIcon,
+} from '@team-cowork/design-system';
+
 import { type Message } from '@/entities/message/model/message';
 import { isCoveredSpoiler } from '@/entities/message/ui/message-attachments';
 import {
@@ -24,11 +32,6 @@ import { useToggleReaction } from '@/features/message-reaction/model/use-toggle-
 import { ReactionPicker } from '@/features/message-reaction/ui/reaction-picker';
 import { UserProfilePopover } from '@/features/user-profile-view/ui/user-profile-popover';
 import { getPreviewImageType } from '@/shared/lib/file-kind';
-import { IconButton } from '@/shared/ui/icon-button';
-import { EditIcon } from '@/shared/ui/icons/edit-icon';
-import { PinIcon } from '@/shared/ui/icons/pin-icon';
-import { ReplyIcon } from '@/shared/ui/icons/reply-icon';
-import { TrashIcon } from '@/shared/ui/icons/trash-icon';
 
 export interface MessageRowProps {
   message: Message;

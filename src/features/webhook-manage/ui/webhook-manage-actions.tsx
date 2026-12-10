@@ -2,18 +2,23 @@
 
 import { type SyntheticEvent, useState } from 'react';
 
+import {
+  Button,
+  Dialog,
+  IconButton,
+  Menu,
+  MenuBackdrop,
+  MenuItem,
+  MenuSeparator,
+  Modal,
+  MoreIcon,
+  Switch,
+  TextField,
+} from '@team-cowork/design-system';
+
 import { type Webhook } from '@/entities/webhook/model/webhook';
 import { useWebhookMutations } from '@/features/webhook-manage/model/use-webhook-mutations';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
-import { IconButton } from '@/shared/ui/icon-button';
-import { MoreIcon } from '@/shared/ui/icons/more-icon';
-import { Menu, MenuBackdrop, MenuSeparator } from '@/shared/ui/menu';
-import { MenuItem } from '@/shared/ui/menu-item';
-import { Modal } from '@/shared/ui/modal';
-import { Switch } from '@/shared/ui/switch';
-import { TextField } from '@/shared/ui/text-field';
 
 export function WebhookManageActions({
   channelId,

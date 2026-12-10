@@ -3,11 +3,10 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { messageQueries } from '@/entities/message/api/message-queries';
 import { MessageRow } from '@/widgets/message-list/ui/message-row';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 import { SidePanel } from '@/shared/ui/side-panel';
 
