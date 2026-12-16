@@ -102,6 +102,25 @@
   margin-top: 0.5rem;
 }
 
+/* 마크다운으로 받는 문서(오픈소스 목록). 제목 단계마다 섹션처럼 간격을 둔다. */
+.legal-markdown h2 {
+  margin-top: 2.5rem;
+}
+.legal-markdown ul,
+.legal-markdown ol {
+  margin-top: 0.75rem;
+  padding-left: 1.5rem;
+}
+.legal-markdown ul {
+  list-style: disc;
+}
+.legal-markdown ol {
+  list-style: decimal;
+}
+.legal-markdown li + li {
+  margin-top: 0.5rem;
+}
+
 @media (max-width: 639px) {
   .legal {
     padding-top: 2.5rem;
