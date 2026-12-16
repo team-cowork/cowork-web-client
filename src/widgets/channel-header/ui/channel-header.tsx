@@ -30,6 +30,8 @@ export interface ChannelHeaderProps {
   onToggleSearch?: () => void;
   /** 없으면 활동 기록 버튼을 숨긴다(음성 채널에서만 쓴다) */
   onToggleActivity?: () => void;
+  /** 검색 버튼 앞에 둘 버튼(예: 채널 알림 설정) */
+  actions?: ReactNode;
   className?: string;
 }
 
@@ -41,6 +43,7 @@ export function ChannelHeader({
   onTogglePins,
   onToggleSearch,
   onToggleActivity,
+  actions,
   className,
 }: ChannelHeaderProps) {
   return (
@@ -79,6 +82,7 @@ export function ChannelHeader({
       {meta}
 
       <div className="ml-auto flex shrink-0 items-center gap-4 pl-4">
+        {actions}
         <button
           type="button"
           aria-label="메시지 검색"
