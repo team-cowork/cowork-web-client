@@ -14,6 +14,7 @@ import { AdminConsoleLink } from '@/features/chat-admin/ui/admin-console-link';
 import { BlockedUserList } from '@/features/dm-manage/ui/blocked-user-list';
 import { LogoutButton } from '@/features/logout/ui/logout-button';
 import { ScheduledMessageList } from '@/features/message-schedule/ui/scheduled-message-list';
+import { NotificationSettings } from '@/features/notification-settings/ui/notification-settings';
 import { ConnectedAppList } from '@/features/oauth-consent/ui/connected-app-list';
 import {
   ProfileBasicFields,
@@ -62,10 +63,16 @@ function ProfileSettingsFooter() {
 }
 
 type ProfileSettingsTab =
-  'account' | 'scheduled' | 'blocked' | 'agents' | 'connected-apps';
+  | 'account'
+  | 'notifications'
+  | 'scheduled'
+  | 'blocked'
+  | 'agents'
+  | 'connected-apps';
 
 const TABS: { value: ProfileSettingsTab; label: string }[] = [
   { value: 'account', label: '계정' },
+  { value: 'notifications', label: '알림' },
   { value: 'scheduled', label: '예약 메시지' },
   { value: 'blocked', label: '차단한 사용자' },
   { value: 'agents', label: 'AI 에이전트' },
@@ -95,6 +102,8 @@ function TabContent({ tab }: { tab: ProfileSettingsTab }) {
   switch (tab) {
     case 'account':
       return <AccountSettings />;
+    case 'notifications':
+      return <NotificationSettings />;
     case 'scheduled':
       return (
         <SettingsCard title="예약 메시지">

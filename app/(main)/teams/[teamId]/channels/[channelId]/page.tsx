@@ -17,6 +17,7 @@ import { type Message } from '@/entities/message/model/message';
 import { VoiceParticipantBadge } from '@/features/voice-session/ui/voice-participant-badge';
 import { ChannelHeader } from '@/widgets/channel-header/ui/channel-header';
 import { ChannelChatPanel } from '@/widgets/chat-panel/ui/channel-chat-panel';
+import { ChannelNotificationButton } from '@/features/notification-settings/ui/channel-notification-button';
 import { AccountSharePanel } from '@/widgets/account-share/ui/account-share-panel';
 import { FileSharePanel } from '@/widgets/file-share/ui/file-share-panel';
 import { MeetingNotePanel } from '@/widgets/meeting-note/ui/meeting-note-panel';
@@ -153,6 +154,12 @@ function ChannelView({
           }
           onToggleActivity={
             hasActivity ? () => toggleSidePanel('activity') : undefined
+          }
+          actions={
+            <ChannelNotificationButton
+              channelId={channelId}
+              channelName={channel.name}
+            />
           }
         />
 
