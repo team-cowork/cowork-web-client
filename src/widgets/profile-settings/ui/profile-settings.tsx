@@ -8,6 +8,7 @@ import { type FallbackProps } from 'react-error-boundary';
 import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
 
 import { AgentTokenSettings } from '@/features/agent-token/ui/agent-token-settings';
+import { AdminConsoleLink } from '@/features/chat-admin/ui/admin-console-link';
 import { BlockedUserList } from '@/features/dm-manage/ui/blocked-user-list';
 import { LogoutButton } from '@/features/logout/ui/logout-button';
 import { ScheduledMessageList } from '@/features/message-schedule/ui/scheduled-message-list';
@@ -39,6 +40,9 @@ import { SettingsNavItem } from '@/shared/ui/settings-nav-item';
 function ProfileSettingsFooter() {
   return (
     <ul className="flex flex-col gap-0.5 border-t border-outline-variant pt-3">
+      <li>
+        <AdminConsoleLink />
+      </li>
       <li>
         <LogoutButton />
       </li>
