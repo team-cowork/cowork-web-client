@@ -7,9 +7,11 @@ import { type FallbackProps } from 'react-error-boundary';
 
 import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
 
+import { AgentTokenSettings } from '@/features/agent-token/ui/agent-token-settings';
 import { BlockedUserList } from '@/features/dm-manage/ui/blocked-user-list';
 import { LogoutButton } from '@/features/logout/ui/logout-button';
 import { ScheduledMessageList } from '@/features/message-schedule/ui/scheduled-message-list';
+import { ConnectedAppList } from '@/features/oauth-consent/ui/connected-app-list';
 import {
   ProfileBasicFields,
   type ProfileBasicValues,
@@ -44,12 +46,15 @@ function ProfileSettingsFooter() {
   );
 }
 
-type ProfileSettingsTab = 'account' | 'scheduled' | 'blocked';
+type ProfileSettingsTab =
+  'account' | 'scheduled' | 'blocked' | 'agents' | 'connected-apps';
 
 const TABS: { value: ProfileSettingsTab; label: string }[] = [
   { value: 'account', label: '계정' },
   { value: 'scheduled', label: '예약 메시지' },
   { value: 'blocked', label: '차단한 사용자' },
+  { value: 'agents', label: 'AI 에이전트' },
+  { value: 'connected-apps', label: '연결된 앱' },
 ];
 
 function TabError({ resetErrorBoundary }: FallbackProps) {
@@ -85,6 +90,18 @@ function TabContent({ tab }: { tab: ProfileSettingsTab }) {
       return (
         <SettingsCard title="차단한 사용자">
           <BlockedUserList />
+        </SettingsCard>
+      );
+    case 'agents':
+      return (
+        <SettingsCard title="에이전트 토큰">
+          <AgentTokenSettings />
+        </SettingsCard>
+      );
+    case 'connected-apps':
+      return (
+        <SettingsCard title="연결된 앱 (MCP)">
+          <ConnectedAppList />
         </SettingsCard>
       );
   }
