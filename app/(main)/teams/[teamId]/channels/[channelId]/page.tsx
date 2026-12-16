@@ -17,6 +17,7 @@ import { type Message } from '@/entities/message/model/message';
 import { VoiceParticipantBadge } from '@/features/voice-session/ui/voice-participant-badge';
 import { ChannelHeader } from '@/widgets/channel-header/ui/channel-header';
 import { ChannelChatPanel } from '@/widgets/chat-panel/ui/channel-chat-panel';
+import { AccountSharePanel } from '@/widgets/account-share/ui/account-share-panel';
 import { FileSharePanel } from '@/widgets/file-share/ui/file-share-panel';
 import { MeetingNotePanel } from '@/widgets/meeting-note/ui/meeting-note-panel';
 import { MemberPanel } from '@/widgets/member-panel/ui/member-panel';
@@ -85,6 +86,7 @@ function ChannelView({
 }) {
   const { data: channel } = useSuspenseQuery(channelQueries.detail(channelId));
   const isMeetingNote = channel.viewType === 'MEETING_NOTE';
+  const isAccountShare = channel.viewType === 'ACCOUNT_SHARE';
   const isVoice = channel.type === 'VOICE';
   const hasActivity = isVoice || channel.viewType === 'FILE_SHARE';
   // 회의록은 본문 폭이 넓어야 읽고 쓰기 편해서 멤버 패널을 닫은 채 시작한다.
@@ -122,7 +124,7 @@ function ChannelView({
   }
 
   // 고정 메시지와 메시지 검색은 채팅이 있는 채널에서만 연다.
-  const hasMessages = !isVoice && !isMeetingNote;
+  const hasMessages = !isVoice && !isMeetingNote && !isAccountShare;
 
   // 스레드가 열려 있으면 오른쪽 패널 자리를 스레드가 쓴다. 다른 패널을 열면 스레드는 닫는다.
   const toggleSidePanel = (panel: SidePanel) => {
@@ -161,6 +163,8 @@ function ChannelView({
           <FileSharePanel channelId={channelId} />
         ) : isMeetingNote ? (
           <MeetingNotePanel teamId={teamId} channelId={channelId} />
+        ) : isAccountShare ? (
+          <AccountSharePanel channelId={channelId} />
         ) : (
           <ChannelChatPanel
             renderMessageList={(props) => <MessageList {...props} />}
