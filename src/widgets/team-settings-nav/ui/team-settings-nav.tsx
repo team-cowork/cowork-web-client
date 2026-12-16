@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 
 import { cn } from '@/shared/lib/cn';
 import {
+  teamSettingsAppsPath,
   teamSettingsGithubPath,
   teamSettingsInvitesPath,
   teamSettingsMembersPath,
@@ -35,6 +36,7 @@ export function TeamSettingsNav({
     { label: '역할', href: teamSettingsRolesPath(teamId) },
     { label: '초대 링크', href: teamSettingsInvitesPath(teamId) },
     { label: 'GitHub 연동', href: teamSettingsGithubPath(teamId) },
+    { label: '앱', href: teamSettingsAppsPath(teamId) },
   ];
 
   return (
