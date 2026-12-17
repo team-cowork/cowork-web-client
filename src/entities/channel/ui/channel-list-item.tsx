@@ -2,6 +2,8 @@ import { type ReactNode } from 'react';
 
 import Link from 'next/link';
 
+import { Counter } from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
 
 export interface ChannelListItemProps {
@@ -41,7 +43,7 @@ export function ChannelListItem({
   return (
     <div
       className={cn(
-        'group flex h-[52px] w-full items-center gap-1 rounded-xl py-1 pr-2 pl-3 transition-colors',
+        'group flex h-[52px] w-full items-center gap-1 py-1 pr-2 pl-3 transition-colors pixel-notch',
         active
           ? 'bg-surface-container text-on-surface'
           : 'text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface',
@@ -70,9 +72,7 @@ export function ChannelListItem({
       )}
 
       {unreadCount != null && unreadCount > 0 && (
-        <span className="inline-flex h-[22px] min-w-[22px] shrink-0 items-center justify-center rounded-full bg-primary px-[7px] typography-subtext-small text-on-primary">
-          {unreadCount > 99 ? '99+' : unreadCount}
-        </span>
+        <Counter value={unreadCount} label="안 읽은 메시지" />
       )}
 
       {action && (

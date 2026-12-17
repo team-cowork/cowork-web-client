@@ -6,6 +6,13 @@ import { useRouter } from 'next/navigation';
 
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 
+import {
+  Button,
+  CloseIcon,
+  SearchIcon,
+  SegmentedControl,
+} from '@team-cowork/design-system';
+
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { messageQueries } from '@/entities/message/api/message-queries';
 import { formatMessageTime } from '@/entities/message/lib/format-message-time';
@@ -15,10 +22,6 @@ import { SearchHighlight } from '@/entities/message/ui/search-highlight';
 import { cn } from '@/shared/lib/cn';
 import { useDebouncedValue } from '@/shared/lib/use-debounced-value';
 import { channelPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { CloseIcon } from '@/shared/ui/icons/close-icon';
-import { SearchIcon } from '@/shared/ui/icons/search-icon';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
 
 export interface MessageSearchPanelProps {
   teamId: number;
@@ -96,7 +99,7 @@ export function MessageSearchPanel({
       </header>
 
       <div className="flex shrink-0 flex-col gap-2.5 border-b border-outline-variant p-3">
-        <label className="flex h-10 items-center gap-2 rounded-[12px] border border-outline-variant bg-background px-3 focus-within:border-primary">
+        <label className="pixel-frame flex h-10 items-center gap-2 px-3 pixel-face-background focus-within:pixel-line-primary">
           <SearchIcon size={16} className="shrink-0 text-on-surface-variant" />
           <input
             autoFocus
@@ -198,7 +201,7 @@ function SearchResult({
     <button
       type="button"
       onClick={onSelect}
-      className="flex w-full cursor-pointer flex-col gap-1 rounded-[10px] px-2 py-2 text-left hover:bg-surface-container"
+      className="flex w-full cursor-pointer flex-col gap-1 px-2 py-2 text-left pixel-notch hover:bg-surface-container"
     >
       <span className="typography-label-x-small text-on-surface-variant">
         # {channelName} · {author.name && `${author.name} · `}

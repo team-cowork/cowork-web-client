@@ -1,7 +1,7 @@
 import { type AvatarTone } from '@/shared/ui/avatar';
 
 const AUTHOR_TONES: AvatarTone[] = [
-  'blue',
+  'bear',
   'green',
   'amber',
   'red',

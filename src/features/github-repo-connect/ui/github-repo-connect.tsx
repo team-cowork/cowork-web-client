@@ -7,16 +7,19 @@ import { useRouter } from 'next/navigation';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  LoadingPane,
+  Modal,
+  TextField,
+} from '@team-cowork/design-system';
+
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { useConnectGithubRepo } from '@/features/github-repo-connect/model/use-connect-github-repo';
 import { teamSettingsGithubPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
-import { Modal } from '@/shared/ui/modal';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
-import { TextField } from '@/shared/ui/text-field';
 
 export function GithubRepoConnect({
   teamId,

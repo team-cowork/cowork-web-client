@@ -2,11 +2,13 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useToast } from '@team-cowork/design-system';
+
 import { getHttpErrorMessage, getHttpStatus } from '@/shared/api/http-error';
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { postGithubPullMerge } from '@/entities/github/api/post-github-pull-merge';
 import { waitForPullState } from '@/features/github-pr-actions/model/wait-for-pull-state';
-import { useToast } from '@/shared/ui/toast-provider';
+import { CELEBRATE_TOAST } from '@/shared/ui/toast-presets';
 
 export function useMergePull(
   projectId: number,
@@ -34,6 +36,7 @@ export function useMergePull(
         merged
           ? 'PR을 머지했어요'
           : '머지됐는지 아직 확인하지 못했어요. GitHub에서 PR 상태를 확인해 주세요',
+        merged ? CELEBRATE_TOAST : undefined,
       );
       void queryClient.invalidateQueries({
         queryKey: githubQueries.pulls(projectId, repoId),

@@ -2,6 +2,8 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useToast } from '@team-cowork/design-system';
+
 import {
   applyChannelOrder,
   type ChannelMove,
@@ -11,7 +13,6 @@ import { patchChannel } from '@/entities/channel/api/patch-channel';
 import { patchTeamChannelsOrder } from '@/entities/channel/api/patch-team-channels-order';
 import { type Channel } from '@/entities/channel/model/channel';
 import { projectQueries } from '@/entities/project/api/project-queries';
-import { useToast } from '@/shared/ui/toast-provider';
 
 /**
  * 채널을 다른 프로젝트(또는 미소속)로 옮기고 놓은 위치대로 순서를 맞춘다.

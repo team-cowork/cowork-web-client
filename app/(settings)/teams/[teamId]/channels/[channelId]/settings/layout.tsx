@@ -6,11 +6,12 @@ import { notFound, useRouter } from 'next/navigation';
 
 import { useQuery } from '@tanstack/react-query';
 
+import { CloseIcon } from '@team-cowork/design-system';
+
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { ChannelSettingsNav } from '@/widgets/channel-settings-nav/ui/channel-settings-nav';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
 import { channelPath } from '@/shared/model/paths';
-import { CloseIcon } from '@/shared/ui/icons/close-icon';
 
 export default function ChannelSettingsLayout({
   children,
@@ -44,7 +45,7 @@ export default function ChannelSettingsLayout({
           type="button"
           aria-label="설정 닫기"
           onClick={() => router.push(channelPath(teamId, channelId))}
-          className="fixed top-6 right-6 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:border-outline hover:text-on-surface max-md:top-3 max-md:right-4"
+          className="pixel-frame fixed! top-6 right-6 z-10 flex size-9 cursor-pointer items-center justify-center text-on-surface-variant pixel-face-background hover:text-on-surface hover:pixel-line-outline max-md:top-3 max-md:right-4"
         >
           <CloseIcon size={18} />
         </button>

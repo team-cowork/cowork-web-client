@@ -4,6 +4,14 @@ import { useState } from 'react';
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import {
+  Badge,
+  Button,
+  EmptyState,
+  ErrorState,
+  GlobeIcon,
+} from '@team-cowork/design-system';
+
 import { useRevokeTeamInvite } from '@/features/team-invite/model/use-revoke-team-invite';
 import { teamQueries } from '@/entities/team/api/team-queries';
 import { inviteUrl } from '@/entities/team/lib/invite-url';
@@ -15,11 +23,6 @@ import {
 import { useTeamPermissions } from '@/entities/team/model/use-team-permissions';
 import { userQueries } from '@/entities/user/api/user-queries';
 import { formatDate } from '@/shared/lib/format-date';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { GlobeIcon } from '@/shared/ui/icons/globe-icon';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 import { SettingsCard } from '@/shared/ui/settings-card';
 
@@ -27,7 +30,7 @@ const INVITE_LIST_SKELETON = (
   <ul className="flex flex-col gap-2">
     {Array.from({ length: 3 }, (_, index) => (
       <li key={index}>
-        <span className="block h-16 animate-pulse rounded-xl bg-surface-container" />
+        <span className="block h-16 animate-pulse bg-surface-container pixel-notch" />
       </li>
     ))}
   </ul>
@@ -100,7 +103,7 @@ function TeamInviteList({ teamId }: { teamId: number }) {
 
         return (
           <li key={invite.inviteCode} className="flex flex-col gap-1">
-            <div className="flex items-center gap-3 rounded-xl bg-surface-container px-4 py-3">
+            <div className="flex items-center gap-3 bg-surface-container px-4 py-3 pixel-notch">
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <div className="flex items-center gap-2">
                   <span className="truncate typography-label-small text-on-surface">

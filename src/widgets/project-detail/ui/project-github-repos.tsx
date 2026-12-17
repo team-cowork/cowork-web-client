@@ -3,15 +3,18 @@
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  LoadingPane,
+} from '@team-cowork/design-system';
+
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { projectQueries } from '@/entities/project/api/project-queries';
 import { GithubRepoConnect } from '@/features/github-repo-connect/ui/github-repo-connect';
 import { GithubRepoDisconnect } from '@/features/github-repo-disconnect/ui/github-repo-disconnect';
 import { GithubWebhookChannel } from '@/features/github-webhook-channel/ui/github-webhook-channel';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface ProjectGithubReposProps {
@@ -96,7 +99,7 @@ function ProjectGithubReposContent({
         return (
           <li
             key={repo.id}
-            className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface p-4"
+            className="pixel-frame flex flex-col gap-3 p-4 pixel-face-surface"
           >
             <div className="flex min-w-0 flex-col gap-1">
               <a

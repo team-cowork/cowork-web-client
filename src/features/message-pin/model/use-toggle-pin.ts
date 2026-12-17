@@ -2,12 +2,13 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useToast } from '@team-cowork/design-system';
+
 import { isHttpStatus } from '@/shared/api/http-error';
 import { deletePin } from '@/entities/message/api/delete-pin';
 import { postPin } from '@/entities/message/api/post-pin';
 import { type Message } from '@/entities/message/model/message';
 import { setMessagePinned } from '@/entities/message/model/message-cache';
-import { useToast } from '@/shared/ui/toast-provider';
 
 /**
  * 고정은 작성자와 상관없이 채널의 메시지 고정 권한으로 정해진다.

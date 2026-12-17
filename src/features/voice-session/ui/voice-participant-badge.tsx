@@ -1,8 +1,9 @@
 'use client';
 
+import { UsersIcon } from '@team-cowork/design-system';
+
 import { useVoiceChannelParticipants } from '@/features/voice-session/model/use-voice-channel-participants';
 import { cn } from '@/shared/lib/cn';
-import { UsersIcon } from '@/shared/ui/icons/users-icon';
 
 export interface VoiceParticipantBadgeProps {
   channelId: number;
@@ -21,7 +22,7 @@ export function VoiceParticipantBadge({
   return (
     <span
       className={cn(
-        'flex shrink-0 items-center gap-[5px] rounded-md bg-surface-container px-2 py-[3px]',
+        'flex shrink-0 items-center gap-[5px] bg-surface-container px-2 py-[3px] pixel-notch',
         className,
       )}
     >

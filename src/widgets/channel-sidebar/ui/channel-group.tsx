@@ -7,6 +7,14 @@ import Link from 'next/link';
 import { Draggable, Droppable } from '@hello-pangea/dnd';
 import { useQuery } from '@tanstack/react-query';
 
+import {
+  ChevronDownIcon,
+  ChevronRightIcon,
+  HistoryIcon,
+  PlusIcon,
+  SettingsIcon,
+} from '@team-cowork/design-system';
+
 import { type Channel } from '@/entities/channel/model/channel';
 import { ChannelIcon } from '@/entities/channel/ui/channel-icon';
 import { ChannelListItem } from '@/entities/channel/ui/channel-list-item';
@@ -21,11 +29,6 @@ import {
   channelSettingsOverviewPath,
   projectPath,
 } from '@/shared/model/paths';
-import { ChevronDownIcon } from '@/shared/ui/icons/chevron-down-icon';
-import { ChevronRightIcon } from '@/shared/ui/icons/chevron-right-icon';
-import { HistoryIcon } from '@/shared/ui/icons/history-icon';
-import { PlusIcon } from '@/shared/ui/icons/plus-icon';
-import { SettingsIcon } from '@/shared/ui/icons/settings-icon';
 
 export interface ChannelGroupProps {
   teamId: number;
@@ -137,7 +140,7 @@ export function ChannelGroup({
                         }
                         className={cn(
                           snapshot.isDragging &&
-                            'bg-surface-container-high text-on-surface shadow-lg',
+                            'bg-surface-container-high text-on-surface outline-2 -outline-offset-2 outline-secondary',
                         )}
                         action={
                           <span className="flex items-center gap-0.5">
@@ -146,7 +149,7 @@ export function ChannelGroup({
                               <Link
                                 href={channelActivityPath(teamId, channel.id)}
                                 aria-label={`${channel.name} 활동 기록`}
-                                className="flex size-6 cursor-pointer items-center justify-center rounded hover:bg-surface-container-high hover:text-on-surface"
+                                className="flex size-6 cursor-pointer items-center justify-center pixel-notch-xs hover:bg-surface-container-high hover:text-on-surface"
                               >
                                 <HistoryIcon size={14} />
                               </Link>
@@ -157,7 +160,7 @@ export function ChannelGroup({
                                 channel.id,
                               )}
                               aria-label={`${channel.name} 채널 설정`}
-                              className="flex size-6 cursor-pointer items-center justify-center rounded hover:bg-surface-container-high hover:text-on-surface"
+                              className="flex size-6 cursor-pointer items-center justify-center pixel-notch-xs hover:bg-surface-container-high hover:text-on-surface"
                             >
                               <SettingsIcon size={14} />
                             </Link>

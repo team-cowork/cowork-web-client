@@ -6,18 +6,21 @@ import { useRouter } from 'next/navigation';
 
 import { keepPreviousData, useQueries, useQuery } from '@tanstack/react-query';
 
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  Modal,
+  TextField,
+  UsersIcon,
+} from '@team-cowork/design-system';
+
 import { useOpenDm } from '@/features/dm-open/model/use-open-dm';
 import { userQueries } from '@/entities/user/api/user-queries';
 import { type SearchUsersParams, type User } from '@/entities/user/model/user';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
 import { useDebouncedValue } from '@/shared/lib/use-debounced-value';
 import { dmPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { UsersIcon } from '@/shared/ui/icons/users-icon';
-import { Modal } from '@/shared/ui/modal';
-import { TextField } from '@/shared/ui/text-field';
 
 const SEARCH_PAGE_SIZE = 20;
 
@@ -25,7 +28,7 @@ const USER_LIST_SKELETON = (
   <ul className="flex flex-col gap-1">
     {Array.from({ length: 6 }, (_, index) => (
       <li key={index}>
-        <span className="block h-13 animate-pulse rounded-xl bg-surface-container" />
+        <span className="block h-13 animate-pulse bg-surface-container pixel-notch" />
       </li>
     ))}
   </ul>
@@ -148,7 +151,7 @@ function NewDmForm({ onClose }: { onClose: () => void }) {
                   type="button"
                   disabled={openDm.isPending}
                   onClick={() => handleSelect(user)}
-                  className="flex h-13 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left transition-colors hover:bg-surface-container disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex h-13 w-full cursor-pointer items-center gap-3 px-3 text-left transition-colors pixel-notch hover:bg-surface-container disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <UserAvatar
                     user={user}

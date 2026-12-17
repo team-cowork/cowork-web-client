@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 
+import { ToastProvider } from '@team-cowork/design-system';
+
 import { QueryProvider } from '@/shared/api/query-provider';
 import {
   SITE_DESCRIPTION,
@@ -8,7 +10,6 @@ import {
   SITE_ORIGIN,
   SOCIAL_IMAGE,
 } from '@/shared/lib/page-metadata';
-import { ToastProvider } from '@/shared/ui/toast-provider';
 
 import './globals.css';
 

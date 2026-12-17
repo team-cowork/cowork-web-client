@@ -2,6 +2,13 @@
 
 import { useEffect, useId, useState, useSyncExternalStore } from 'react';
 
+import {
+  ChevronDownIcon,
+  DownloadIcon,
+  Menu,
+  MenuBackdrop,
+} from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
 import {
   DESKTOP_PLATFORM_LABELS,
@@ -10,9 +17,6 @@ import {
   detectDesktopPlatform,
 } from '@/shared/lib/desktop-platform';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
-import { ChevronDownIcon } from '@/shared/ui/icons/chevron-down-icon';
-import { DownloadIcon } from '@/shared/ui/icons/download-icon';
-import { Menu, MenuBackdrop } from '@/shared/ui/menu';
 import { DESKTOP_APP_DOWNLOAD_URL } from '@/widgets/promotion/model/promotion-content';
 
 const subscribe = () => () => {};
@@ -79,7 +83,7 @@ export function DesktopDownloadButton({ className }: { className?: string }) {
         href={platform ? downloadUrl(platform) : DESKTOP_APP_DOWNLOAD_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={cn(className, 'rounded-r-none')}
+        className={className}
       >
         <DownloadIcon size={16} />
         {platform
@@ -93,7 +97,7 @@ export function DesktopDownloadButton({ className }: { className?: string }) {
         aria-controls={menuOpen ? menuId : undefined}
         className={cn(
           className,
-          'cursor-pointer rounded-l-none border-l border-current/20 px-3',
+          'cursor-pointer border-l border-current/20 px-3',
         )}
         onClick={() => setMenuOpen((prev) => !prev)}
       >
@@ -114,7 +118,7 @@ export function DesktopDownloadButton({ className }: { className?: string }) {
                   href={downloadUrl(option)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 rounded-md px-2.5 py-2 typography-subtext-large text-on-surface transition-colors hover:bg-surface-container"
+                  className="flex items-center gap-2.5 px-2.5 py-2 typography-subtext-large text-on-surface transition-colors pixel-notch hover:bg-surface-container"
                 >
                   <DownloadIcon size={16} className="text-on-surface-variant" />
                   {DESKTOP_PLATFORM_LABELS[option]}

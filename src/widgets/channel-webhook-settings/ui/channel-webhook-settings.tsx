@@ -5,23 +5,27 @@ import { useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Badge,
+  Button,
+  CopyIcon,
+  Dialog,
+  EmptyState,
+  ErrorState,
+  IconButton,
+  LoadingPane,
+  TextField,
+  useToast,
+} from '@team-cowork/design-system';
+
 import { isHttpStatus } from '@/shared/api/http-error';
 import { webhookQueries } from '@/entities/webhook/api/webhook-queries';
 import { toWebhookUrl } from '@/entities/webhook/lib/webhook-url';
 import { CreateWebhookButton } from '@/features/webhook-create/ui/create-webhook-button';
 import { WebhookManageActions } from '@/features/webhook-manage/ui/webhook-manage-actions';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { IconButton } from '@/shared/ui/icon-button';
-import { CopyIcon } from '@/shared/ui/icons/copy-icon';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 import { SettingsCard } from '@/shared/ui/settings-card';
-import { TextField } from '@/shared/ui/text-field';
-import { useToast } from '@/shared/ui/toast-provider';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 function WebhookSettingsError({ error, resetErrorBoundary }: FallbackProps) {
   const forbidden = isHttpStatus(error, 403);
@@ -63,7 +67,7 @@ function ChannelWebhookSettingsContent({ channelId }: { channelId: number }) {
   const copy = async (value: string, message: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      toast(message);
+      toast(message, SUCCESS_TOAST);
     } catch {
       toast('복사하지 못했어요. 값을 직접 선택해 복사해 주세요.');
     }
@@ -105,7 +109,7 @@ function ChannelWebhookSettingsContent({ channelId }: { channelId: number }) {
                       onToken={setToken}
                     />
                   </div>
-                  <div className="flex min-w-0 items-center gap-2 rounded-xl border border-outline-variant p-3">
+                  <div className="pixel-frame flex min-w-0 items-center gap-2 p-3 pixel-face-surface">
                     <p
                       className="min-w-0 flex-1 typography-subtext-medium break-all text-on-surface-variant select-all"
                       aria-label={`${webhook.name} 실행 URL`}

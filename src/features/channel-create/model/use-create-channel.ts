@@ -2,12 +2,13 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useToast } from '@team-cowork/design-system';
+
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { patchChannel } from '@/entities/channel/api/patch-channel';
 import { postChannel } from '@/entities/channel/api/post-channel';
 import { type CreateChannelRequest } from '@/entities/channel/model/channel';
 import { projectQueries } from '@/entities/project/api/project-queries';
-import { useToast } from '@/shared/ui/toast-provider';
 
 /**
  * 채널을 만든다. 서버의 채널 생성은 프로젝트를 받지 않아,

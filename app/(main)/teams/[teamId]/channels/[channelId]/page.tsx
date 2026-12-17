@@ -7,6 +7,8 @@ import { notFound, useRouter, useSearchParams } from 'next/navigation';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { isHttpStatus } from '@/shared/api/http-error';
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { useLastChannelStore } from '@/entities/channel/model/last-channel-store';
@@ -27,9 +29,6 @@ import { VoiceLogReader } from '@/widgets/channel-activity/ui/voice-log-reader';
 import { VoiceStage } from '@/widgets/voice-stage/ui/voice-stage';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
 import { channelPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 function ChannelPageError({ error, resetErrorBoundary }: FallbackProps) {

@@ -2,6 +2,8 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import { Switch } from '@team-cowork/design-system';
+
 import { roleErrorMessage } from '@/features/team-roles/lib/role-error-message';
 import { useUpdateTeamRole } from '@/features/team-roles/model/use-update-team-role';
 import { teamQueries } from '@/entities/team/api/team-queries';
@@ -11,7 +13,6 @@ import {
 } from '@/entities/team/lib/team-permission';
 import { type TeamRole } from '@/entities/team/model/team';
 import { useTeamPermissions } from '@/entities/team/model/use-team-permissions';
-import { Switch } from '@/shared/ui/switch';
 
 export interface TeamRolePermissionsTabProps {
   teamId: number;
@@ -56,7 +57,7 @@ export function TeamRolePermissionsTab({
   return (
     <div className="flex flex-col gap-8">
       {myPermissions.ready && !manageable && (
-        <p className="rounded-xl bg-surface-container px-4 py-3 typography-subtext-medium text-on-surface-variant">
+        <p className="bg-surface-container px-4 py-3 typography-subtext-medium text-on-surface-variant pixel-notch">
           {ownerPolicy
             ? '소유자 역할의 권한은 바꿀 수 없어요. 소유자는 멤버 설정에서 소유권을 넘겨서 바꿀 수 있어요.'
             : '이 역할의 권한을 바꿀 수 없어요. 역할 관리 권한이 있어야 하고, 내 가장 높은 역할보다 낮은 역할만 바꿀 수 있어요.'}

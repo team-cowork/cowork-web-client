@@ -4,6 +4,8 @@ import { useRef } from 'react';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useToast } from '@team-cowork/design-system';
+
 import { isHttpStatus } from '@/shared/api/http-error';
 import { deleteWebhook } from '@/entities/webhook/api/delete-webhook';
 import { patchWebhook } from '@/entities/webhook/api/patch-webhook';
@@ -13,7 +15,7 @@ import { webhookQueries } from '@/entities/webhook/api/webhook-queries';
 import { isWebhookCooldownError } from '@/entities/webhook/lib/webhook-error';
 import { type UpdateWebhookRequest } from '@/entities/webhook/model/webhook';
 import { createUuid } from '@/shared/lib/create-uuid';
-import { useToast } from '@/shared/ui/toast-provider';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 export function useWebhookMutations(
   channelId: number,
@@ -50,7 +52,7 @@ export function useWebhookMutations(
       await patchWebhook(channelId, webhookId, request);
     },
     onSuccess: () => {
-      toast('웹훅을 수정했어요.');
+      toast('웹훅을 수정했어요.', SUCCESS_TOAST);
       return invalidate();
     },
     onError,
@@ -71,7 +73,7 @@ export function useWebhookMutations(
       if (isSecure && webhook.token != null) onToken(webhook.token);
     },
     onSuccess: () => {
-      toast('보안 모드를 변경했어요.');
+      toast('보안 모드를 변경했어요.', SUCCESS_TOAST);
       return invalidate();
     },
     onError: (error) => {
@@ -86,7 +88,10 @@ export function useWebhookMutations(
       executionKey.current = null;
     },
     onSuccess: () => {
-      toast('실행 URL을 재발급했어요. 새 URL을 복사해 사용해 주세요.');
+      toast(
+        '실행 URL을 재발급했어요. 새 URL을 복사해 사용해 주세요.',
+        SUCCESS_TOAST,
+      );
       return invalidate();
     },
     onError: (error) => {
@@ -99,7 +104,7 @@ export function useWebhookMutations(
   const remove = useMutation({
     mutationFn: () => deleteWebhook(channelId, webhookId),
     onSuccess: () => {
-      toast('웹훅을 삭제했어요.');
+      toast('웹훅을 삭제했어요.', SUCCESS_TOAST);
       return invalidate();
     },
     onError,

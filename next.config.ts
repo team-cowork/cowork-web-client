@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
       : {}),
   },
   reactCompiler: true,
+  experimental: {
+    optimizePackageImports: ['@team-cowork/design-system'],
+  },
   headers: async () => [
     {
       source: '/',

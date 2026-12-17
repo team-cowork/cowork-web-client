@@ -1,7 +1,8 @@
+import { Badge } from '@team-cowork/design-system';
+
 import { ProfileBanner } from '@/entities/user/ui/profile-banner';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
 import { cn } from '@/shared/lib/cn';
-import { Badge } from '@/shared/ui/badge';
 import { type User } from '@/entities/user/model/user';
 
 function buildChips(user: User): string[] {
@@ -31,11 +32,11 @@ export function ProfileCard({ user, onEdit, className }: ProfileCardProps) {
 
   return (
     <div className={cn('flex flex-col gap-5', className)}>
-      <section className="flex flex-col overflow-hidden rounded-2xl bg-surface">
+      <section className="flex flex-col overflow-hidden bg-surface pixel-notch">
         <ProfileBanner color={user.banner_color} className="h-[120px]" />
         <div className="flex items-end justify-between gap-4 px-6 pt-4 pb-5 max-md:flex-col max-md:items-start max-md:px-4">
           <div className="flex min-w-0 items-end gap-4">
-            <span className="shrink-0 rounded-full bg-surface p-1">
+            <span className="shrink-0 bg-surface p-1 pixel-notch">
               <UserAvatar
                 user={user}
                 size={88}
@@ -66,7 +67,7 @@ export function ProfileCard({ user, onEdit, className }: ProfileCardProps) {
             <button
               type="button"
               onClick={onEdit}
-              className="flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-surface-container px-3.5 typography-label-small text-on-surface-variant"
+              className="flex h-9 shrink-0 cursor-pointer items-center justify-center bg-surface-container px-3.5 typography-label-small text-on-surface-variant pixel-notch"
             >
               프로필 편집
             </button>
@@ -78,7 +79,7 @@ export function ProfileCard({ user, onEdit, className }: ProfileCardProps) {
           {chips.map((chip) => (
             <span
               key={chip}
-              className="flex items-center rounded-lg bg-surface-container-low px-2.5 py-[5px] typography-subtext-medium font-medium text-on-surface-variant"
+              className="flex items-center bg-surface-container-low px-2.5 py-[5px] typography-subtext-medium font-medium text-on-surface-variant pixel-notch"
             >
               {chip}
             </span>

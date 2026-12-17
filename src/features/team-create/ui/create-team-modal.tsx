@@ -4,11 +4,10 @@ import { type SyntheticEvent, useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
+import { Button, Modal, TextField } from '@team-cowork/design-system';
+
 import { useCreateTeam } from '@/features/team-create/model/use-create-team';
 import { teamPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { Modal } from '@/shared/ui/modal';
-import { TextField } from '@/shared/ui/text-field';
 
 export interface CreateTeamModalProps {
   open: boolean;

@@ -7,9 +7,9 @@ import {
   type Ref,
 } from 'react';
 
+import { IconButton, SendIcon } from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
-import { IconButton } from '@/shared/ui/icon-button';
-import { SendIcon } from '@/shared/ui/icons/send-icon';
 
 export interface MessageComposerProps {
   value: string;
@@ -75,7 +75,7 @@ export function MessageComposer({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 rounded-[20px] border border-outline-variant bg-surface p-4 focus-within:border-primary',
+        'pixel-frame flex flex-col gap-3 p-4 pixel-face-surface focus-within:pixel-line-primary',
         className,
       )}
     >
@@ -99,7 +99,7 @@ export function MessageComposer({
           title={reason}
           disabled={!canSend}
           onClick={onSend}
-          className="shrink-0 rounded-[14px]"
+          className="shrink-0 pixel-notch"
         >
           <SendIcon />
         </IconButton>

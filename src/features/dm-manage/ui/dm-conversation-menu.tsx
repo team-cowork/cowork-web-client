@@ -2,14 +2,18 @@
 
 import { useState } from 'react';
 
+import {
+  Button,
+  Dialog,
+  Menu,
+  MenuBackdrop,
+  MenuItem,
+  MoreIcon,
+} from '@team-cowork/design-system';
+
 import { useHideDm } from '@/features/dm-manage/model/use-hide-dm';
 import { useToggleBlock } from '@/features/dm-manage/model/use-toggle-block';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
-import { MoreIcon } from '@/shared/ui/icons/more-icon';
-import { Menu, MenuBackdrop } from '@/shared/ui/menu';
-import { MenuItem } from '@/shared/ui/menu-item';
 
 export interface DmConversationMenuProps {
   channelId: number;

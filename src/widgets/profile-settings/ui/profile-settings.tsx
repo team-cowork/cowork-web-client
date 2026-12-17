@@ -4,6 +4,8 @@ import { type SyntheticEvent, useEffect, useState } from 'react';
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { LogoutButton } from '@/features/logout/ui/logout-button';
 import {
   ProfileBasicFields,
@@ -24,9 +26,6 @@ import {
   type ProfileSaveResult,
   useSaveProfile,
 } from '@/widgets/profile-settings/model/use-save-profile';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 import { SettingsCard } from '@/shared/ui/settings-card';
 import { SettingsLayout } from '@/shared/ui/settings-layout';

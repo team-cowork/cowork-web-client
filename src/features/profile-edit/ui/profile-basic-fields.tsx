@@ -1,8 +1,9 @@
 'use client';
 
+import { TextField } from '@team-cowork/design-system';
+
 import { BannerColorPicker } from '@/features/profile-edit/ui/banner-color-picker';
 import { type ProfileBannerColor } from '@/entities/user/model/profile-banner';
-import { TextField } from '@/shared/ui/text-field';
 
 export interface ProfileBasicValues {
   nickname: string;

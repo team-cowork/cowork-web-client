@@ -21,7 +21,7 @@ export function SettingsNavItem({
       type={type}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'flex h-9 w-full cursor-pointer items-center rounded-lg px-2.5 text-left typography-label-small transition-colors',
+        'flex h-9 w-full cursor-pointer items-center px-2.5 text-left typography-label-small transition-colors pixel-notch',
         danger
           ? 'text-error hover:bg-error/10'
           : active

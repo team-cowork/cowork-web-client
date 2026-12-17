@@ -7,17 +7,21 @@ import Link from 'next/link';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Badge,
+  BearIllustration,
+  Button,
+  EmptyState,
+  ErrorState,
+  FolderIcon,
+  LoadingPane,
+} from '@team-cowork/design-system';
+
 import { projectQueries } from '@/entities/project/api/project-queries';
 import { PROJECT_STATUS_LABEL } from '@/entities/project/model/project';
 import { CreateProjectModal } from '@/features/project-create/ui/create-project-modal';
 import { cn } from '@/shared/lib/cn';
 import { projectPath } from '@/shared/model/paths';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { FolderIcon } from '@/shared/ui/icons/folder-icon';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { MobileNavButton } from '@/shared/ui/mobile-nav-button';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
@@ -87,7 +91,7 @@ function TeamProjectsContent({ teamId }: Pick<TeamProjectGridProps, 'teamId'>) {
 
   return projects.length === 0 ? (
     <EmptyState
-      icon={<FolderIcon />}
+      illustration={<BearIllustration pose="idea" size={128} />}
       title="아직 프로젝트가 없습니다"
       description="프로젝트를 만들어 채널과 멤버를 묶어 관리해 보세요"
     />
@@ -97,7 +101,7 @@ function TeamProjectsContent({ teamId }: Pick<TeamProjectGridProps, 'teamId'>) {
         <li key={project.id}>
           <Link
             href={projectPath(teamId, project.id)}
-            className="flex h-full flex-col gap-2 rounded-[16px] border border-outline-variant bg-surface p-4 hover:border-outline"
+            className="pixel-frame flex h-full flex-col gap-2 p-4 pixel-face-surface hover:pixel-line-outline"
           >
             <div className="flex items-center gap-2">
               <FolderIcon

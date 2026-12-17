@@ -2,13 +2,18 @@
 
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  FileIcon,
+  Menu,
+  MenuBackdrop,
+  MenuItem,
+  MenuSeparator,
+  SettingsIcon,
+} from '@team-cowork/design-system';
+
 import { type MeetingNoteTemplate } from '@/entities/meeting-note/model/meeting-note';
-import { CheckIcon } from '@/shared/ui/icons/check-icon';
-import { ChevronDownIcon } from '@/shared/ui/icons/chevron-down-icon';
-import { FileIcon } from '@/shared/ui/icons/file-icon';
-import { SettingsIcon } from '@/shared/ui/icons/settings-icon';
-import { Menu, MenuBackdrop, MenuSeparator } from '@/shared/ui/menu';
-import { MenuItem } from '@/shared/ui/menu-item';
 
 const LOCKED_REASON = '작성한 회의록은 템플릿을 바꿀 수 없어요';
 
@@ -121,7 +126,7 @@ export function TemplatePicker({
             setOpen(true);
           }
         }}
-        className="flex h-9 max-w-[240px] cursor-pointer items-center gap-1.5 rounded-[10px] bg-surface-container px-3 typography-label-x-small text-on-surface hover:bg-surface-container-high"
+        className="flex h-9 max-w-[240px] cursor-pointer items-center gap-1.5 bg-surface-container px-3 typography-label-x-small text-on-surface pixel-notch hover:bg-surface-container-high"
       >
         <FileIcon size={14} className="shrink-0 text-on-surface-variant" />
         <span className="truncate">{label}</span>

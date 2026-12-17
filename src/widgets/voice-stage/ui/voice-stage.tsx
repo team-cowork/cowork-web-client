@@ -2,6 +2,14 @@
 
 import { useEffect, useState } from 'react';
 
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  HeadphonesIcon,
+  MonitorIcon,
+} from '@team-cowork/design-system';
+
 import { VoiceParticipantCard } from '@/entities/voice/ui/voice-participant-card';
 import { LIVE_END_MESSAGE } from '@/features/live-session/lib/live-errors';
 import { useLiveSession } from '@/features/live-session/model/live-session-provider';
@@ -11,11 +19,6 @@ import { type VoiceChannelParticipant } from '@/features/voice-session/model/use
 import { useVoiceSession } from '@/features/voice-session/model/voice-session-provider';
 import { VoiceControls } from '@/features/voice-session/ui/voice-controls';
 import { cn } from '@/shared/lib/cn';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { HeadphonesIcon } from '@/shared/ui/icons/headphones-icon';
-import { MonitorIcon } from '@/shared/ui/icons/monitor-icon';
 import { useStageActions } from '@/widgets/voice-stage/model/use-stage-actions';
 import { useVoiceStageView } from '@/widgets/voice-stage/model/use-voice-stage-view';
 import { LiveFocusFooter } from '@/widgets/voice-stage/ui/live-focus-footer';
@@ -132,6 +135,7 @@ export function VoiceStage({ channelId, className }: VoiceStageProps) {
         }
         speaking={participant.speaking}
         muted={participant.muted}
+        deafened={participant.deafened}
         live={showLiveTile && participant.userId === liveHostUserId}
         videoTrack={camera?.track}
         mirrored={camera?.isLocal}
@@ -188,7 +192,7 @@ export function VoiceStage({ channelId, className }: VoiceStageProps) {
         <ul className="flex w-225 max-w-full flex-wrap items-center justify-center gap-5">
           {Array.from({ length: 3 }, (_, index) => (
             <li key={index}>
-              <span className="block h-49 w-70 animate-pulse rounded-2xl bg-surface-container" />
+              <span className="block h-49 w-70 animate-pulse bg-surface-container pixel-notch" />
             </li>
           ))}
         </ul>

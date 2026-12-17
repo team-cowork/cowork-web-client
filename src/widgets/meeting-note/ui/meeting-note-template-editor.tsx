@@ -6,6 +6,17 @@ import { notFound, useRouter } from 'next/navigation';
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import {
+  Button,
+  Dialog,
+  IconButton,
+  PlusIcon,
+  Switch,
+  TextField,
+  TrashIcon,
+  useToast,
+} from '@team-cowork/design-system';
+
 import { meetingNoteQueries } from '@/entities/meeting-note/api/meeting-note-queries';
 import {
   type MeetingNoteTemplate,
@@ -22,14 +33,6 @@ import { getHttpErrorMessage } from '@/shared/api/http-error';
 import { cn } from '@/shared/lib/cn';
 import { createUuid } from '@/shared/lib/create-uuid';
 import { meetingNoteTemplatesPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
-import { IconButton } from '@/shared/ui/icon-button';
-import { PlusIcon } from '@/shared/ui/icons/plus-icon';
-import { TrashIcon } from '@/shared/ui/icons/trash-icon';
-import { Switch } from '@/shared/ui/switch';
-import { TextField } from '@/shared/ui/text-field';
-import { useToast } from '@/shared/ui/toast-provider';
 
 interface SectionRow extends TemplateSectionDraft {
   /** 화면에서 줄을 구분하는 키. 새 섹션은 아직 id가 없다. */
@@ -240,8 +243,10 @@ function TemplateForm({
                   <li key={row.key} className="flex flex-col gap-1">
                     <div
                       className={cn(
-                        'flex h-10 items-center gap-2 rounded-[10px] border bg-surface pr-1.5 pl-3.5 focus-within:border-primary',
-                        error ? 'border-error' : 'border-outline-variant',
+                        'pixel-frame flex h-10 items-center gap-2 pr-1.5 pl-3.5 pixel-face-surface',
+                        error
+                          ? 'pixel-line-error'
+                          : 'pixel-line-outline-variant focus-within:pixel-line-primary',
                       )}
                     >
                       <input
@@ -303,14 +308,14 @@ function TemplateForm({
             <button
               type="button"
               onClick={addRow}
-              className="mx-auto mt-1 flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 typography-subtext-medium text-on-surface-variant hover:text-on-surface"
+              className="mx-auto mt-1 flex cursor-pointer items-center gap-1 px-2 py-1 typography-subtext-medium text-on-surface-variant pixel-notch hover:text-on-surface"
             >
               <PlusIcon size={14} />
               섹션 추가
             </button>
           </div>
 
-          <div className="flex items-center justify-between gap-4 rounded-[14px] border border-outline-variant bg-surface px-4 py-3">
+          <div className="pixel-frame flex items-center justify-between gap-4 px-4 py-3 pixel-face-surface">
             <div className="flex flex-col gap-0.5">
               <p className="typography-label-small text-on-surface">
                 기본 템플릿으로 사용

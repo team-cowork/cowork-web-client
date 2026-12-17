@@ -129,7 +129,7 @@ function Highlighted({ text, keyword }: { text: string; keyword: string }) {
   return (
     <>
       {text.slice(0, index)}
-      <mark className="rounded-xs bg-(--accent)/18 px-px text-inherit">
+      <mark className="bg-(--accent)/18 px-px text-inherit pixel-notch-xs">
         {keyword}
       </mark>
       {text.slice(index + keyword.length)}
@@ -175,7 +175,7 @@ export function SearchMockup() {
   return (
     <MockupFrame>
       <div className="border-b border-gray-100 p-3">
-        <div className="flex items-center gap-2 rounded-lg bg-gray-100 px-3 py-2">
+        <div className="flex items-center gap-2 bg-gray-100 px-3 py-2 pixel-notch">
           <svg
             className="stroke-(--accent)"
             fill="none"
@@ -232,9 +232,9 @@ export function SearchMockup() {
             initial={{ opacity: 0, filter: 'blur(4px)', y: 4 }}
             animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut', delay: index * 0.1 }}
-            className="flex items-center gap-2.5 rounded-lg p-2 hover:bg-gray-50"
+            className="flex items-center gap-2.5 p-2 pixel-notch hover:bg-gray-50"
           >
-            <span className="shrink-0 rounded bg-(--accent)/10 px-1.5 py-0.5 text-[8px] font-bold text-(--accent)">
+            <span className="shrink-0 bg-(--accent)/10 px-1.5 py-0.5 text-[8px] font-bold text-(--accent) pixel-notch-xs">
               {result.kind === 'file' ? '파일' : '메시지'}
             </span>
             <div className="min-w-0">

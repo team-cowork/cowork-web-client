@@ -5,13 +5,15 @@
 import { useMutation } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
 
+import { useToast } from '@team-cowork/design-system';
+
 import { patchGithubIssueLabels } from '@/entities/github/api/patch-github-issue-labels';
 import { type GithubIssueSummary } from '@/entities/github/model/github';
 import {
   labelsForStatus,
   type IssueStatus,
 } from '@/entities/issue/model/issue';
-import { useToast } from '@/shared/ui/toast-provider';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 export function useMoveIssue(projectId: number, repoId: number) {
   const { toast } = useToast();
@@ -32,7 +34,10 @@ export function useMoveIssue(projectId: number, repoId: number) {
       ),
     onSuccess: () => {
       // 서버가 202로 접수만 확인한다. GitHub에 반영됐는지는 GitHub에서 확인한다.
-      toast('라벨 변경을 요청했어요. 결과는 GitHub에서 확인해 주세요');
+      toast(
+        '라벨 변경을 요청했어요. 결과는 GitHub에서 확인해 주세요',
+        SUCCESS_TOAST,
+      );
     },
     onError: (error) => {
       const status = isAxiosError(error) ? error.response?.status : undefined;

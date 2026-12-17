@@ -2,8 +2,9 @@
 
 import { type ReactNode } from 'react';
 
+import { CloseIcon } from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
-import { CloseIcon } from '@/shared/ui/icons/close-icon';
 
 export interface SidePanelProps {
   title: string;

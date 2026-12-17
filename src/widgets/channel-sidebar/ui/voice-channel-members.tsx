@@ -2,13 +2,15 @@
 
 import { useQueries, useQuery } from '@tanstack/react-query';
 
+import { MicOffIcon } from '@team-cowork/design-system';
+
 import { liveQueries } from '@/entities/live/api/live-queries';
 import { userQueries } from '@/entities/user/api/user-queries';
 import { userDisplayName } from '@/entities/user/lib/user-display';
 import { useVoiceChannelParticipants } from '@/features/voice-session/model/use-voice-channel-participants';
 import { cn } from '@/shared/lib/cn';
 import { Avatar } from '@/shared/ui/avatar';
-import { MicOffIcon } from '@/shared/ui/icons/mic-off-icon';
+import { HeadphonesOffIcon } from '@/shared/ui/icons/headphones-off-icon';
 
 export interface VoiceChannelMembersProps {
   channelId: number;
@@ -61,21 +63,20 @@ export function VoiceChannelMembers({
           <li
             key={member.key}
             title={name}
-            className="flex h-8 items-center gap-2 rounded-lg pr-2 pl-1 text-on-surface-variant transition-colors hover:bg-surface-container/60 hover:text-on-surface"
+            className="flex h-8 items-center gap-2 pr-2 pl-1 text-on-surface-variant transition-colors pixel-notch hover:bg-surface-container/60 hover:text-on-surface"
           >
             <span
               className={cn(
-                'inline-flex shrink-0 rounded-full border-2',
+                'inline-flex shrink-0 p-0.5 outline-2 -outline-offset-2 pixel-notch',
                 member.speaking
-                  ? 'border-cowork-green-500'
-                  : 'border-transparent',
+                  ? 'outline-cowork-green-500'
+                  : 'outline-transparent',
               )}
             >
               <Avatar
                 src={user?.profile_image_url ?? undefined}
                 name={user?.name ?? name}
                 size={22}
-                shape="circle"
               />
             </span>
             <span
@@ -87,7 +88,7 @@ export function VoiceChannelMembers({
               {name}
             </span>
             {member.userId !== null && member.userId === liveHostUserId && (
-              <span className="shrink-0 rounded bg-error px-1 text-[0.625rem] leading-4 font-bold text-on-error">
+              <span className="shrink-0 bg-error px-1 text-[0.625rem] leading-4 font-bold text-on-error pixel-notch-xs">
                 LIVE
               </span>
             )}
@@ -95,6 +96,13 @@ export function VoiceChannelMembers({
               <MicOffIcon
                 size={14}
                 aria-label="마이크 꺼짐"
+                className="shrink-0"
+              />
+            )}
+            {member.deafened && (
+              <HeadphonesOffIcon
+                size={14}
+                aria-label="스피커 꺼짐"
                 className="shrink-0"
               />
             )}

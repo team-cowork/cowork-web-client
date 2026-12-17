@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
+import { Button, Dialog } from '@team-cowork/design-system';
+
 import { useLogout } from '@/features/logout/model/use-logout';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
 import { SettingsNavItem } from '@/shared/ui/settings-nav-item';
 
 export function LogoutButton() {

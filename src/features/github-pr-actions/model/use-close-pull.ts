@@ -2,11 +2,13 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useToast } from '@team-cowork/design-system';
+
 import { getHttpErrorMessage, getHttpStatus } from '@/shared/api/http-error';
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { postGithubPullClose } from '@/entities/github/api/post-github-pull-close';
 import { waitForPullState } from '@/features/github-pr-actions/model/wait-for-pull-state';
-import { useToast } from '@/shared/ui/toast-provider';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 export function useClosePull(
   projectId: number,
@@ -33,6 +35,7 @@ export function useClosePull(
         closed
           ? 'PR을 닫았어요'
           : '닫은 것을 아직 확인하지 못했어요. GitHub에서 PR 상태를 확인해 주세요',
+        closed ? SUCCESS_TOAST : undefined,
       );
       void queryClient.invalidateQueries({
         queryKey: githubQueries.pulls(projectId, repoId),

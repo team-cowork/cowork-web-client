@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 
+import { Button, Dialog } from '@team-cowork/design-system';
+
 import { useTransferTeamOwnership } from '@/features/team-members/model/use-transfer-team-ownership';
 import { getHttpErrorMessage } from '@/shared/api/http-error';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
 
 export interface TransferTeamOwnershipButtonProps {
   teamId: number;
@@ -32,7 +32,7 @@ export function TransferTeamOwnershipButton({
       <button
         type="button"
         onClick={() => setConfirmOpen(true)}
-        className="flex h-8 shrink-0 cursor-pointer items-center rounded-lg px-2.5 typography-subtext-medium text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
+        className="flex h-8 shrink-0 cursor-pointer items-center px-2.5 typography-subtext-medium text-on-surface-variant transition-colors pixel-notch hover:bg-surface-container-high hover:text-on-surface"
       >
         소유권 이양
       </button>

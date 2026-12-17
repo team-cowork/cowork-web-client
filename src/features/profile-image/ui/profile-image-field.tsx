@@ -2,6 +2,8 @@
 
 import { useRef, useState } from 'react';
 
+import { Button } from '@team-cowork/design-system';
+
 import {
   type ImageCrop,
   KEEP_PROFILE_IMAGE,
@@ -10,7 +12,6 @@ import {
 import { ProfileImageCropper } from '@/features/profile-image/ui/profile-image-cropper';
 import { type User } from '@/entities/user/model/user';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
-import { Button } from '@/shared/ui/button';
 import { LocalImage } from '@/shared/ui/local-image';
 
 const ACCEPTED_TYPES = ['image/jpeg', 'image/png'];
@@ -74,7 +75,7 @@ export function ProfileImageField({
         {draft.type === 'upload' ? (
           <span
             style={{ width: AVATAR_SIZE, height: AVATAR_SIZE }}
-            className="inline-flex shrink-0 overflow-hidden rounded-full bg-surface-container"
+            className="inline-flex shrink-0 overflow-hidden bg-surface-container pixel-notch"
           >
             <LocalImage
               file={draft.file}

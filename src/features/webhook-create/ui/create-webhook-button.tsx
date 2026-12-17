@@ -2,12 +2,15 @@
 
 import { type SyntheticEvent, useState } from 'react';
 
+import {
+  Button,
+  Modal,
+  SettingRow,
+  Switch,
+  TextField,
+} from '@team-cowork/design-system';
+
 import { useCreateWebhook } from '@/features/webhook-create/model/use-create-webhook';
-import { Button } from '@/shared/ui/button';
-import { Modal } from '@/shared/ui/modal';
-import { SettingRow } from '@/shared/ui/setting-row';
-import { Switch } from '@/shared/ui/switch';
-import { TextField } from '@/shared/ui/text-field';
 
 export function CreateWebhookButton({
   channelId,

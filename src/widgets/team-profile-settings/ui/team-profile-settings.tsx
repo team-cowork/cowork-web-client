@@ -2,12 +2,12 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import { ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { TeamIconField } from '@/features/team-icon/ui/team-icon-field';
 import { DeleteTeamSection } from '@/features/team-settings/ui/delete-team-section';
 import { TeamProfileForm } from '@/features/team-settings/ui/team-profile-form';
 import { teamQueries } from '@/entities/team/api/team-queries';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 import { SettingsCard } from '@/shared/ui/settings-card';
 

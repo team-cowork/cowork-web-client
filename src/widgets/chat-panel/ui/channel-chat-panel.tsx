@@ -5,6 +5,14 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Button,
+  CloseIcon,
+  ErrorState,
+  IconButton,
+  LoadingPane,
+} from '@team-cowork/design-system';
+
 import { isHttpStatus } from '@/shared/api/http-error';
 import { messageQueries } from '@/entities/message/api/message-queries';
 import {
@@ -23,11 +31,6 @@ import { useTyping } from '@/features/typing-indicator/model/use-typing';
 import { TypingIndicator } from '@/features/typing-indicator/ui/typing-indicator';
 import { ChatPanel } from '@/widgets/chat-panel/ui/chat-panel';
 import { cn } from '@/shared/lib/cn';
-import { Button } from '@/shared/ui/button';
-import { IconButton } from '@/shared/ui/icon-button';
-import { CloseIcon } from '@/shared/ui/icons/close-icon';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface ChannelMessageListSlotProps {

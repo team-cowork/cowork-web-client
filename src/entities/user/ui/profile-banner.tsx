@@ -4,11 +4,11 @@ import {
 } from '@/entities/user/model/profile-banner';
 import { cn } from '@/shared/lib/cn';
 
-const DEFAULT_BANNER_CLASS = 'from-cowork-red-500 to-cowork-blue-500';
+const DEFAULT_BANNER_CLASS = 'from-cowork-red-500 to-cowork-bear-500';
 
 const PROFILE_BANNER_CLASS: Record<ProfileBannerColor, string> = {
   RED: 'from-cowork-red-400 to-cowork-red-600',
-  BLUE: 'from-cowork-blue-400 to-cowork-blue-600',
+  BLUE: 'from-cowork-bear-400 to-cowork-bear-600',
   GREEN: 'from-cowork-green-400 to-cowork-green-600',
   AMBER: 'from-cowork-amber-400 to-cowork-amber-600',
   NEUTRAL: 'from-cowork-neutral-500 to-cowork-neutral-700',

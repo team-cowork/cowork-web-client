@@ -31,10 +31,10 @@ export function MessageReactions({
               onToggle?.(emoji);
             }}
             className={cn(
-              'flex h-7 cursor-pointer items-center gap-1 rounded-full border px-2 typography-label-x-small disabled:cursor-default',
+              'pixel-frame flex h-7 cursor-pointer items-center gap-1 px-2 typography-label-x-small disabled:cursor-default',
               myReaction
-                ? 'border-primary bg-primary/10 text-primary'
-                : 'border-outline-variant bg-surface text-on-surface-variant hover:border-outline',
+                ? 'text-primary pixel-face-primary-container pixel-line-primary'
+                : 'text-on-surface-variant pixel-face-surface pixel-line-outline-variant hover:pixel-line-outline',
             )}
           >
             <span aria-hidden>{emoji}</span>

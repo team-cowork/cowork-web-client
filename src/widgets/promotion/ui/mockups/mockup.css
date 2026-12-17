@@ -38,7 +38,6 @@
 .mock-typing-dot {
   width: 4px;
   height: 4px;
-  border-radius: 9999px;
   background-color: currentColor;
   animation: mock-typing-bounce 1s ease-in-out infinite;
 }

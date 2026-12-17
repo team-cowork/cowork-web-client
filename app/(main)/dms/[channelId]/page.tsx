@@ -7,6 +7,8 @@ import { notFound } from 'next/navigation';
 import { useQueries, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { isHttpStatus } from '@/shared/api/http-error';
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { userQueries } from '@/entities/user/api/user-queries';
@@ -16,9 +18,6 @@ import { DmHeader } from '@/widgets/dm-header/ui/dm-header';
 import { MessageList } from '@/widgets/message-list/ui/message-list';
 import { PinnedMessagesPanel } from '@/widgets/message-list/ui/pinned-messages-panel';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 function DmPageError({ error, resetErrorBoundary }: FallbackProps) {

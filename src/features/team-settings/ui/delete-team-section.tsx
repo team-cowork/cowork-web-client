@@ -4,11 +4,11 @@ import { useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
+import { Button, Dialog } from '@team-cowork/design-system';
+
 import { useDeleteTeam } from '@/features/team-settings/model/use-delete-team';
 import { type Team } from '@/entities/team/model/team';
 import { HOME_PATH } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
 import { SettingsCard } from '@/shared/ui/settings-card';
 
 export interface DeleteTeamSectionProps {

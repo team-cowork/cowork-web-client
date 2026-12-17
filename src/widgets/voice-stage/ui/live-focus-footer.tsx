@@ -38,10 +38,10 @@ export function LiveFocusFooter({
           <li key={participant.key} title={name}>
             <span
               className={cn(
-                'relative flex h-20 w-36 items-center justify-center overflow-hidden rounded-xl border-2 bg-surface-container',
+                'relative flex h-20 w-36 items-center justify-center overflow-hidden bg-surface-container outline-2 -outline-offset-2 pixel-notch',
                 participant.speaking
-                  ? 'border-cowork-green-500'
-                  : 'border-transparent',
+                  ? 'outline-cowork-green-500'
+                  : 'outline-transparent',
               )}
             >
               {camera ? (
@@ -49,17 +49,15 @@ export function LiveFocusFooter({
                   track={camera.track}
                   fit="cover"
                   mirrored={camera.isLocal}
-                  className="rounded-none"
                 />
               ) : (
                 <Avatar
                   src={user?.profile_image_url ?? undefined}
                   name={user?.name ?? name}
                   size={40}
-                  shape="circle"
                 />
               )}
-              <span className="absolute bottom-1 left-1.5 max-w-[calc(100%-0.75rem)] truncate rounded bg-black/60 px-1.5 typography-subtext-small text-white">
+              <span className="absolute bottom-1 left-1.5 max-w-[calc(100%-0.75rem)] truncate bg-black/60 px-1.5 typography-subtext-small text-white pixel-notch-xs">
                 {name}
               </span>
             </span>
