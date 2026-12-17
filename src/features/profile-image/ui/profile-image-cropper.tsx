@@ -39,7 +39,8 @@ interface Offset {
 
 /**
  * 프로필 사진의 위치와 크기를 정한다.
- * 원 안에 보이는 부분이 프로필 사진이 되고, 드래그로 옮기고 막대로 확대한다.
+ * 창에 보이는 부분이 그대로 프로필 사진이 되고(아바타와 같은 픽셀 노치 사각형),
+ * 드래그로 옮기고 막대로 확대한다.
  */
 export function ProfileImageCropper({
   file,
@@ -218,11 +219,6 @@ export function ProfileImageCropper({
                 className="pointer-events-none absolute top-0 left-0 max-w-none"
               />
             )}
-            {/* 원 바깥을 어둡게 덮어 프로필 사진이 될 부분만 드러낸다. */}
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 shadow-[0_0_0_9999px_rgba(0,0,0,0.55)] ring-2 ring-white/80"
-            />
           </div>
         )}
 
