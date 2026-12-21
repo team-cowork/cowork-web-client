@@ -69,9 +69,7 @@ export async function readBundle(files: File[]): Promise<ReadBundleResult> {
     result.error = `이미지·폰트는 ${APPLET_LIMITS.maxAssets}개까지 올릴 수 있어요.`;
   } else if (totalBytes > APPLET_LIMITS.maxTotalBytes) {
     result.error = '번들 크기는 합계 1MB까지예요.';
-  } else if (
-    !result.files.some((file) => /(^|\/)index\.html?$/.test(file.path))
-  ) {
+  } else if (!result.files.some((file) => /^index\.html?$/.test(file.path))) {
     result.error = '번들 맨 위에 index.html이 있어야 해요.';
   }
 
