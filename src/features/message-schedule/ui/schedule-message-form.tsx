@@ -21,7 +21,7 @@ export interface ScheduleMessageValues {
 
 export interface ScheduleMessageFormProps {
   initialContent?: string;
-  /** ISO 문자열. 없으면 한 시간 뒤 정각으로 둔다. */
+  /** ISO 문자열. 없으면 한 시간 뒤에 가장 가까운 정각으로 둔다. */
   initialScheduledAt?: string;
   submitLabel: string;
   pending?: boolean;
@@ -31,9 +31,10 @@ export interface ScheduleMessageFormProps {
   onCancel: () => void;
 }
 
+/** 한 시간 뒤에 가장 가까운 정각. 버림이 아니라 반올림이라 지금부터 30분 이상 뒤가 된다. */
 function nextHour() {
   const date = new Date(Date.now() + 60 * 60 * 1000);
-  date.setMinutes(0, 0, 0);
+  date.setMinutes(date.getMinutes() >= 30 ? 60 : 0, 0, 0);
   return date;
 }
 
