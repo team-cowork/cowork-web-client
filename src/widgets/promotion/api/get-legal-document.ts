@@ -143,18 +143,19 @@ export function parseLegalDocument(
   };
 }
 
-/** Gateway에서 문서를 받는다. 받지 못하거나 형식이 맞지 않으면 null을 돌려준다. */
-export async function getLegalDocument(
-  type: LegalDocumentType,
-): Promise<LegalDocument | null> {
+/** Gateway의 /legal/{name} 원문을 받는다. 응답 형식이 accept 중 하나가 아니면 실패로 본다. */
+async function fetchLegalText(
+  name: string,
+  accept: string[],
+): Promise<string | null> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   if (!baseUrl) return null;
 
   try {
     const response = await fetch(
-      new URL(`legal/${type}`, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`),
+      new URL(`legal/${name}`, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`),
       {
-        headers: { Accept: 'application/xml' },
+        headers: { Accept: accept.join(', ') },
         signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         next: { revalidate: REVALIDATE_SECONDS },
       },
@@ -164,19 +165,38 @@ export async function getLegalDocument(
       ?.split(';', 1)[0]
       .trim()
       .toLowerCase();
-    if (
-      !response.ok ||
-      !contentType ||
-      !['application/xml', 'text/xml'].includes(contentType)
-    ) {
+    if (!response.ok || !contentType || !accept.includes(contentType)) {
       throw new Error(`Gateway responded ${response.status} ${contentType}`);
     }
-    return parseLegalDocument(await response.text(), type);
+    return await response.text();
   } catch (error) {
     console.warn(
-      `법적 문서(${type})를 Gateway에서 받지 못했습니다.`,
+      `법적 문서(${name})를 Gateway에서 받지 못했습니다.`,
       error instanceof Error ? error.message : error,
     );
     return null;
   }
+}
+
+/** Gateway에서 문서를 받는다. 받지 못하거나 형식이 맞지 않으면 null을 돌려준다. */
+export async function getLegalDocument(
+  type: LegalDocumentType,
+): Promise<LegalDocument | null> {
+  const xml = await fetchLegalText(type, ['application/xml', 'text/xml']);
+  if (xml === null) return null;
+
+  try {
+    return parseLegalDocument(xml, type);
+  } catch (error) {
+    console.warn(
+      `법적 문서(${type}) 형식이 올바르지 않습니다.`,
+      error instanceof Error ? error.message : error,
+    );
+    return null;
+  }
+}
+
+/** 오픈소스 사용 목록. 다른 법적 문서와 달리 Gateway가 마크다운으로 준다. */
+export function getOpenSourceDocument(): Promise<string | null> {
+  return fetchLegalText('open-source', ['text/markdown', 'text/plain']);
 }
