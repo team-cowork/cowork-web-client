@@ -11,6 +11,7 @@ import { type FallbackProps } from 'react-error-boundary';
 import {
   AlertIcon,
   Button,
+  CalendarIcon,
   ChatIcon,
   EmptyState,
   ErrorState,
@@ -41,7 +42,7 @@ import { ChannelGroup } from '@/widgets/channel-sidebar/ui/channel-group';
 import { TeamMenu } from '@/widgets/channel-sidebar/ui/team-menu';
 import { cn } from '@/shared/lib/cn';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
-import { issuesPath, pullsPath } from '@/shared/model/paths';
+import { issuesPath, pullsPath, teamCalendarPath } from '@/shared/model/paths';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface ChannelSidebarProps {
@@ -127,6 +128,12 @@ export function ChannelSidebar({ teamId, className }: ChannelSidebarProps) {
             href={pullsPath(teamId)}
             active={pathname === pullsPath(teamId)}
             prefix={<GitPullRequestIcon size={18} />}
+          />
+          <ChannelListItem
+            name="일정"
+            href={teamCalendarPath(teamId)}
+            active={pathname === teamCalendarPath(teamId)}
+            prefix={<CalendarIcon size={18} />}
           />
         </div>
 
