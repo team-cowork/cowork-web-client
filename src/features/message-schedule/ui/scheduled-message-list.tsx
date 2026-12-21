@@ -37,21 +37,30 @@ function ChannelName({ channelId }: { channelId: number }) {
 
 function ScheduledMessageRow({
   message,
+  fetchedAt,
   onEdit,
   onDelete,
 }: {
   message: ScheduledMessage;
+  /** 목록을 받은 시각. 보낼 시각이 지났는지 이 시각으로 판단한다. */
+  fetchedAt: number;
   onEdit: () => void;
   onDelete: () => void;
 }) {
   const failed = message.status === 'FAILED';
-  const editable = isEditableScheduledMessage(message);
+  // 서버가 발송을 처리하기 직전이라 아직 PENDING으로 온 예약은 곧 목록에서 빠진다.
+  const due =
+    message.status === 'PENDING' &&
+    new Date(message.scheduledAt).getTime() <= fetchedAt;
+  const editable = isEditableScheduledMessage(message) && !due;
 
   return (
     <li className="flex flex-col gap-2 py-3">
       <div className="flex flex-wrap items-center gap-2 typography-subtext-medium text-on-surface-variant">
-        <Badge color={failed ? 'red' : 'neutral'}>
-          {SCHEDULED_MESSAGE_STATUS_LABEL[message.status]}
+        <Badge color={failed ? 'red' : due ? 'amber' : 'neutral'}>
+          {due
+            ? SCHEDULED_MESSAGE_STATUS_LABEL.DISPATCHING
+            : SCHEDULED_MESSAGE_STATUS_LABEL[message.status]}
         </Badge>
         <span>{formatDateTime(message.scheduledAt)}</span>
         <span aria-hidden>·</span>
@@ -102,7 +111,9 @@ function ScheduledMessageRow({
 
 /** 내가 예약한 메시지. 대기 중인 예약과 최근 30일 안에 실패한 예약을 보여준다. */
 export function ScheduledMessageList() {
-  const { data: messages } = useSuspenseQuery(scheduledMessageQueries.mine());
+  const { data: messages, dataUpdatedAt } = useSuspenseQuery(
+    scheduledMessageQueries.mine(),
+  );
   const [editing, setEditing] = useState<ScheduledMessage | null>(null);
   const [deleting, setDeleting] = useState<ScheduledMessage | null>(null);
   const update = useUpdateScheduledMessage();
@@ -133,6 +144,7 @@ export function ScheduledMessageList() {
           <ScheduledMessageRow
             key={message.id}
             message={message}
+            fetchedAt={dataUpdatedAt}
             onEdit={() => setEditing(message)}
             onDelete={() => setDeleting(message)}
           />
