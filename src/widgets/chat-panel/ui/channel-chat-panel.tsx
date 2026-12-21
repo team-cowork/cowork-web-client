@@ -26,6 +26,7 @@ import { useMarkChannelRead } from '@/features/channel-read/model/use-mark-chann
 import { useAttachmentUploads } from '@/features/message-attachment/model/use-attachment-uploads';
 import { AttachmentDrafts } from '@/features/message-attachment/ui/attachment-drafts';
 import { useSlashCommand } from '@/features/message-command/model/use-slash-command';
+import { ScheduleMessageButton } from '@/features/message-schedule/ui/schedule-message-button';
 import { useSendMessage } from '@/features/message-send/model/use-send-message';
 import { useTyping } from '@/features/typing-indicator/model/use-typing';
 import { TypingIndicator } from '@/features/typing-indicator/ui/typing-indicator';
@@ -186,6 +187,22 @@ function ChannelChatBody({
       }}
       onAttachFiles={attachments.add}
       composerRef={composerRef}
+      renderComposerActions={(draft) => (
+        <ScheduleMessageButton
+          channelId={channelId}
+          draft={draft.value}
+          onScheduled={draft.clear}
+          // 첨부·답장은 예약 API가 받지 않거나 화면 상태라 일반 전송으로만 보낸다.
+          disabled={attachments.confirmedFiles.length > 0 || !!replyTo}
+          disabledReason={
+            attachments.confirmedFiles.length > 0
+              ? '첨부가 있는 메시지는 예약할 수 없어요'
+              : replyTo
+                ? '답장은 예약할 수 없어요'
+                : undefined
+          }
+        />
+      )}
       composerStatus={
         <>
           <TypingIndicator userIds={typing.typingUserIds} />

@@ -29,6 +29,11 @@ export interface ChatPanelProps {
   /** 전송을 막은 이유. 전송 버튼에서 알려준다. */
   sendDisabledReason?: string;
   composerRef?: Ref<HTMLTextAreaElement>;
+  /** 전송 버튼 앞에 둘 버튼. 지금 입력값과 입력값을 비우는 함수를 받는다(예: 예약 전송). */
+  renderComposerActions?: (draft: {
+    value: string;
+    clear: () => void;
+  }) => ReactNode;
   className?: string;
 }
 
@@ -48,6 +53,7 @@ export function ChatPanel({
   sendDisabled = false,
   sendDisabledReason,
   composerRef,
+  renderComposerActions,
   className,
 }: ChatPanelProps) {
   const draft = useMessageDraft({
@@ -80,6 +86,13 @@ export function ChatPanel({
           canSendEmpty={canSendEmpty}
           sendDisabled={sendDisabled}
           sendDisabledReason={sendDisabledReason}
+          actions={renderComposerActions?.({
+            value: draft.value,
+            clear: () => {
+              draft.onChange('');
+              onDraftChange?.('');
+            },
+          })}
           leading={
             <AttachButton
               onClick={onAttachFiles && (() => fileInputRef.current?.click())}
