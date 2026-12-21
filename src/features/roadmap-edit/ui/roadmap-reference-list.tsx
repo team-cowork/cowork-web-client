@@ -16,6 +16,7 @@ import {
   type RoadmapReference,
 } from '@/entities/roadmap/model/roadmap';
 import { getHttpErrorMessage } from '@/shared/api/http-error';
+import { isHttpUrl } from '@/shared/lib/is-http-url';
 
 function ReferenceForm({
   initial,
@@ -32,7 +33,8 @@ function ReferenceForm({
 }) {
   const [title, setTitle] = useState(initial?.title ?? '');
   const [url, setUrl] = useState(initial?.url ?? '');
-  const canSubmit = title.trim() && url.trim();
+  // 서버가 스킴을 검사하지 않아 http·https 주소만 받는다.
+  const canSubmit = title.trim() && isHttpUrl(url.trim());
 
   const handleSubmit = (event: SyntheticEvent) => {
     event.preventDefault();
@@ -127,14 +129,20 @@ export function RoadmapReferenceList({
                 key={reference.id}
                 className="flex items-center gap-2 bg-surface-container-low px-3 py-2 pixel-notch"
               >
-                <a
-                  href={reference.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-w-0 flex-1 truncate typography-label-small text-primary hover:underline"
-                >
-                  {reference.title}
-                </a>
+                {isHttpUrl(reference.url) ? (
+                  <a
+                    href={reference.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-w-0 flex-1 truncate typography-label-small text-primary hover:underline"
+                  >
+                    {reference.title}
+                  </a>
+                ) : (
+                  <span className="min-w-0 flex-1 truncate typography-label-small text-on-surface">
+                    {reference.title}
+                  </span>
+                )}
                 {editable && (
                   <>
                     <IconButton
