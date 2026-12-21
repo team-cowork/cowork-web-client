@@ -12,6 +12,17 @@ export const OPEN_SOURCE_PATH = '/open-source';
 /** 계정 권한이 있는 운영자만 쓰는 채팅 운영 도구 */
 export const ADMIN_PATH = '/admin';
 
+/** 내가 만든 앱(애플릿) 관리 */
+export const APPS_PATH = '/apps';
+
+export function appDetailPath(appletId: string): string {
+  return `${APPS_PATH}/${encodeURIComponent(appletId)}`;
+}
+
+export function teamSettingsAppsPath(teamId: number): string {
+  return `/teams/${teamId}/settings/apps`;
+}
+
 export function teamPath(teamId: number): string {
   return `/teams/${teamId}`;
 }
