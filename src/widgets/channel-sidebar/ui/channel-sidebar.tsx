@@ -16,6 +16,7 @@ import {
   EmptyState,
   ErrorState,
   GitPullRequestIcon,
+  KanbanIcon,
   PlusIcon,
   SearchIcon,
   UserPlusIcon,
@@ -42,7 +43,12 @@ import { ChannelGroup } from '@/widgets/channel-sidebar/ui/channel-group';
 import { TeamMenu } from '@/widgets/channel-sidebar/ui/team-menu';
 import { cn } from '@/shared/lib/cn';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
-import { issuesPath, pullsPath, teamCalendarPath } from '@/shared/model/paths';
+import {
+  issuesPath,
+  pullsPath,
+  teamCalendarPath,
+  teamRoadmapsPath,
+} from '@/shared/model/paths';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface ChannelSidebarProps {
@@ -134,6 +140,12 @@ export function ChannelSidebar({ teamId, className }: ChannelSidebarProps) {
             href={teamCalendarPath(teamId)}
             active={pathname === teamCalendarPath(teamId)}
             prefix={<CalendarIcon size={18} />}
+          />
+          <ChannelListItem
+            name="로드맵"
+            href={teamRoadmapsPath(teamId)}
+            active={pathname.startsWith(teamRoadmapsPath(teamId))}
+            prefix={<KanbanIcon size={18} />}
           />
         </div>
 
