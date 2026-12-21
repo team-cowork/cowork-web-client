@@ -9,6 +9,9 @@ export const TERMS_PATH = '/terms';
 export const LICENSE_PATH = '/license';
 export const OPEN_SOURCE_PATH = '/open-source';
 
+/** 계정 권한이 있는 운영자만 쓰는 채팅 운영 도구 */
+export const ADMIN_PATH = '/admin';
+
 export function teamPath(teamId: number): string {
   return `/teams/${teamId}`;
 }
