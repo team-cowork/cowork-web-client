@@ -1,7 +1,6 @@
 import Link from 'next/link';
 
-import { EmptyState } from '@/shared/ui/empty-state';
-import { SearchIcon } from '@/shared/ui/icons/search-icon';
+import { EmptyState, SearchIcon } from '@team-cowork/design-system';
 
 export default function NotFound() {
   return (
@@ -14,7 +13,7 @@ export default function NotFound() {
         action={
           <Link
             href="/"
-            className="inline-flex h-10 items-center rounded-xl bg-primary px-4 typography-label-small text-on-primary"
+            className="inline-flex h-10 items-center bg-primary px-4 typography-label-small text-on-primary pixel-notch"
           >
             홈으로 돌아가기
           </Link>

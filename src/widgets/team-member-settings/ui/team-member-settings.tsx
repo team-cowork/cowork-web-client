@@ -2,6 +2,8 @@
 
 import { useQueries, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 
+import { Badge, ErrorState } from '@team-cowork/design-system';
+
 import { LeaveTeamButton } from '@/features/team-members/ui/leave-team-button';
 import { RemoveTeamMemberButton } from '@/features/team-members/ui/remove-team-member-button';
 import { TransferTeamOwnershipButton } from '@/features/team-members/ui/transfer-team-ownership-button';
@@ -14,8 +16,6 @@ import { useTeamPermissions } from '@/entities/team/model/use-team-permissions';
 import { userQueries } from '@/entities/user/api/user-queries';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
 import { formatDate } from '@/shared/lib/format-date';
-import { Badge } from '@/shared/ui/badge';
-import { ErrorState } from '@/shared/ui/error-state';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 import { SettingsCard } from '@/shared/ui/settings-card';
 
@@ -23,7 +23,7 @@ const MEMBER_LIST_SKELETON = (
   <ul className="flex flex-col gap-1">
     {Array.from({ length: 4 }, (_, index) => (
       <li key={index}>
-        <span className="block h-14 animate-pulse rounded-xl bg-surface-container" />
+        <span className="block h-14 animate-pulse bg-surface-container pixel-notch" />
       </li>
     ))}
   </ul>
@@ -89,7 +89,7 @@ function TeamMemberList({ teamId }: { teamId: number }) {
 
         return (
           <li key={member.id}>
-            <div className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface-container">
+            <div className="flex items-center gap-3 px-3 py-2.5 transition-colors pixel-notch hover:bg-surface-container">
               <UserAvatar user={user} size={36} />
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate typography-label-small text-on-surface">
@@ -104,11 +104,11 @@ function TeamMemberList({ teamId }: { teamId: number }) {
                   {customRoles.map((customRole) => (
                     <span
                       key={customRole.id}
-                      className="flex items-center gap-1 rounded-full bg-surface-container px-2 py-1"
+                      className="flex items-center gap-1 bg-surface-container px-2 py-1 pixel-notch"
                     >
                       <span
                         aria-hidden
-                        className="size-2 shrink-0 rounded-full"
+                        className="size-2 shrink-0"
                         style={{ backgroundColor: customRole.colorHex }}
                       />
                       <span className="truncate typography-subtext-small text-on-surface-variant">

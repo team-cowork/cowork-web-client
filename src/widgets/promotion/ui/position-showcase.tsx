@@ -71,7 +71,7 @@ export function PositionShowcase() {
                 className="mx-auto grid min-h-full w-full max-w-6xl content-center items-center gap-8 px-6 py-4 lg:grid-cols-2 lg:gap-12"
               >
                 <div>
-                  <span className="mb-5 block size-2 rounded-full bg-(--accent)" />
+                  <span className="mb-5 block size-2 bg-(--accent)" />
                   <h2 className="mb-5 text-5xl leading-tight font-black tracking-tight text-(--accent) lg:text-6xl">
                     {position.name}
                   </h2>
@@ -82,7 +82,7 @@ export function PositionShowcase() {
                     {position.technologies.map((technology) => (
                       <span
                         key={technology}
-                        className="rounded-full bg-(--accent)/8 px-2.5 py-1 text-xs leading-4 font-semibold text-(--accent)"
+                        className="bg-(--accent)/8 px-2.5 py-1 text-xs leading-4 font-semibold text-(--accent) pixel-notch"
                       >
                         {technology}
                       </span>
@@ -96,13 +96,12 @@ export function PositionShowcase() {
                         href={`https://github.com/${member.github}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2.5 rounded-xl border border-(--accent)/19 bg-(--accent)/7 px-4 py-2.5"
+                        className="flex items-center gap-2.5 border border-(--accent)/19 bg-(--accent)/7 px-4 py-2.5 pixel-notch"
                       >
                         <Avatar
                           src={`https://avatars.githubusercontent.com/${member.github}?s=64`}
                           name={member.name}
                           size={32}
-                          shape="circle"
                         />
                         <div className="min-w-0">
                           <p className="text-sm leading-tight font-semibold">
@@ -133,10 +132,10 @@ export function PositionShowcase() {
                   aria-label={`포지션 ${index + 1} / ${count}`}
                   aria-current={index === activeIndex ? 'step' : undefined}
                   onClick={() => scrollToScene(index)}
-                  className="grid h-8 min-w-6 cursor-pointer place-items-center rounded-md px-1"
+                  className="grid h-8 min-w-6 cursor-pointer place-items-center px-1 pixel-notch"
                 >
                   <span
-                    className="h-2 rounded-full bg-outline-variant transition-[width,background-color] duration-200"
+                    className="h-2 bg-outline-variant transition-[width,background-color] duration-200 pixel-notch"
                     style={
                       index === activeIndex
                         ? { width: 32, backgroundColor: position.color }

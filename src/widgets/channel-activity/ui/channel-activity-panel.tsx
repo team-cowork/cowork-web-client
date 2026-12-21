@@ -3,13 +3,12 @@
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { messageQueries } from '@/entities/message/api/message-queries';
 import { formatMessageTime } from '@/entities/message/lib/format-message-time';
 import { type Message } from '@/entities/message/model/message';
 import { useMessageAuthor } from '@/entities/message/model/use-message-author';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 import { SidePanel } from '@/shared/ui/side-panel';
 

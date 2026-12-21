@@ -1,42 +1,21 @@
-import { type ReactNode } from 'react';
+import { Icon, type IconProps } from '@team-cowork/design-system';
 
 import { type FileKind } from '@/shared/lib/file-kind';
-import { Icon, type IconProps } from '@/shared/ui/icons/icon';
 
-// 문서 모양 안에 그릴 종류별 표시
-const GLYPHS: Record<FileKind, ReactNode> = {
-  image: (
-    <>
-      <circle cx="10" cy="11" r="1.5" />
-      <path d="m19 16-2.6-2.6a1.5 1.5 0 0 0-2.1 0L8 19.5" />
-    </>
-  ),
-  video: <path d="m10 11 4.5 2.5L10 16z" />,
-  audio: (
-    <>
-      <circle cx="10" cy="16.5" r="1.5" />
-      <path d="M11.5 16.5V10l3 1.5" />
-    </>
-  ),
-  archive: (
-    <>
-      <path d="M11 6h1M12 8h1M11 10h1M12 12h1" />
-      <rect x="10.5" y="14" width="3" height="3.5" rx="0.5" />
-    </>
-  ),
-  code: (
-    <>
-      <path d="m10 12-2 2 2 2" />
-      <path d="m14 12 2 2-2 2" />
-    </>
-  ),
-  spreadsheet: (
-    <>
-      <rect x="8" y="11" width="8" height="7" rx="0.5" />
-      <path d="M8 14.5h8M12 11v7" />
-    </>
-  ),
-  document: <path d="M9 9h2M9 13h6M9 17h6" />,
+// 디자인 시스템 FileIcon과 같은 16 그리드 문서 외곽선(접힌 모서리 포함)
+const OUTLINE =
+  'M3 1h6v1h-6zM3 2h1v12h-1zM8 2h2v1h-2zM8 3h1v2h-1zM10 3h1v1h-1zM11 4h1v1h-1zM8 5h5v1h-5zM12 6h1v8h-1zM3 14h10v1h-10z';
+
+// 문서 안쪽(x 5–10, y 6–12)에 그릴 종류별 표시
+const GLYPHS: Record<FileKind, string | null> = {
+  image: 'M5 7h2v2h-2zM8 10h1v1h-1zM6 11h4v1h-4zM5 12h6v1h-6z',
+  video: 'M7 8h1v5h-1zM8 9h1v3h-1zM9 10h1v1h-1z',
+  audio: 'M9 7h1v5h-1zM10 8h1v1h-1zM7 11h2v2h-2z',
+  archive: 'M7 6h1v1h-1zM8 7h1v1h-1zM7 8h1v1h-1zM8 9h1v1h-1zM7 10h2v3h-2z',
+  code: 'M6 9h1v1h-1zM5 10h1v1h-1zM6 11h1v1h-1zM9 9h1v1h-1zM10 10h1v1h-1zM9 11h1v1h-1z',
+  spreadsheet:
+    'M5 8h6v1h-6zM5 10h6v1h-6zM5 12h6v1h-6zM5 9h1v1h-1zM5 11h1v1h-1zM7 9h1v1h-1zM7 11h1v1h-1zM10 9h1v1h-1zM10 11h1v1h-1z',
+  document: 'M5 8h6v1h-6zM5 11h6v1h-6z',
   other: null,
 };
 
@@ -44,13 +23,12 @@ export interface FileTypeIconProps extends IconProps {
   kind: FileKind;
 }
 
-/** 파일 종류에 맞는 표시를 얹은 파일 아이콘 */
+/** 파일 종류에 맞는 표시를 얹은 16 그리드 픽셀 파일 아이콘 */
 export function FileTypeIcon({ kind, ...props }: FileTypeIconProps) {
+  const glyph = GLYPHS[kind];
   return (
     <Icon {...props}>
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-      <path d="M14 3v5h5" />
-      {GLYPHS[kind]}
+      <path d={glyph ? `${OUTLINE}${glyph}` : OUTLINE} />
     </Icon>
   );
 }

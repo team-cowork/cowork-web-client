@@ -1,8 +1,9 @@
 'use client';
 
+import { ChevronLeftIcon } from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
 import { useMobileNavStore } from '@/shared/model/mobile-nav-store';
-import { ChevronLeftIcon } from '@/shared/ui/icons/chevron-left-icon';
 
 export function MobileNavButton({ className }: { className?: string }) {
   const setOpen = useMobileNavStore((state) => state.setOpen);

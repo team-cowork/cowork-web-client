@@ -7,6 +7,13 @@ import { notFound, useRouter } from 'next/navigation';
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import {
+  Button,
+  Dialog,
+  PaperclipIcon,
+  useToast,
+} from '@team-cowork/design-system';
+
 import { AttachmentCard } from '@/entities/attachment/ui/attachment-card';
 import { meetingNoteQueries } from '@/entities/meeting-note/api/meeting-note-queries';
 import {
@@ -38,10 +45,7 @@ import {
   meetingNoteViewPath,
 } from '@/shared/model/paths';
 import { Avatar } from '@/shared/ui/avatar';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
-import { PaperclipIcon } from '@/shared/ui/icons/paperclip-icon';
-import { useToast } from '@/shared/ui/toast-provider';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 // Tiptap·ProseMirror는 크고 서버에서 그리지 않으므로, 편집 화면 첫 번들에서 떼어 낸다.
 const MarkdownEditor = dynamic(
@@ -173,6 +177,7 @@ function MeetingNoteDocument({
           ? '임시저장했어요. 첨부 파일 변경은 게시해야 반영돼요'
           : '임시저장했어요'
         : '이 브라우저에서는 임시저장을 쓸 수 없어요',
+      saved ? SUCCESS_TOAST : undefined,
     );
     return saved;
   };
@@ -269,7 +274,7 @@ function MeetingNoteDocument({
           {form.restoredDraft && (
             <div
               role="status"
-              className="mb-6 flex items-center gap-3 rounded-xl bg-surface-container px-4 py-3 typography-subtext-medium text-on-surface-variant"
+              className="mb-6 flex items-center gap-3 bg-surface-container px-4 py-3 typography-subtext-medium text-on-surface-variant pixel-notch"
             >
               <span className="mr-auto">임시저장한 내용을 불러왔어요</span>
               <Button
@@ -302,7 +307,6 @@ function MeetingNoteDocument({
               src={me.profile_image_url ?? undefined}
               name={authorName}
               size={22}
-              shape="circle"
             />
             <span className="ml-1 typography-label-small text-on-surface">
               {authorName}

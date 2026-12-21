@@ -5,6 +5,15 @@ import { type ReactNode } from 'react';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Badge,
+  Button,
+  ErrorState,
+  FolderIcon,
+  LoadingPane,
+  MenuItem,
+} from '@team-cowork/design-system';
+
 import { ChannelIcon } from '@/entities/channel/ui/channel-icon';
 import { ChannelListItem } from '@/entities/channel/ui/channel-list-item';
 import { projectQueries } from '@/entities/project/api/project-queries';
@@ -18,14 +27,8 @@ import { useMoveProject } from '@/features/project-reorder/model/use-move-projec
 import { ProjectSettingsMenu } from '@/features/project-settings/ui/project-settings-menu';
 import { formatDate } from '@/shared/lib/format-date';
 import { channelPath } from '@/shared/model/paths';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
 import { MobileNavButton } from '@/shared/ui/mobile-nav-button';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
-import { FolderIcon } from '@/shared/ui/icons/folder-icon';
-import { MenuItem } from '@/shared/ui/menu-item';
 import { GithubPrBoard } from '@/widgets/project-detail/ui/github-pr-board';
 import { ProjectGithubRepos } from '@/widgets/project-detail/ui/project-github-repos';
 
@@ -54,7 +57,7 @@ export function ProjectDetail({ teamId, projectId }: ProjectDetailProps) {
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-8 py-10 max-md:px-4 max-md:py-6">
         <header className="flex items-start gap-4">
           <MobileNavButton className="self-center" />
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-tertiary-container text-on-tertiary-container">
+          <span className="flex size-12 shrink-0 items-center justify-center bg-secondary-container text-on-secondary-container pixel-notch">
             <FolderIcon size={24} />
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -182,7 +185,7 @@ function MemberRow({ member }: { member: ProjectMember }) {
   const { data: user } = useQuery(userQueries.detail(member.userId));
 
   return (
-    <div className="flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-surface-container">
+    <div className="flex items-center gap-3 px-2 py-1.5 pixel-notch hover:bg-surface-container">
       <UserAvatar user={user} size={32} />
       <span className="min-w-0 flex-1 truncate typography-label-small text-on-surface">
         {user ? (user.nickname ?? user.name) : ''}

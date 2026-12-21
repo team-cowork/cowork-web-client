@@ -2,6 +2,8 @@ import { type ReactNode } from 'react';
 
 import Link from 'next/link';
 
+import { CoworkLogo } from '@team-cowork/design-system';
+
 import { GITHUB_ORGANIZATION_URL } from '@/widgets/promotion/model/promotion-content';
 import {
   HOME_PATH,
@@ -9,7 +11,6 @@ import {
   PRIVACY_PATH,
   TERMS_PATH,
 } from '@/shared/model/paths';
-import { CoworkLogo } from '@/shared/ui/icons/cowork-logo';
 
 const footerLink =
   'typography-subtext-medium text-on-surface-variant transition-colors hover:text-on-surface';

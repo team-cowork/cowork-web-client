@@ -23,14 +23,11 @@ export function LiveStatusBadge({
   return (
     <span
       className={cn(
-        'flex shrink-0 items-center gap-[5px] rounded-md bg-surface-container px-2 py-[3px]',
+        'flex shrink-0 items-center gap-[5px] bg-surface-container px-2 py-[3px] pixel-notch',
         className,
       )}
     >
-      <span
-        aria-hidden
-        className="size-1.5 shrink-0 animate-pulse rounded-full bg-error"
-      />
+      <span aria-hidden className="size-1.5 shrink-0 animate-pulse bg-error" />
       <span className="typography-subtext-small text-on-surface-variant">
         <span className="font-semibold text-error">LIVE</span>
         {elapsed && <span className="tabular-nums"> · {elapsed}</span>} · 시청자{' '}

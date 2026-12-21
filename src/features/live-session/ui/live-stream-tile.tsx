@@ -2,10 +2,10 @@
 
 import { type Track } from 'livekit-client';
 
+import { Button, MonitorIcon } from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
 import { useElapsedTime } from '@/shared/lib/use-elapsed-time';
-import { Button } from '@/shared/ui/button';
-import { MonitorIcon } from '@/shared/ui/icons/monitor-icon';
 import { TrackVideo } from '@/shared/ui/track-video';
 
 export interface LiveStreamTileProps {
@@ -36,21 +36,21 @@ export function LiveStreamTile({
   return (
     <div
       className={cn(
-        'relative flex h-49 w-70 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl bg-cowork-neutral-900 p-4',
+        'relative flex h-49 w-70 flex-col items-center justify-center gap-3 overflow-hidden bg-cowork-neutral-900 p-4 pixel-notch',
         className,
       )}
     >
       {previewTrack ? (
         <TrackVideo
           track={previewTrack}
-          className="absolute inset-0 rounded-none opacity-60"
+          className="absolute inset-0 opacity-60"
         />
       ) : (
         <MonitorIcon size={36} className="text-cowork-neutral-300" />
       )}
 
       <span className="absolute top-3 left-3 flex items-center gap-1.5">
-        <span className="rounded-md bg-error px-1.5 py-0.5 text-[0.6875rem] font-bold text-on-error">
+        <span className="bg-error px-1.5 py-0.5 text-[0.6875rem] font-bold text-on-error pixel-notch">
           LIVE
         </span>
         {elapsed && (

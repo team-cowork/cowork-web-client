@@ -6,23 +6,26 @@ import { useRouter } from 'next/navigation';
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
+import {
+  Button,
+  ChatIcon,
+  EmptyState,
+  ErrorState,
+  LockIcon,
+  Modal,
+  TextField,
+} from '@team-cowork/design-system';
+
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { ChannelIcon } from '@/entities/channel/ui/channel-icon';
 import { useDebouncedValue } from '@/shared/lib/use-debounced-value';
 import { channelPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { ChatIcon } from '@/shared/ui/icons/chat-icon';
-import { LockIcon } from '@/shared/ui/icons/lock-icon';
-import { Modal } from '@/shared/ui/modal';
-import { TextField } from '@/shared/ui/text-field';
 
 const CHANNEL_LIST_SKELETON = (
   <ul className="flex flex-col gap-1">
     {Array.from({ length: 6 }, (_, index) => (
       <li key={index}>
-        <span className="block h-13 animate-pulse rounded-xl bg-surface-container" />
+        <span className="block h-13 animate-pulse bg-surface-container pixel-notch" />
       </li>
     ))}
   </ul>
@@ -122,7 +125,7 @@ function ChannelSearchForm({
                 <button
                   type="button"
                   onClick={() => handleSelect(channel.id)}
-                  className="flex h-13 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left transition-colors hover:bg-surface-container"
+                  className="flex h-13 w-full cursor-pointer items-center gap-3 px-3 text-left transition-colors pixel-notch hover:bg-surface-container"
                 >
                   <ChannelIcon
                     viewType={channel.viewType}

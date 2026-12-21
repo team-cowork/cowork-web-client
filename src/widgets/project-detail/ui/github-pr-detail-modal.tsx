@@ -5,16 +5,19 @@ import { useCallback } from 'react';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Badge,
+  Button,
+  ErrorState,
+  LoadingPane,
+  Modal,
+} from '@team-cowork/design-system';
+
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { pullErrorDescription } from '@/entities/github/lib/pull-error-description';
 import { GithubPrActions } from '@/features/github-pr-actions/ui/github-pr-actions';
 import { isGithubUrl } from '@/shared/lib/is-github-url';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { Markdown } from '@/shared/ui/markdown';
-import { Modal } from '@/shared/ui/modal';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 interface GithubPrDetailModalProps {
@@ -184,7 +187,7 @@ function PullDetail({ projectId, repoId, prNumber }: PullTarget) {
           GitHub에서 확인하기 ↗
         </a>
       )}
-      <section className="min-w-0 rounded-lg border border-outline-variant p-4">
+      <section className="pixel-frame min-w-0 p-4 pixel-face-surface">
         {pull.body ? (
           <Markdown
             variant="document"
@@ -215,7 +218,7 @@ function PullFiles({ projectId, repoId, prNumber }: PullTarget) {
     );
 
   return (
-    <ul className="flex flex-col divide-y divide-outline-variant rounded-lg border border-outline-variant">
+    <ul className="pixel-frame flex flex-col divide-y divide-outline-variant p-px pixel-face-surface">
       {files.map((file) => (
         <li key={file.filename} className="flex flex-col gap-2 p-3">
           <span className="typography-subtext-large break-all text-on-surface">

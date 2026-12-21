@@ -4,6 +4,15 @@ import { useState } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
 
+import {
+  Button,
+  Dialog,
+  EditIcon,
+  IconButton,
+  TrashIcon,
+  useToast,
+} from '@team-cowork/design-system';
+
 import { AttachmentCard } from '@/entities/attachment/ui/attachment-card';
 import {
   type MeetingNote,
@@ -23,13 +32,7 @@ import { NoteAiSummary } from '@/features/note-ai-summary/ui/note-ai-summary';
 import { getHttpErrorMessage } from '@/shared/api/http-error';
 import { formatDotDate } from '@/shared/lib/format-date';
 import { Avatar } from '@/shared/ui/avatar';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
-import { IconButton } from '@/shared/ui/icon-button';
-import { EditIcon } from '@/shared/ui/icons/edit-icon';
-import { TrashIcon } from '@/shared/ui/icons/trash-icon';
 import { Markdown } from '@/shared/ui/markdown';
-import { useToast } from '@/shared/ui/toast-provider';
 
 export interface MeetingNoteViewerProps {
   channelId: number;
@@ -113,7 +116,6 @@ export function MeetingNoteViewer({
               src={author?.profile_image_url ?? undefined}
               name={authorName}
               size={22}
-              shape="circle"
             />
             <span className="ml-1 typography-label-small text-on-surface">
               {authorName}
@@ -174,7 +176,7 @@ export function MeetingNoteViewer({
                     <AttachmentCard
                       name={attachment.name}
                       meta="눌러서 열기"
-                      className="hover:border-outline"
+                      className="hover:pixel-line-outline"
                     />
                   </button>
                 </li>
@@ -236,7 +238,7 @@ function SectionBlock({
           {splitAttendees(value).map((name, index) => (
             <li
               key={`${name}-${index}`}
-              className="rounded-full bg-surface-variant px-3 py-1 typography-label-small text-on-surface"
+              className="bg-surface-variant px-3 py-1 typography-label-small text-on-surface pixel-notch"
             >
               {name}
             </li>

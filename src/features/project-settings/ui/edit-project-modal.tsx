@@ -2,11 +2,10 @@
 
 import { type SyntheticEvent, useState } from 'react';
 
+import { Button, Modal, TextField } from '@team-cowork/design-system';
+
 import { type Project } from '@/entities/project/model/project';
 import { useUpdateProject } from '@/features/project-settings/model/use-update-project';
-import { Button } from '@/shared/ui/button';
-import { Modal } from '@/shared/ui/modal';
-import { TextField } from '@/shared/ui/text-field';
 
 export interface EditProjectModalProps {
   open: boolean;

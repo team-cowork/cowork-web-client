@@ -123,7 +123,7 @@ function AttachmentItem({
         attachmentIndex={attachmentIndex}
         source={source}
         covered={covered}
-        className={cn(onOpen && 'hover:border-outline')}
+        className={cn(onOpen && 'hover:pixel-line-outline')}
       />
     </button>
   );
@@ -259,7 +259,7 @@ function ImageFrame({
   return (
     <span
       className={cn(
-        'relative block w-fit overflow-hidden rounded-xl border border-outline-variant bg-surface-container',
+        'pixel-frame block w-fit overflow-hidden p-px pixel-face-surface-container',
         className,
       )}
     >
@@ -274,7 +274,7 @@ function ImageFrame({
       </span>
       {covered && (
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="rounded-full bg-black/70 px-3 py-1 typography-label-small text-white">
+          <span className="bg-black/70 px-3 py-1 typography-label-small text-white pixel-notch">
             스포일러
           </span>
         </span>

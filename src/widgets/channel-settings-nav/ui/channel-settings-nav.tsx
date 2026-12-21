@@ -56,7 +56,7 @@ export function ChannelSettingsNav({
                 href={section.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex h-9 items-center rounded-lg px-2.5 typography-label-small whitespace-nowrap transition-colors',
+                  'flex h-9 items-center px-2.5 typography-label-small whitespace-nowrap transition-colors pixel-notch',
                   active
                     ? 'bg-surface-container text-on-surface'
                     : 'text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface',

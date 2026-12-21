@@ -12,6 +12,7 @@ export interface VoiceChannelParticipant {
   userId: number | null;
   speaking: boolean;
   muted: boolean;
+  deafened: boolean;
 }
 
 interface UseVoiceChannelParticipantsOptions {
@@ -46,12 +47,14 @@ export function useVoiceChannelParticipants(
             userId: participant.userId,
             speaking: participant.speaking,
             muted: participant.muted,
+            deafened: participant.deafened,
           }))
         : previewParticipants?.map((participant) => ({
             key: String(participant.user_id),
             userId: participant.user_id,
             speaking: false,
             muted: false,
+            deafened: false,
           })),
     [isConnected, sessionParticipants, previewParticipants],
   );

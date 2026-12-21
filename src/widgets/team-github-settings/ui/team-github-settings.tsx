@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 
+import { Button, Dialog } from '@team-cowork/design-system';
+
 import { useGithubAppInstall } from '@/features/github-app-install/model/use-github-app-install';
 import { useTeamPermissions } from '@/entities/team/model/use-team-permissions';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
 import { SettingsCard } from '@/shared/ui/settings-card';
 
 export function TeamGithubSettings({ teamId }: { teamId: number }) {

@@ -2,12 +2,13 @@
 
 import { type ChangeEvent, useRef, useState } from 'react';
 
+import { Button } from '@team-cowork/design-system';
+
 import { useDeleteTeamIcon } from '@/features/team-icon/model/use-delete-team-icon';
 import { useUpdateTeamIcon } from '@/features/team-icon/model/use-update-team-icon';
 import { type Team } from '@/entities/team/model/team';
 import { useTeamPermissions } from '@/entities/team/model/use-team-permissions';
 import { Avatar } from '@/shared/ui/avatar';
-import { Button } from '@/shared/ui/button';
 
 const ACCEPTED_TYPES = ['image/jpeg', 'image/png'];
 const MAX_SIZE = 5 * 1024 * 1024;

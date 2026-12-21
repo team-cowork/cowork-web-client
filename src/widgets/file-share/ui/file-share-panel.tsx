@@ -5,6 +5,15 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useSuspenseInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  FileIcon,
+  LoadingPane,
+  TrashIcon,
+} from '@team-cowork/design-system';
+
 import { AttachmentCard } from '@/entities/attachment/ui/attachment-card';
 import { messageQueries } from '@/entities/message/api/message-queries';
 import { type ChannelFile } from '@/entities/message/model/message';
@@ -24,12 +33,6 @@ import { cn } from '@/shared/lib/cn';
 import { getPreviewImageType } from '@/shared/lib/file-kind';
 import { formatDate } from '@/shared/lib/format-date';
 import { formatFileSize } from '@/shared/lib/format-file-size';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { FileIcon } from '@/shared/ui/icons/file-icon';
-import { TrashIcon } from '@/shared/ui/icons/trash-icon';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface FileSharePanelProps {
@@ -195,7 +198,7 @@ function ChannelFilesContent({
               <AttachmentCard
                 name={file.fileName}
                 meta={`${file.spoiler ? '스포일러 · ' : ''}${file.uploaderName} · ${formatDate(file.uploadedAt)} · ${formatFileSize(file.fileSize)}`}
-                className="pr-12 hover:border-outline"
+                className="pr-12 hover:pixel-line-outline"
               />
             </button>
             {file.uploaderId === me?.id && (
@@ -204,7 +207,7 @@ function ChannelFilesContent({
                 aria-label={`${file.fileName} 삭제`}
                 disabled={deleteFile.isPending}
                 onClick={() => deleteFile.mutate(file)}
-                className="absolute top-1/2 right-3 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-error disabled:cursor-not-allowed"
+                className="absolute top-1/2 right-3 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center text-on-surface-variant pixel-notch hover:bg-surface-variant hover:text-error disabled:cursor-not-allowed"
               >
                 <TrashIcon size={16} />
               </button>

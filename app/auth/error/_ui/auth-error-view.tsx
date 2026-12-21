@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
-import { Button } from '@/shared/ui/button';
+import { Button } from '@team-cowork/design-system';
 
 export interface AuthErrorViewProps {
   message: string;
@@ -14,7 +14,7 @@ export function AuthErrorView({ message }: AuthErrorViewProps) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="flex w-full max-w-[460px] flex-col items-center gap-6 rounded-3xl bg-surface px-12 pt-12 pb-10 text-center">
+      <div className="flex w-full max-w-[460px] flex-col items-center gap-6 bg-surface px-12 pt-12 pb-10 text-center pixel-notch">
         <div className="flex flex-col items-center gap-2">
           <h1 className="typography-title-large text-on-surface">
             로그인에 실패했어요

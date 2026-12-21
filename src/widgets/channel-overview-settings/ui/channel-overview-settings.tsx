@@ -2,11 +2,11 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import { ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { ChannelOverviewForm } from '@/features/channel-settings/ui/channel-overview-form';
 import { DeleteChannelSection } from '@/features/channel-settings/ui/delete-channel-section';
 import { channelQueries } from '@/entities/channel/api/channel-queries';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 import { SettingsCard } from '@/shared/ui/settings-card';
 

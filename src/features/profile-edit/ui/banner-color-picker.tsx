@@ -1,5 +1,7 @@
 'use client';
 
+import { CheckIcon } from '@team-cowork/design-system';
+
 import {
   PROFILE_BANNER_COLORS,
   PROFILE_BANNER_LABEL,
@@ -7,7 +9,6 @@ import {
 } from '@/entities/user/model/profile-banner';
 import { profileBannerClass } from '@/entities/user/ui/profile-banner';
 import { cn } from '@/shared/lib/cn';
-import { CheckIcon } from '@/shared/ui/icons/check-icon';
 
 const OPTIONS: { value: ProfileBannerColor | null; label: string }[] = [
   { value: null, label: '기본' },
@@ -49,7 +50,7 @@ export function BannerColorPicker({
               onClick={() => onChange(option.value)}
               className={cn(
                 profileBannerClass(option.value),
-                'flex h-9 w-14 cursor-pointer items-center justify-center rounded-lg text-white ring-offset-2 ring-offset-surface transition-shadow focus-visible:outline-none disabled:cursor-not-allowed',
+                'flex h-9 w-14 cursor-pointer items-center justify-center text-white pixel-notch focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed',
                 selected
                   ? 'ring-2 ring-on-surface'
                   : 'hover:ring-2 hover:ring-outline focus-visible:ring-2 focus-visible:ring-primary/50',

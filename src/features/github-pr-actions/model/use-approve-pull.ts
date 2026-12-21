@@ -2,11 +2,13 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useToast } from '@team-cowork/design-system';
+
 import { getHttpErrorMessage, getHttpStatus } from '@/shared/api/http-error';
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { postGithubPullApprove } from '@/entities/github/api/post-github-pull-approve';
 import { waitForPullState } from '@/features/github-pr-actions/model/wait-for-pull-state';
-import { useToast } from '@/shared/ui/toast-provider';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 export function useApprovePull(
   projectId: number,
@@ -44,6 +46,7 @@ export function useApprovePull(
           : result === 'unknown'
             ? '승인 요청을 보냈어요. 이미 리뷰가 있는 PR이라 내 승인은 GitHub에서 확인해 주세요'
             : '승인됐는지 아직 확인하지 못했어요. GitHub에서 PR 상태를 확인해 주세요',
+        result === 'approved' ? SUCCESS_TOAST : undefined,
       );
       void queryClient.invalidateQueries({
         queryKey: githubQueries.pulls(projectId, repoId),

@@ -4,15 +4,17 @@ import { type ReactNode, useState } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
 
+import { MenuBackdrop, Modal, SettingsIcon } from '@team-cowork/design-system';
+
 import { UserStatusPopover } from '@/features/user-status/ui/user-status-popover';
 import { userQueries } from '@/entities/user/api/user-queries';
-import { USER_STATUS_LABEL, type UserStatus } from '@/entities/user/model/user';
+import {
+  USER_STATUS_LABEL,
+  resolveUserStatus,
+} from '@/entities/user/model/user';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
 import { cn } from '@/shared/lib/cn';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
-import { SettingsIcon } from '@/shared/ui/icons/settings-icon';
-import { Modal } from '@/shared/ui/modal';
-import { MenuBackdrop } from '@/shared/ui/menu';
 
 export interface UserFooterProps {
   /** 프로필 모달 내용. 편집을 누르면 onEdit으로 설정 모달로 넘어간다. */
@@ -34,9 +36,9 @@ export function UserFooter({
 
   useEscapeToClose(open, () => setOpen(false));
 
-  const statusLabel = user
-    ? (USER_STATUS_LABEL[user.status as UserStatus] ?? user.status)
-    : '';
+  // 접속 여부(status)만 보면 방해 금지 · 자리 비움이 온라인으로 보인다.
+  const status = user ? resolveUserStatus(user) : null;
+  const statusLabel = status ? USER_STATUS_LABEL[status] : '';
 
   const handleEdit = () => {
     setProfileOpen(false);
@@ -65,7 +67,7 @@ export function UserFooter({
           aria-expanded={open}
           aria-haspopup="dialog"
           onClick={() => setOpen((prev) => !prev)}
-          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-1 py-1 text-left hover:bg-surface-container-high"
+          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 px-1 py-1 text-left pixel-notch hover:bg-surface-container-high"
         >
           <UserAvatar
             user={user}
@@ -86,7 +88,7 @@ export function UserFooter({
           type="button"
           aria-label="설정"
           onClick={() => setSettingsOpen(true)}
-          className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-surface-container-high"
+          className="flex size-9 shrink-0 cursor-pointer items-center justify-center pixel-notch hover:bg-surface-container-high"
         >
           <SettingsIcon size={20} className="text-on-surface-variant" />
         </button>

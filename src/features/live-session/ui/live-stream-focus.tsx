@@ -4,9 +4,11 @@ import { type ReactNode } from 'react';
 
 import { type Track } from 'livekit-client';
 
+import { HeadphonesIcon } from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
 import { useElapsedTime } from '@/shared/lib/use-elapsed-time';
-import { HeadphonesIcon } from '@/shared/ui/icons/headphones-icon';
+import { HeadphonesOffIcon } from '@/shared/ui/icons/headphones-off-icon';
 import { TrackVideo } from '@/shared/ui/track-video';
 
 export interface LiveStreamFocusProps {
@@ -38,9 +40,9 @@ export function LiveStreamFocus({
 
   return (
     <div className={cn('flex min-h-0 w-full flex-1 flex-col gap-4', className)}>
-      <div className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-black">
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-black pixel-notch">
         {track ? (
-          <TrackVideo track={track} className="rounded-none" />
+          <TrackVideo track={track} />
         ) : (
           <div className="flex h-full items-center justify-center">
             <p className="typography-label-small text-cowork-neutral-300">
@@ -50,7 +52,7 @@ export function LiveStreamFocus({
         )}
 
         <div className="absolute inset-x-0 top-0 flex items-center gap-2 bg-gradient-to-b from-black/60 to-transparent p-3">
-          <span className="rounded-md bg-error px-1.5 py-0.5 text-[0.6875rem] font-bold text-on-error">
+          <span className="bg-error px-1.5 py-0.5 text-[0.6875rem] font-bold text-on-error pixel-notch">
             LIVE
           </span>
           {elapsed && (
@@ -73,19 +75,23 @@ export function LiveStreamFocus({
                 aria-pressed={!audioEnabled}
                 onClick={onToggleAudio}
                 className={cn(
-                  'flex size-9 cursor-pointer items-center justify-center rounded-full',
+                  'flex size-9 cursor-pointer items-center justify-center pixel-notch',
                   audioEnabled
                     ? 'bg-white/15 text-white hover:bg-white/25'
                     : 'bg-error text-on-error',
                 )}
               >
-                <HeadphonesIcon size={18} />
+                {audioEnabled ? (
+                  <HeadphonesIcon size={18} />
+                ) : (
+                  <HeadphonesOffIcon size={18} />
+                )}
               </button>
             )}
             <button
               type="button"
               onClick={onClose}
-              className="h-9 cursor-pointer rounded-full bg-white/15 px-4 typography-label-small text-white hover:bg-white/25"
+              className="h-9 cursor-pointer bg-white/15 px-4 typography-label-small text-white pixel-notch hover:bg-white/25"
             >
               {closeLabel}
             </button>

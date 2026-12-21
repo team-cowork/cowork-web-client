@@ -12,7 +12,7 @@ export interface KanbanCardProps {
 }
 
 const cardClass =
-  'flex w-full flex-col items-start gap-2 rounded-lg border border-outline-variant bg-surface p-3 text-left';
+  'flex w-full flex-col items-start gap-2 pixel-frame pixel-face-surface p-3 text-left';
 
 /** 칸반의 카드 하나. 링크·버튼·정적 카드를 같은 모양으로 그린다. */
 export function KanbanCard({
@@ -21,7 +21,10 @@ export function KanbanCard({
   onClick,
   dragging,
 }: KanbanCardProps) {
-  const className = cn(cardClass, dragging && 'shadow-lg');
+  const className = cn(
+    cardClass,
+    dragging && 'pixel-line-secondary pixel-line-width-2',
+  );
 
   if (href) {
     return (

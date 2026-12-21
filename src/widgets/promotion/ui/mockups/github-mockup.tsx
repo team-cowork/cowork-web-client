@@ -4,8 +4,9 @@ import { type ReactNode, useState } from 'react';
 
 import { motion } from 'motion/react';
 
+import { GithubIcon } from '@team-cowork/design-system';
+
 import { cn } from '@/shared/lib/cn';
-import { GithubIcon } from '@/shared/ui/icons/github-icon';
 import {
   MockAvatar,
   MockupFrame,

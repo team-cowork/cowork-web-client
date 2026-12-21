@@ -9,6 +9,15 @@ import { useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Badge,
+  Button,
+  EmptyState,
+  ErrorState,
+  LoadingPane,
+  SegmentedControl,
+} from '@team-cowork/design-system';
+
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { pullErrorDescription } from '@/entities/github/lib/pull-error-description';
 import { type GithubPullSummary } from '@/entities/github/model/github';
@@ -16,15 +25,9 @@ import { GithubPrDetailModal } from '@/widgets/project-detail/ui/github-pr-detai
 import { formatDate } from '@/shared/lib/format-date';
 import { isGithubUrl } from '@/shared/lib/is-github-url';
 import { useVanishedItems } from '@/shared/lib/use-vanished-items';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
 import { KanbanCard } from '@/shared/ui/kanban-card';
 import { KanbanColumn } from '@/shared/ui/kanban-column';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
 
 interface PullBoardProps {
   projectId: number;

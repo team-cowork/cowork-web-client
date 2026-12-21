@@ -1,13 +1,12 @@
 import Link from 'next/link';
 
+import { Badge, CoworkLogo, GithubIcon } from '@team-cowork/design-system';
+
 import {
   GITHUB_ORGANIZATION_URL,
   PROMOTION_REPOSITORIES,
 } from '@/widgets/promotion/model/promotion-content';
 import { cn } from '@/shared/lib/cn';
-import { Badge } from '@/shared/ui/badge';
-import { CoworkLogo } from '@/shared/ui/icons/cowork-logo';
-import { GithubIcon } from '@/shared/ui/icons/github-icon';
 import { DesktopDownloadButton } from '@/widgets/promotion/ui/desktop-download-button';
 import { FeatureShowcase } from '@/widgets/promotion/ui/feature-showcase';
 import { PositionShowcase } from '@/widgets/promotion/ui/position-showcase';
@@ -16,7 +15,7 @@ import { TeamMarquee } from '@/widgets/promotion/ui/team-marquee';
 import { TechStack } from '@/widgets/promotion/ui/tech-stack';
 
 export const promotionLinkButton =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-xl px-[18px] typography-label-medium transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50';
+  'inline-flex h-11 items-center justify-center gap-2 pixel-notch px-[18px] typography-label-medium transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary';
 
 interface PromotionPageProps {
   /** "웹에서 열기"가 이동할 경로 */
@@ -98,10 +97,10 @@ function PromotionRepositories() {
                 href={`${GITHUB_ORGANIZATION_URL}/${repository.name}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-full flex-col gap-2 rounded-3xl bg-surface p-7 transition-colors hover:bg-surface-container-high"
+                className="flex h-full flex-col gap-2 bg-surface p-7 transition-colors pixel-notch hover:bg-surface-container-high"
               >
                 <div className="mb-3 flex items-start justify-between">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-primary-container text-primary">
+                  <span className="flex size-10 items-center justify-center bg-primary-container text-primary pixel-notch">
                     <GithubIcon size={18} />
                   </span>
                   <Badge>{repository.label}</Badge>
@@ -112,7 +111,7 @@ function PromotionRepositories() {
                 <p className="typography-body-x-small text-on-surface-variant">
                   {repository.description}
                 </p>
-                <div className="mt-4 overflow-hidden rounded-xl border border-outline-variant">
+                <div className="pixel-frame mt-4 overflow-hidden p-px pixel-face-surface">
                   {/* eslint-disable-next-line @next/next/no-img-element -- 외부 서비스가 매번 새로 그리는 SVG 그래프라 이미지 최적화를 거치지 않는다. */}
                   <img
                     src={`https://github-repository-language-graph-wi.vercel.app/api?username=team-cowork&repo=${repository.name}&theme=auto&langs_count=100&precision=2`}

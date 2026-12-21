@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
+import { ArrowLeftIcon, PlusIcon } from '@team-cowork/design-system';
+
 import { useCreateTeamRole } from '@/features/team-roles/model/use-create-team-role';
 import {
   DEFAULT_ROLE_COLOR_HEX,
@@ -13,8 +15,6 @@ import {
   teamSettingsRoleDetailPath,
   teamSettingsRolesPath,
 } from '@/shared/model/paths';
-import { ArrowLeftIcon } from '@/shared/ui/icons/arrow-left-icon';
-import { PlusIcon } from '@/shared/ui/icons/plus-icon';
 
 export interface TeamRoleDetailNavProps {
   teamId: number;
@@ -66,7 +66,7 @@ export function TeamRoleDetailNav({
           aria-label="역할 만들기"
           disabled={createRole.isPending}
           onClick={handleCreate}
-          className="flex size-6 cursor-pointer items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex size-6 cursor-pointer items-center justify-center text-on-surface-variant pixel-notch-xs hover:bg-surface-container hover:text-on-surface disabled:cursor-not-allowed disabled:opacity-50"
         >
           <PlusIcon size={16} />
         </button>
@@ -82,7 +82,7 @@ export function TeamRoleDetailNav({
                 href={teamSettingsRoleDetailPath(teamId, role.id)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex h-9 items-center gap-2.5 rounded-lg px-2.5 typography-label-small whitespace-nowrap transition-colors',
+                  'flex h-9 items-center gap-2.5 px-2.5 typography-label-small whitespace-nowrap transition-colors pixel-notch',
                   active
                     ? 'bg-surface-container text-on-surface'
                     : 'text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface',
@@ -90,7 +90,7 @@ export function TeamRoleDetailNav({
               >
                 <span
                   aria-hidden
-                  className="size-2.5 shrink-0 rounded-full"
+                  className="size-2.5 shrink-0"
                   style={{ backgroundColor: role.colorHex }}
                 />
                 <span className="min-w-0 flex-1 truncate">{role.name}</span>

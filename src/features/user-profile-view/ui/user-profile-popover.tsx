@@ -5,11 +5,12 @@ import { createPortal } from 'react-dom';
 
 import { useQuery } from '@tanstack/react-query';
 
+import { Badge } from '@team-cowork/design-system';
+
 import { userQueries } from '@/entities/user/api/user-queries';
 import { type User } from '@/entities/user/model/user';
 import { ProfileBanner } from '@/entities/user/ui/profile-banner';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
-import { Badge } from '@/shared/ui/badge';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
 import { ImageViewer } from '@/shared/ui/image-viewer';
 
@@ -112,29 +113,31 @@ export function UserProfilePopover({
         }}
         className={
           position
-            ? 'fixed z-50 overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-xl outline-none'
+            ? 'fixed z-50 pixel-shadow outline-none'
             : 'invisible fixed z-50'
         }
       >
-        {user ? (
-          <ProfileContent
-            user={user}
-            onAvatarClick={imageUrl ? () => setViewerOpen(true) : undefined}
-          />
-        ) : (
-          <>
-            <ProfileBanner className="h-24" />
-            <div className="px-4 pt-3 pb-5">
-              {isError ? (
-                <p className="typography-subtext-medium text-on-surface-variant">
-                  프로필을 불러오지 못했습니다
-                </p>
-              ) : (
-                <span className="block h-24 animate-pulse rounded-xl bg-surface-container" />
-              )}
-            </div>
-          </>
-        )}
+        <div className="pixel-frame overflow-hidden p-px pixel-face-surface-container-low">
+          {user ? (
+            <ProfileContent
+              user={user}
+              onAvatarClick={imageUrl ? () => setViewerOpen(true) : undefined}
+            />
+          ) : (
+            <>
+              <ProfileBanner className="h-24" />
+              <div className="px-4 pt-3 pb-5">
+                {isError ? (
+                  <p className="typography-subtext-medium text-on-surface-variant">
+                    프로필을 불러오지 못했습니다
+                  </p>
+                ) : (
+                  <span className="block h-24 animate-pulse bg-surface-container pixel-notch" />
+                )}
+              </div>
+            </>
+          )}
+        </div>
       </div>
 
       {viewerOpen && user && imageUrl && (
@@ -173,13 +176,13 @@ function ProfileContent({
     <>
       <ProfileBanner color={user.banner_color} className="h-24" />
       <div className="flex flex-col gap-3 px-4 pb-4">
-        <div className="-mt-12 w-fit rounded-full bg-surface-container-low p-1.5">
+        <div className="-mt-12 w-fit bg-surface-container-low p-1.5 pixel-notch">
           {onAvatarClick ? (
             <button
               type="button"
               aria-label={`${user.name} 프로필 사진 크게 보기`}
               onClick={onAvatarClick}
-              className="flex cursor-zoom-in rounded-full transition-[filter] hover:brightness-90 focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
+              className="flex cursor-zoom-in transition-[filter] pixel-notch hover:brightness-90 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
             >
               {avatar}
             </button>
@@ -203,7 +206,7 @@ function ProfileContent({
         </div>
 
         {user.status_message && (
-          <p className="rounded-lg bg-surface-container px-3 py-2 typography-subtext-medium text-on-surface">
+          <p className="bg-surface-container px-3 py-2 typography-subtext-medium text-on-surface pixel-notch">
             {user.status_message}
           </p>
         )}
@@ -219,7 +222,7 @@ function ProfileContent({
             {chips.map((chip) => (
               <span
                 key={chip}
-                className="flex items-center rounded-lg border border-outline-variant px-2.5 py-1 typography-subtext-small font-medium text-on-surface-variant"
+                className="pixel-frame flex items-center px-2.5 py-1 typography-subtext-small font-medium text-on-surface-variant pixel-face-surface-container-low"
               >
                 {chip}
               </span>

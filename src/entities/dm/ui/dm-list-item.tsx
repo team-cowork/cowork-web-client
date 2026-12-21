@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { Counter } from '@team-cowork/design-system';
+
 import { type User } from '@/entities/user/model/user';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
 import { cn } from '@/shared/lib/cn';
@@ -31,7 +33,7 @@ export function DmListItem({
       href={href}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'flex h-[52px] w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left transition-colors',
+        'flex h-[52px] w-full cursor-pointer items-center gap-3 px-3 text-left transition-colors pixel-notch',
         active
           ? 'bg-surface-container text-on-surface'
           : 'text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface',
@@ -54,11 +56,7 @@ export function DmListItem({
           </span>
         )}
       </span>
-      {hasUnread && (
-        <span className="inline-flex h-[22px] min-w-[22px] shrink-0 items-center justify-center rounded-full bg-primary px-[7px] typography-subtext-small text-on-primary">
-          {unreadCount > 99 ? '99+' : unreadCount}
-        </span>
-      )}
+      {hasUnread && <Counter value={unreadCount} label="안 읽은 메시지" />}
     </Link>
   );
 }

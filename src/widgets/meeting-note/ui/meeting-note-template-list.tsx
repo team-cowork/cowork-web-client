@@ -6,6 +6,17 @@ import { useRouter } from 'next/navigation';
 
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import {
+  Badge,
+  Button,
+  Dialog,
+  EditIcon,
+  IconButton,
+  PlusIcon,
+  TrashIcon,
+  useToast,
+} from '@team-cowork/design-system';
+
 import { meetingNoteQueries } from '@/entities/meeting-note/api/meeting-note-queries';
 import { type MeetingNoteTemplate } from '@/entities/meeting-note/model/meeting-note';
 import { useDeleteMeetingNoteTemplate } from '@/features/meeting-note-template/model/use-delete-meeting-note-template';
@@ -16,14 +27,6 @@ import {
   meetingNoteTemplateEditPath,
   meetingNoteTemplateNewPath,
 } from '@/shared/model/paths';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
-import { IconButton } from '@/shared/ui/icon-button';
-import { EditIcon } from '@/shared/ui/icons/edit-icon';
-import { PlusIcon } from '@/shared/ui/icons/plus-icon';
-import { TrashIcon } from '@/shared/ui/icons/trash-icon';
-import { useToast } from '@/shared/ui/toast-provider';
 
 export interface MeetingNoteTemplateListProps {
   teamId: number;
@@ -89,7 +92,7 @@ export function MeetingNoteTemplateList({
             <button
               type="button"
               onClick={() => router.push(newPath)}
-              className="flex h-full min-h-[77px] w-full cursor-pointer items-center justify-center gap-1 rounded-xl border border-dashed border-outline-variant typography-subtext-medium text-on-surface-variant transition-colors hover:border-outline hover:text-on-surface"
+              className="flex h-full min-h-[77px] w-full cursor-pointer items-center justify-center gap-1 border border-dashed border-outline-variant typography-subtext-medium text-on-surface-variant transition-colors pixel-notch hover:border-outline hover:text-on-surface"
             >
               <PlusIcon size={14} />새 템플릿 만들기
             </button>
@@ -137,7 +140,7 @@ function TemplateCard({
   onDelete: () => void;
 }) {
   return (
-    <article className="flex h-full flex-col gap-3 rounded-xl border border-outline-variant bg-surface px-4 py-3.5">
+    <article className="pixel-frame flex h-full flex-col gap-3 px-4 py-3.5 pixel-face-surface">
       <div className="flex items-center gap-2">
         <h2 className="min-w-0 truncate typography-label-medium text-on-surface">
           {template.name}

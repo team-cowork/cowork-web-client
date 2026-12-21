@@ -2,6 +2,13 @@
 
 import { useState } from 'react';
 
+import {
+  Button,
+  CopyIcon,
+  SegmentedControl,
+  useToast,
+} from '@team-cowork/design-system';
+
 import { useCreateTeamInvite } from '@/features/team-invite/model/use-create-team-invite';
 import { inviteUrl } from '@/entities/team/lib/invite-url';
 import {
@@ -9,14 +16,13 @@ import {
   INVITE_DURATION_LABEL,
   type InviteDuration,
 } from '@/entities/team/model/team';
-import { Button } from '@/shared/ui/button';
-import { CopyIcon } from '@/shared/ui/icons/copy-icon';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 export function TeamInviteLinkSection({ teamId }: { teamId: number }) {
   const [duration, setDuration] = useState<InviteDuration>('7d');
   const [copied, setCopied] = useState(false);
   const createInvite = useCreateTeamInvite(teamId);
+  const { toast } = useToast();
 
   const handleCopy = async () => {
     if (!createInvite.data) return;
@@ -25,6 +31,7 @@ export function TeamInviteLinkSection({ teamId }: { teamId: number }) {
       inviteUrl(createInvite.data.inviteCode, window.location.origin),
     );
     setCopied(true);
+    toast('초대 링크를 복사했어요.', SUCCESS_TOAST);
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -36,7 +43,7 @@ export function TeamInviteLinkSection({ teamId }: { teamId: number }) {
 
       {createInvite.data ? (
         <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2 rounded-xl bg-surface-container px-3 py-2.5">
+          <div className="flex items-center gap-2 bg-surface-container px-3 py-2.5 pixel-notch">
             <span className="min-w-0 flex-1 truncate typography-label-small text-on-surface">
               {inviteUrl(createInvite.data.inviteCode, window.location.origin)}
             </span>

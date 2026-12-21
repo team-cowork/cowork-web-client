@@ -31,7 +31,6 @@ export function UserAvatar({
         src={user?.profile_image_url ?? undefined}
         name={user?.name}
         size={size}
-        shape="circle"
         loading={loading}
       />
       {status && (
@@ -40,7 +39,7 @@ export function UserAvatar({
           aria-label={USER_STATUS_LABEL[status]}
           style={{ width: dotSize, height: dotSize }}
           className={cn(
-            'pointer-events-none absolute right-0 bottom-0 rounded-full ring-2',
+            'pointer-events-none absolute right-0 bottom-0 ring-2',
             USER_STATUS_DOT_CLASS[status],
             ringClassName,
           )}

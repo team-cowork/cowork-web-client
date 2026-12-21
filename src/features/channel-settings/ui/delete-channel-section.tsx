@@ -4,11 +4,11 @@ import { useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
+import { Button, Dialog } from '@team-cowork/design-system';
+
 import { useDeleteChannel } from '@/features/channel-settings/model/use-delete-channel';
 import { type Channel } from '@/entities/channel/model/channel';
 import { teamPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
 import { SettingsCard } from '@/shared/ui/settings-card';
 
 export interface DeleteChannelSectionProps {

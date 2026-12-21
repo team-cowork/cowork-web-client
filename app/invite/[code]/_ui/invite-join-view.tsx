@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
+import { Button } from '@team-cowork/design-system';
+
 import { useJoinTeam } from '@/features/team-join/model/use-join-team';
 import { getHttpStatus } from '@/shared/api/http-error';
 import { HOME_PATH, teamPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
 
 const JOIN_ERROR_MESSAGES: Record<number, string> = {
   404: '유효하지 않은 초대 링크예요. 링크를 다시 확인해 주세요.',
@@ -37,7 +38,7 @@ export function InviteJoinView({ inviteCode }: InviteJoinViewProps) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="flex w-full max-w-[460px] flex-col items-center gap-6 rounded-3xl bg-surface px-12 pt-12 pb-10 text-center">
+      <div className="flex w-full max-w-[460px] flex-col items-center gap-6 bg-surface px-12 pt-12 pb-10 text-center pixel-notch">
         <div className="flex flex-col items-center gap-2">
           <h1 className="typography-title-large text-on-surface">
             팀에 초대받았어요

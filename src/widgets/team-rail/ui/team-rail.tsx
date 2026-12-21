@@ -7,13 +7,14 @@ import Link from 'next/link';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import { PlusIcon } from '@team-cowork/design-system';
+
 import { CreateTeamModal } from '@/features/team-create/ui/create-team-modal';
 import { teamQueries } from '@/entities/team/api/team-queries';
 import { cn } from '@/shared/lib/cn';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
 import { HOME_PATH, teamPath } from '@/shared/model/paths';
 import { Avatar } from '@/shared/ui/avatar';
-import { PlusIcon } from '@/shared/ui/icons/plus-icon';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface TeamRailProps {
@@ -26,7 +27,7 @@ function TeamRailError({ resetErrorBoundary }: FallbackProps) {
       <button
         type="button"
         onClick={resetErrorBoundary}
-        className="flex size-12 items-center justify-center rounded-2xl bg-surface-container text-center typography-label-x-small text-on-surface-variant hover:bg-surface-container-high"
+        className="flex size-12 items-center justify-center bg-surface-container text-center typography-label-x-small text-on-surface-variant pixel-notch hover:bg-surface-container-high"
       >
         재시도
       </button>
@@ -36,7 +37,7 @@ function TeamRailError({ resetErrorBoundary }: FallbackProps) {
 
 const TEAM_RAIL_SKELETON = Array.from({ length: 3 }, (_, index) => (
   <li key={index}>
-    <span className="block size-12 animate-pulse rounded-2xl bg-surface-container" />
+    <span className="block size-12 animate-pulse bg-surface-container pixel-notch" />
   </li>
 ));
 
@@ -58,7 +59,7 @@ export function TeamRail({ className }: TeamRailProps) {
         aria-label="다이렉트 메시지"
         aria-current={currentTeamId === null ? 'page' : undefined}
         className={cn(
-          'flex size-12 items-center justify-center rounded-2xl transition-colors',
+          'flex size-12 items-center justify-center transition-colors pixel-notch',
           currentTeamId === null
             ? 'bg-primary text-on-primary'
             : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high',
@@ -67,10 +68,7 @@ export function TeamRail({ className }: TeamRailProps) {
         <span className="typography-label-medium font-bold">co</span>
       </Link>
 
-      <span
-        aria-hidden
-        className="my-2 h-0.5 w-8 rounded-full bg-outline-variant"
-      />
+      <span aria-hidden className="my-2 h-0.5 w-8 bg-outline-variant" />
 
       <ul className="flex flex-col items-center gap-2">
         <QueryBoundary
@@ -86,7 +84,7 @@ export function TeamRail({ className }: TeamRailProps) {
         aria-label="팀 추가"
         aria-haspopup="dialog"
         onClick={() => setCreateOpen(true)}
-        className="mt-2 flex size-12 cursor-pointer items-center justify-center rounded-2xl bg-surface-container text-primary transition-colors hover:bg-surface-container-high"
+        className="mt-2 flex size-12 cursor-pointer items-center justify-center bg-surface-container text-primary transition-colors pixel-notch hover:bg-surface-container-high"
       >
         <PlusIcon size={20} />
       </button>
@@ -109,7 +107,7 @@ function TeamLinks({ currentTeamId }: { currentTeamId: number | null }) {
             {active && (
               <span
                 aria-hidden
-                className="absolute top-1/2 -left-3 h-6 w-1 -translate-y-1/2 rounded-r-full bg-on-background"
+                className="absolute top-1/2 -left-3 h-6 w-1 -translate-y-1/2 bg-on-background"
               />
             )}
             <Link
@@ -122,7 +120,6 @@ function TeamLinks({ currentTeamId }: { currentTeamId: number | null }) {
                 src={team.iconUrl ?? undefined}
                 name={team.name}
                 size={48}
-                shape="squircle"
                 tone={active ? 'red' : 'neutral'}
                 className={cn(
                   'transition-opacity',

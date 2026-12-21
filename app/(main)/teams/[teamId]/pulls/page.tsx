@@ -10,17 +10,20 @@ import { notFound } from 'next/navigation';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  LoadingPane,
+  SegmentedControl,
+} from '@team-cowork/design-system';
+
 import { projectQueries } from '@/entities/project/api/project-queries';
 import { userQueries } from '@/entities/user/api/user-queries';
 import { PullBoard } from './_ui/pull-board';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { MobileNavButton } from '@/shared/ui/mobile-nav-button';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
 
 function PullsError({ resetErrorBoundary }: FallbackProps) {
   return (

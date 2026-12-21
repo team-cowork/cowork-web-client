@@ -20,7 +20,7 @@ export function SearchHighlight({ snippet, className }: SearchHighlightProps) {
         index % 2 === 1 ? (
           <mark
             key={index}
-            className="rounded-[3px] bg-primary/15 px-0.5 text-on-surface"
+            className="bg-primary/15 px-0.5 text-on-surface pixel-notch-xs"
           >
             {part}
           </mark>

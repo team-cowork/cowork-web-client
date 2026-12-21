@@ -2,18 +2,22 @@
 
 import { useState } from 'react';
 
+import {
+  Button,
+  Dialog,
+  IconButton,
+  Menu,
+  MenuBackdrop,
+  MenuItem,
+  MoreIcon,
+  TrashIcon,
+} from '@team-cowork/design-system';
+
 import { roleErrorMessage } from '@/features/team-roles/lib/role-error-message';
 import { useDeleteTeamRole } from '@/features/team-roles/model/use-delete-team-role';
 import { isOwnerPolicyRole } from '@/entities/team/lib/team-permission';
 import { type TeamRole } from '@/entities/team/model/team';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
-import { IconButton } from '@/shared/ui/icon-button';
-import { MoreIcon } from '@/shared/ui/icons/more-icon';
-import { TrashIcon } from '@/shared/ui/icons/trash-icon';
-import { Menu, MenuBackdrop } from '@/shared/ui/menu';
-import { MenuItem } from '@/shared/ui/menu-item';
 
 export interface DeleteTeamRoleMenuProps {
   teamId: number;

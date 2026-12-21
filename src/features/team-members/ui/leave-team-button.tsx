@@ -4,10 +4,10 @@ import { useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
+import { Button, Dialog } from '@team-cowork/design-system';
+
 import { useLeaveTeam } from '@/features/team-members/model/use-leave-team';
 import { HOME_PATH } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
 
 export interface LeaveTeamButtonProps {
   teamId: number;
@@ -39,7 +39,7 @@ export function LeaveTeamButton({ teamId, myUserId }: LeaveTeamButtonProps) {
         type="button"
         aria-label="팀 나가기"
         onClick={() => setConfirmOpen(true)}
-        className="shrink-0 cursor-pointer rounded-full px-3 py-1.5 typography-subtext-small text-on-surface-variant hover:bg-surface-container-high hover:text-error"
+        className="shrink-0 cursor-pointer px-3 py-1.5 typography-subtext-small text-on-surface-variant pixel-notch hover:bg-surface-container-high hover:text-error"
       >
         나가기
       </button>

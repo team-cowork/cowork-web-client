@@ -25,14 +25,14 @@ export const MARKDOWN_CLASS = cn(
   '[&_p]:my-0.5',
   '[&_a]:text-primary [&_a]:hover:underline',
   '[&_strong]:font-semibold [&_em]:italic [&_del]:line-through [&_s]:line-through',
-  '[&_code]:rounded-[4px] [&_code]:bg-surface-variant [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em]',
-  '[&_pre]:my-1 [&_pre]:overflow-x-auto [&_pre]:rounded-[8px] [&_pre]:bg-surface-variant [&_pre]:p-3 [&_pre]:typography-subtext-medium [&_pre]:font-mono',
+  '[&_code]:pixel-notch-xs [&_code]:bg-surface-variant [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em]',
+  '[&_pre]:my-1 [&_pre]:overflow-x-auto [&_pre]:pixel-notch [&_pre]:bg-surface-variant [&_pre]:p-3 [&_pre]:typography-subtext-medium [&_pre]:font-mono',
   '[&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-[1em]',
   '[&_blockquote]:my-1 [&_blockquote]:border-l-4 [&_blockquote]:border-outline-variant [&_blockquote]:pl-3 [&_blockquote]:text-on-surface-variant',
   '[&_ul]:my-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-0.5',
   '[&_hr]:my-2 [&_hr]:border-outline-variant',
   '[&_table]:my-2 [&_table]:border-collapse [&_th]:border [&_th]:border-outline-variant [&_th]:bg-surface-variant [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_td]:border [&_td]:border-outline-variant [&_td]:px-2 [&_td]:py-1',
-  '[&_img]:my-1 [&_img]:max-w-full [&_img]:rounded-[8px]',
+  '[&_img]:my-1 [&_img]:max-w-full [&_img]:pixel-notch',
 );
 
 /**

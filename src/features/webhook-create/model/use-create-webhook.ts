@@ -4,12 +4,14 @@ import { useRef } from 'react';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useToast } from '@team-cowork/design-system';
+
 import { isHttpStatus } from '@/shared/api/http-error';
 import { postWebhook } from '@/entities/webhook/api/post-webhook';
 import { webhookQueries } from '@/entities/webhook/api/webhook-queries';
 import { type CreateWebhookRequest } from '@/entities/webhook/model/webhook';
 import { createUuid } from '@/shared/lib/create-uuid';
-import { useToast } from '@/shared/ui/toast-provider';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 export function useCreateWebhook(
   channelId: number,
@@ -36,7 +38,7 @@ export function useCreateWebhook(
       onCreated(webhook.token ?? null);
     },
     onSuccess: () => {
-      toast('웹훅을 만들었어요.');
+      toast('웹훅을 만들었어요.', SUCCESS_TOAST);
       return queryClient.invalidateQueries({
         queryKey: webhookQueries.list(channelId).queryKey,
       });

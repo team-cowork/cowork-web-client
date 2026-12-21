@@ -5,6 +5,16 @@ import { useState } from 'react';
 import { useQueries, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import {
+  Button,
+  ChatIcon,
+  EmptyState,
+  ErrorState,
+  GlobeIcon,
+  PlusIcon,
+  SearchIcon,
+} from '@team-cowork/design-system';
+
 import { NewDmModal } from '@/features/dm-open/ui/new-dm-modal';
 import { JoinTeamModal } from '@/features/team-join/ui/join-team-modal';
 import { dmQueries } from '@/entities/dm/api/dm-queries';
@@ -14,13 +24,6 @@ import { userQueries } from '@/entities/user/api/user-queries';
 import { cn } from '@/shared/lib/cn';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
 import { dmPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState } from '@/shared/ui/error-state';
-import { ChatIcon } from '@/shared/ui/icons/chat-icon';
-import { GlobeIcon } from '@/shared/ui/icons/globe-icon';
-import { PlusIcon } from '@/shared/ui/icons/plus-icon';
-import { SearchIcon } from '@/shared/ui/icons/search-icon';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 export interface DmSidebarProps {
@@ -44,7 +47,7 @@ const DM_LIST_SKELETON = (
   <ul className="flex flex-col gap-1">
     {Array.from({ length: 5 }, (_, index) => (
       <li key={index}>
-        <span className="block h-13 animate-pulse rounded-xl bg-surface-container" />
+        <span className="block h-13 animate-pulse bg-surface-container pixel-notch" />
       </li>
     ))}
   </ul>
@@ -62,7 +65,7 @@ export function DmSidebar({ className }: DmSidebarProps) {
           type="button"
           aria-haspopup="dialog"
           onClick={() => setNewDmOpen(true)}
-          className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-lg bg-surface-container px-2 text-on-surface-variant transition-colors hover:bg-surface-container-high"
+          className="flex h-8 w-full cursor-pointer items-center gap-2 bg-surface-container px-2 text-on-surface-variant transition-colors pixel-notch hover:bg-surface-container-high"
         >
           <SearchIcon size={16} className="shrink-0" />
           <span className="truncate typography-subtext-small">
@@ -76,7 +79,7 @@ export function DmSidebar({ className }: DmSidebarProps) {
           type="button"
           aria-haspopup="dialog"
           onClick={() => setJoinTeamOpen(true)}
-          className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-lg px-2 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
+          className="flex h-8 w-full cursor-pointer items-center gap-2 px-2 text-on-surface-variant transition-colors pixel-notch hover:bg-surface-container hover:text-on-surface"
         >
           <GlobeIcon size={16} className="shrink-0" />
           <span className="truncate typography-subtext-small">

@@ -7,6 +7,8 @@ import { notFound, redirect, useRouter } from 'next/navigation';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 
+import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
+
 import { isHttpStatus } from '@/shared/api/http-error';
 import { channelQueries } from '@/entities/channel/api/channel-queries';
 import { type Channel } from '@/entities/channel/model/channel';
@@ -15,9 +17,6 @@ import { teamQueries } from '@/entities/team/api/team-queries';
 import { TeamProjectGrid } from '@/widgets/team-projects/ui/team-project-grid';
 import { useRouteIds } from '@/shared/lib/use-route-ids';
 import { channelPath } from '@/shared/model/paths';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadingPane } from '@/shared/ui/loading-pane';
 import { QueryBoundary } from '@/shared/ui/query-boundary';
 
 function TeamPageError({ error, resetErrorBoundary }: FallbackProps) {

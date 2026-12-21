@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 
+import { Button, Dialog } from '@team-cowork/design-system';
+
 import { useApprovePull } from '@/features/github-pr-actions/model/use-approve-pull';
 import { useClosePull } from '@/features/github-pr-actions/model/use-close-pull';
 import { useMergePull } from '@/features/github-pr-actions/model/use-merge-pull';
-import { Button } from '@/shared/ui/button';
-import { Dialog } from '@/shared/ui/dialog';
 
 interface GithubPrActionsProps {
   projectId: number;

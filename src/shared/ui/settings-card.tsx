@@ -16,7 +16,7 @@ export function SettingsCard({
   return (
     <section
       className={cn(
-        'flex flex-col gap-3.5 rounded-[14px] bg-surface px-5 pt-4 pb-[18px]',
+        'flex flex-col gap-3.5 bg-surface px-5 pt-4 pb-[18px] pixel-notch',
         className,
       )}
     >

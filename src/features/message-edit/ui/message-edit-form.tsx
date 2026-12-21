@@ -51,7 +51,7 @@ export function MessageEditForm({ message, onDone }: MessageEditFormProps) {
         onFocus={(event) =>
           event.currentTarget.setSelectionRange(value.length, value.length)
         }
-        className="w-full resize-none rounded-[12px] border border-outline-variant bg-surface px-3 py-2 typography-subtext-large text-on-surface focus:border-primary focus:outline-none"
+        className="w-full resize-none border-0 bg-surface px-3 py-2 typography-subtext-large text-on-surface shadow-[inset_0_0_0_1px_var(--cowork-semantic-outline-variant)] pixel-notch focus:shadow-[inset_0_0_0_2px_var(--cowork-semantic-primary)] focus:outline-none"
       />
       <p className="flex items-center gap-1 typography-subtext-small text-on-surface-variant">
         {isError && <span className="mr-1 text-error">수정에 실패했어요.</span>}

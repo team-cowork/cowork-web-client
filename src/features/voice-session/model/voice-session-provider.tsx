@@ -22,9 +22,12 @@ import { createExclusiveQueue } from '@/shared/lib/exclusive-queue';
 import {
   applyRemoteVolume,
   canPublishCamera,
+  publishDeafened,
+  readDeafened,
   type RoomCamera,
   toRoomCameras,
   toRoomParticipants,
+  VOICE_STATE_TOPIC,
 } from '@/shared/lib/livekit-room';
 import { useRemoteAudioToggle } from '@/shared/lib/use-remote-audio-toggle';
 
@@ -70,8 +73,13 @@ export function useVoiceSession() {
 export function VoiceSessionProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const roomRef = useRef<Room | null>(null);
-  const { audioEnabled, audioEnabledRef, toggleAudio } =
-    useRemoteAudioToggle(roomRef);
+  const {
+    audioEnabled,
+    audioEnabledRef,
+    toggleAudio: toggleRemoteAudio,
+  } = useRemoteAudioToggle(roomRef);
+  // 스피커를 끈 원격 참가자의 identity. 내 상태는 audioEnabledRef로 따로 본다
+  const remoteDeafenedRef = useRef(new Set<string>());
   const audioTracksRef = useRef(new Set<RemoteTrack>());
   const micEnabledRef = useRef(true);
   const channelIdRef = useRef<number | null>(null);
@@ -98,6 +106,7 @@ export function VoiceSessionProvider({ children }: { children: ReactNode }) {
   const reset = useCallback(() => {
     generationRef.current += 1;
     clearAudio();
+    remoteDeafenedRef.current.clear();
     roomRef.current = null;
     channelIdRef.current = null;
     setChannelId(null);
@@ -111,11 +120,18 @@ export function VoiceSessionProvider({ children }: { children: ReactNode }) {
     setAudioPlaybackBlocked(false);
   }, [clearAudio]);
 
-  const syncRoom = useCallback((room: Room) => {
-    setParticipants(toRoomParticipants(room));
-    setCameras(toRoomCameras(room));
-    setCameraEnabled(room.localParticipant.isCameraEnabled);
-  }, []);
+  const syncRoom = useCallback(
+    (room: Room) => {
+      const deafened = new Set(remoteDeafenedRef.current);
+      if (!audioEnabledRef.current)
+        deafened.add(room.localParticipant.identity);
+
+      setParticipants(toRoomParticipants(room, deafened));
+      setCameras(toRoomCameras(room));
+      setCameraEnabled(room.localParticipant.isCameraEnabled);
+    },
+    [audioEnabledRef],
+  );
 
   const [runExclusive] = useState(() => createExclusiveQueue());
 
@@ -179,11 +195,28 @@ export function VoiceSessionProvider({ children }: { children: ReactNode }) {
         };
 
         room
-          .on(RoomEvent.ParticipantConnected, () => {
+          .on(RoomEvent.ParticipantConnected, (participant) => {
             applyRemoteVolume(boundRoom, audioEnabledRef.current);
+            // 새로 온 참가자는 이전 알림을 받지 못했으므로 스피커를 껐으면 다시 알린다
+            if (!audioEnabledRef.current)
+              void publishDeafened(boundRoom, true, [participant.identity]);
             sync();
           })
-          .on(RoomEvent.ParticipantDisconnected, sync)
+          .on(RoomEvent.ParticipantDisconnected, (participant) => {
+            remoteDeafenedRef.current.delete(participant.identity);
+            sync();
+          })
+          .on(RoomEvent.DataReceived, (payload, participant, _kind, topic) => {
+            if (topic !== VOICE_STATE_TOPIC || !participant || !isCurrent())
+              return;
+
+            const deafened = readDeafened(payload);
+            if (deafened === null) return;
+
+            if (deafened) remoteDeafenedRef.current.add(participant.identity);
+            else remoteDeafenedRef.current.delete(participant.identity);
+            sync();
+          })
           .on(RoomEvent.ActiveSpeakersChanged, sync)
           .on(RoomEvent.TrackMuted, sync)
           .on(RoomEvent.TrackUnmuted, sync)
@@ -252,6 +285,8 @@ export function VoiceSessionProvider({ children }: { children: ReactNode }) {
         ensureCurrent();
         setAudioPlaybackBlocked(!room.canPlaybackAudio);
         applyRemoteVolume(room, audioEnabledRef.current);
+        // 들어오기 전에 스피커를 껐으면 먼저 와 있던 참가자에게 알린다
+        if (!audioEnabledRef.current) void publishDeafened(room, true);
 
         setCanUseCamera(canPublishCamera(room));
         setSessionId(session.session_id);
@@ -298,13 +333,24 @@ export function VoiceSessionProvider({ children }: { children: ReactNode }) {
 
     try {
       await room.localParticipant.setMicrophoneEnabled(next);
-      setParticipants(toRoomParticipants(room));
+      syncRoom(room);
     } catch (error) {
       micEnabledRef.current = !next;
       setMicEnabled(!next);
       throw error;
     }
-  }, []);
+  }, [syncRoom]);
+
+  // 스피커 상태는 다른 참가자 화면에도 보이도록 방에 알린다
+  const toggleAudio = useCallback(() => {
+    toggleRemoteAudio();
+
+    const room = roomRef.current;
+    if (!room) return;
+
+    void publishDeafened(room, !audioEnabledRef.current);
+    syncRoom(room);
+  }, [audioEnabledRef, syncRoom, toggleRemoteAudio]);
 
   const resumeAudio = useCallback(async () => {
     const room = roomRef.current;

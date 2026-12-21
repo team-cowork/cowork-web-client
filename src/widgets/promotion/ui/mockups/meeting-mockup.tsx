@@ -72,14 +72,14 @@ function Tile({
   return (
     <div
       className={cn(
-        'mock-meet-tile relative flex size-full items-center justify-center overflow-hidden rounded-lg bg-gray-800',
+        'mock-meet-tile relative flex size-full items-center justify-center overflow-hidden bg-gray-800 pixel-notch',
         className,
       )}
       style={{ animationDelay: `${delay}s` }}
     >
       <MockAvatar img={avatar} size={36} className="ring-2 ring-white/10" />
       {children}
-      <span className="absolute bottom-1 left-1 rounded bg-black/50 px-1.5 py-0.5 text-[8px] font-semibold">
+      <span className="absolute bottom-1 left-1 bg-black/50 px-1.5 py-0.5 text-[8px] font-semibold pixel-notch-xs">
         {name}
       </span>
       {badge}
@@ -88,8 +88,8 @@ function Tile({
 }
 
 const BADGE =
-  'absolute right-1 bottom-1 flex size-4 items-center justify-center rounded-full';
-const CONTROL = 'flex size-7 items-center justify-center rounded-full';
+  'absolute right-1 bottom-1 flex size-4 items-center justify-center pixel-notch';
+const CONTROL = 'flex size-7 items-center justify-center pixel-notch';
 
 export function MeetingMockup() {
   const [seconds, setSeconds] = useState(INITIAL_SECONDS);
@@ -109,7 +109,7 @@ export function MeetingMockup() {
     <MockupFrame className="bg-gray-900 text-white">
       <div className="flex items-center justify-between bg-black/30 px-3 py-2">
         <div className="flex items-center gap-1.5">
-          <span className="size-1.5 animate-pulse rounded-full bg-red-500" />
+          <span className="size-1.5 animate-pulse bg-red-500" />
           <span className="text-[10px] font-semibold">
             회의 중 ·{' '}
             <span className="tabular-nums">{formatTimer(seconds)}</span>
@@ -252,7 +252,7 @@ export function MeetingMockup() {
             type="button"
             tabIndex={-1}
             onClick={() => setIsJoined(true)}
-            className="h-7 cursor-pointer rounded-full bg-emerald-500 px-6 text-[10px] font-bold text-white"
+            className="h-7 cursor-pointer bg-emerald-500 px-6 text-[10px] font-bold text-white pixel-notch"
           >
             참여하기
           </button>

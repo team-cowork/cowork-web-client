@@ -4,12 +4,16 @@ import { useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
+import {
+  ChevronDownIcon,
+  Menu,
+  MenuBackdrop,
+  MenuItem,
+  SettingsIcon,
+} from '@team-cowork/design-system';
+
 import { teamSettingsProfilePath } from '@/shared/model/paths';
 import { useEscapeToClose } from '@/shared/lib/use-escape-to-close';
-import { ChevronDownIcon } from '@/shared/ui/icons/chevron-down-icon';
-import { SettingsIcon } from '@/shared/ui/icons/settings-icon';
-import { Menu, MenuBackdrop } from '@/shared/ui/menu';
-import { MenuItem } from '@/shared/ui/menu-item';
 
 export interface TeamMenuProps {
   teamId: number;

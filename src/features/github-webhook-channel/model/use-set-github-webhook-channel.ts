@@ -2,11 +2,13 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useToast } from '@team-cowork/design-system';
+
 import { getHttpStatus } from '@/shared/api/http-error';
 import { githubQueries } from '@/entities/github/api/github-queries';
 import { putGithubWebhookChannel } from '@/entities/github/api/put-github-webhook-channel';
 import { projectQueries } from '@/entities/project/api/project-queries';
-import { useToast } from '@/shared/ui/toast-provider';
+import { SUCCESS_TOAST } from '@/shared/ui/toast-presets';
 
 export function useSetGithubWebhookChannel(
   projectId: number,
@@ -23,7 +25,7 @@ export function useSetGithubWebhookChannel(
       await queryClient.invalidateQueries({
         queryKey: githubQueries.projectRepos(projectId).queryKey,
       });
-      toast('GitHub 알림 채널을 설정했어요.');
+      toast('GitHub 알림 채널을 설정했어요.', SUCCESS_TOAST);
       onClose();
     },
     onError: (error) => {

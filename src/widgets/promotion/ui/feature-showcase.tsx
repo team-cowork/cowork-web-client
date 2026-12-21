@@ -86,7 +86,7 @@ export function FeatureShowcase() {
                 className="mx-auto grid min-h-full w-full max-w-6xl content-center items-center gap-8 px-6 py-4 lg:grid-cols-2 lg:gap-12"
               >
                 <div>
-                  <span className="inline-block rounded-full bg-(--accent)/13 px-3 py-1 text-xs font-semibold text-(--accent)">
+                  <span className="inline-block bg-(--accent)/13 px-3 py-1 text-xs font-semibold text-(--accent) pixel-notch">
                     {feature.label}
                   </span>
                   <h2 className="my-5 text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.15] font-black tracking-tight break-keep">
@@ -99,7 +99,7 @@ export function FeatureShowcase() {
                     {feature.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-(--accent)/13 px-2.5 py-1 text-xs font-semibold text-(--accent)"
+                        className="bg-(--accent)/13 px-2.5 py-1 text-xs font-semibold text-(--accent) pixel-notch"
                       >
                         {tag}
                       </span>
@@ -114,7 +114,7 @@ export function FeatureShowcase() {
           </div>
 
           <div className="relative mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between gap-3 px-6 py-4">
-            <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+            <div className="h-1 flex-1 overflow-hidden bg-white/10 pixel-notch">
               <motion.div
                 className="h-full origin-left transition-colors"
                 style={{
@@ -135,10 +135,10 @@ export function FeatureShowcase() {
                   aria-label={`기능 ${index + 1} / ${count}`}
                   aria-current={index === activeIndex ? 'step' : undefined}
                   onClick={() => scrollToScene(index)}
-                  className="grid h-8 min-w-6 cursor-pointer place-items-center rounded-md px-1"
+                  className="grid h-8 min-w-6 cursor-pointer place-items-center px-1 pixel-notch"
                 >
                   <span
-                    className="h-2 rounded-full transition-[width,background-color] duration-200"
+                    className="h-2 transition-[width,background-color] duration-200 pixel-notch"
                     style={{
                       width: index === activeIndex ? 24 : 8,
                       backgroundColor:

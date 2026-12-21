@@ -4,6 +4,8 @@ import { useState } from 'react';
 
 import { useQueries, useSuspenseQuery } from '@tanstack/react-query';
 
+import { EmptyState, TextField, UsersIcon } from '@team-cowork/design-system';
+
 import { roleErrorMessage } from '@/features/team-roles/lib/role-error-message';
 import { useAssignTeamRole } from '@/features/team-roles/model/use-assign-team-role';
 import { useUnassignTeamRole } from '@/features/team-roles/model/use-unassign-team-role';
@@ -16,9 +18,6 @@ import {
   userDisplayName,
 } from '@/entities/user/lib/user-display';
 import { UserAvatar } from '@/entities/user/ui/user-avatar';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { UsersIcon } from '@/shared/ui/icons/users-icon';
-import { TextField } from '@/shared/ui/text-field';
 
 export interface TeamRoleMembersTabProps {
   teamId: number;
@@ -118,7 +117,7 @@ function TeamRoleMembersContent({
 
           return (
             <li key={member.id}>
-              <div className="flex h-13 items-center gap-2.5 rounded-xl px-3 hover:bg-surface-container">
+              <div className="flex h-13 items-center gap-2.5 px-3 pixel-notch hover:bg-surface-container">
                 <UserAvatar user={user} size={32} />
                 <span className="min-w-0 flex-1 truncate typography-label-small text-on-surface">
                   {name}
