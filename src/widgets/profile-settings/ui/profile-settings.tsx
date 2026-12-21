@@ -2,10 +2,12 @@
 
 import { type SyntheticEvent, useEffect, useState } from 'react';
 
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { type FallbackProps } from 'react-error-boundary';
 
 import { Button, ErrorState, LoadingPane } from '@team-cowork/design-system';
 
+import { BlockedUserList } from '@/features/dm-manage/ui/blocked-user-list';
 import { LogoutButton } from '@/features/logout/ui/logout-button';
 import {
   ProfileBasicFields,
@@ -41,59 +43,87 @@ function ProfileSettingsFooter() {
   );
 }
 
-function ProfileSettingsError() {
+type ProfileSettingsTab = 'account' | 'blocked';
+
+const TABS: { value: ProfileSettingsTab; label: string }[] = [
+  { value: 'account', label: '계정' },
+  { value: 'blocked', label: '차단한 사용자' },
+];
+
+function TabError({ resetErrorBoundary }: FallbackProps) {
   return (
-    <SettingsLayout
-      nav={
-        <ul className="flex flex-col gap-0.5">
-          <li>
-            <SettingsNavItem active>계정</SettingsNavItem>
-          </li>
-        </ul>
+    <ErrorState
+      title="불러오지 못했어요"
+      description="잠시 후 다시 시도해 주세요."
+      action={
+        <Button
+          type="button"
+          variant="weak"
+          color="neutral"
+          onClick={resetErrorBoundary}
+        >
+          다시 시도
+        </Button>
       }
-      footer={<ProfileSettingsFooter />}
-    >
-      <ErrorState
-        title="프로필을 불러오지 못했어요"
-        description="잠시 후 다시 시도해 주세요."
-      />
-    </SettingsLayout>
+    />
   );
+}
+
+function TabContent({ tab }: { tab: ProfileSettingsTab }) {
+  switch (tab) {
+    case 'account':
+      return <AccountSettings />;
+    case 'blocked':
+      return (
+        <SettingsCard title="차단한 사용자">
+          <BlockedUserList />
+        </SettingsCard>
+      );
+  }
 }
 
 export function ProfileSettings() {
-  return (
-    <QueryBoundary
-      loadingFallback={<LoadingPane />}
-      errorFallback={ProfileSettingsError}
-    >
-      <ProfileSettingsContent />
-    </QueryBoundary>
-  );
-}
-
-function ProfileSettingsContent() {
-  const { data: user } = useSuspenseQuery(userQueries.me());
+  const [tab, setTab] = useState<ProfileSettingsTab>('account');
+  const { data: user } = useQuery(userQueries.me());
 
   return (
     <SettingsLayout
       nav={
         <>
-          <p className="truncate px-2.5 pb-4 typography-label-small text-on-surface">
-            {user.name}
+          <p className="truncate px-2.5 pb-4 typography-label-small text-on-surface max-md:pb-1">
+            {user?.name}
           </p>
-          <ul className="flex flex-col gap-0.5">
-            <li>
-              <SettingsNavItem active>계정</SettingsNavItem>
-            </li>
+          <ul className="flex flex-col gap-0.5 max-md:flex-row max-md:overflow-x-auto">
+            {TABS.map((item) => (
+              <li key={item.value} className="max-md:shrink-0">
+                <SettingsNavItem
+                  active={tab === item.value}
+                  onClick={() => setTab(item.value)}
+                >
+                  {item.label}
+                </SettingsNavItem>
+              </li>
+            ))}
           </ul>
         </>
       }
       footer={<ProfileSettingsFooter />}
     >
-      <ProfileEditForm user={user} />
+      <QueryBoundary
+        key={tab}
+        loadingFallback={<LoadingPane />}
+        errorFallback={TabError}
+      >
+        <TabContent tab={tab} />
+      </QueryBoundary>
     </SettingsLayout>
   );
+}
+
+function AccountSettings() {
+  const { data: user } = useSuspenseQuery(userQueries.me());
+
+  return <ProfileEditForm user={user} />;
 }
 
 function toBasicValues(user: User): ProfileBasicValues {
