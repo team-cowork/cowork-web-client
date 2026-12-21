@@ -1,7 +1,5 @@
 import { type CalendarOccurrence } from '@/entities/calendar/model/calendar';
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 export function startOfDay(date: Date): Date {
   const day = new Date(date);
   day.setHours(0, 0, 0, 0);
@@ -36,7 +34,8 @@ export function occurrencesOnDay(
   day: Date,
 ): CalendarOccurrence[] {
   const dayStart = startOfDay(day).getTime();
-  const dayEnd = dayStart + DAY_MS;
+  // DST 전환일은 23·25시간이라 다음 날 로컬 자정을 경계로 쓴다.
+  const dayEnd = addDays(startOfDay(day), 1).getTime();
 
   return occurrences.filter((occurrence) => {
     const start = new Date(occurrence.startAt).getTime();

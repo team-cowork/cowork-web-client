@@ -318,7 +318,7 @@ export function CalendarView({
           </h2>
           {isLoading ? (
             <LoadingPane label="일정을 불러오는 중" />
-          ) : selectedOccurrences.length === 0 ? (
+          ) : error ? null : selectedOccurrences.length === 0 ? (
             <EmptyState
               title="일정이 없어요"
               action={
