@@ -37,6 +37,10 @@ export function UserFooter({
   // 설정 안의 링크(예: 운영 도구)로 다른 화면에 가면 모달을 닫는다.
   const pathname = usePathname();
   const [settingsOpenedAt, setSettingsOpenedAt] = useState<string | null>(null);
+  // 다른 화면으로 가면 연 기록을 지워 같은 경로로 돌아와도 다시 열리지 않게 한다.
+  if (settingsOpenedAt !== null && settingsOpenedAt !== pathname) {
+    setSettingsOpenedAt(null);
+  }
   const settingsOpen = settingsOpenedAt === pathname;
   const setSettingsOpen = (next: boolean) =>
     setSettingsOpenedAt(next ? pathname : null);

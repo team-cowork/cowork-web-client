@@ -14,6 +14,7 @@ import {
   CHAT_ADMIN_PERMISSION_KEYS,
 } from '@/entities/chat-admin/model/chat-admin';
 import { permissionQueries } from '@/entities/permission/api/permission-api';
+import { getHttpErrorMessage } from '@/shared/api/http-error';
 import { MobileNavButton } from '@/shared/ui/mobile-nav-button';
 
 function Panel({
@@ -66,7 +67,15 @@ export function ChatAdminConsole() {
 
         {isLoading ? (
           <LoadingPane label="권한을 확인하는 중" />
-        ) : error || !allowedAny ? (
+        ) : error ? (
+          <ErrorState
+            title="권한을 확인하지 못했어요"
+            description={getHttpErrorMessage(
+              error,
+              '잠시 후 다시 시도해 주세요.',
+            )}
+          />
+        ) : !allowedAny ? (
           <ErrorState
             code="403"
             title="운영 도구를 쓸 권한이 없어요"
